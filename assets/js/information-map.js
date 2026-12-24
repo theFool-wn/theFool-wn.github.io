@@ -2,6 +2,7 @@ const tileSize = 256;
 const worldWest = -30;
 const worldLevels = [0, 6];
 const detailLevels = [3, 18];
+const tileRetryDelay = 750;
 
 function wrap(value, period = 1) {
     return ((value % period) + period) % period;
@@ -37,7 +38,8 @@ function landPath(polygons) {
     return path;
 }
 
-function tileAt(level, col, row, left, top) {
+function requestTile(url, left, top, signal) {
+    if (signal.aborted) return Promise.resolve(null);
     const tile = new Image(tileSize, tileSize);
     tile.alt = "";
     tile.draggable = false;
@@ -45,17 +47,26 @@ function tileAt(level, col, row, left, top) {
     tile.style.left = left + "px";
     tile.style.top = top + "px";
     return new Promise((resolve) => {
-        function settle(image) {
-            clearTimeout(timeout);
+        function settle(result) {
+            signal.removeEventListener("abort", cancel);
             tile.onload = tile.onerror = null;
-            if (!image) tile.removeAttribute("src");
-            resolve(image);
+            if (result !== tile) tile.removeAttribute("src");
+            resolve(result);
         }
-        const timeout = setTimeout(() => settle(null), 5500);
+        const cancel = () => settle(null);
+        signal.addEventListener("abort", cancel, { once: true });
         tile.onload = () => settle(tile);
         tile.onerror = () => settle(null);
-        tile.src = `https://tile.openstreetmap.org/${level}/${col}/${row}.png`;
+        tile.src = url;
     });
+}
+
+async function tileAt(level, col, row, left, top, signal) {
+    const url = `https://tile.openstreetmap.org/${level}/${col}/${row}.png`;
+    const tile = await requestTile(url, left, top, signal);
+    if (tile || signal.aborted) return tile;
+    await new Promise(resolve => setTimeout(resolve, tileRetryDelay));
+    return requestTile(url, left, top, signal);
 }
 
 export function mountMap(figure, modeButton, landUrl, labels) {
@@ -80,7 +91,7 @@ export function mountMap(figure, modeButton, landUrl, labels) {
     let renderFrame;
     let wheelStep = -Infinity;
     let tileTimer;
-    let revision = 0;
+    let tileRequest;
 
     function plane(view, bounds) {
         if (view === world) {
@@ -98,10 +109,10 @@ export function mountMap(figure, modeButton, landUrl, labels) {
         view.y = clamp(view.y, margin, 1 - margin);
     }
 
-    function placeMarker(target, view, bounds, radius) {
+    function placeMarker(target, view, bounds, radius, scale = 1) {
         const size = plane(view, bounds);
-        const x = target && bounds.width / 2 + (wrap(target.x - view.x + 0.5) - 0.5) * size.width;
-        const y = target && bounds.height / 2 + (target.y - view.y) * size.height;
+        const x = target && bounds.width / 2 + (wrap(target.x - view.x + 0.5) - 0.5) * size.width * scale;
+        const y = target && bounds.height / 2 + (target.y - view.y) * size.height * scale;
         marker.hidden = !target || x < 0 || y < 0 || x > bounds.width || y > bounds.height;
         accuracy.hidden = marker.hidden || !radius;
         if (marker.hidden) return;
@@ -158,18 +169,35 @@ export function mountMap(figure, modeButton, landUrl, labels) {
 
     function drawDetail(bounds) {
         const size = plane(detail, bounds);
-        const scale = 2 ** (detail.level - renderedDetail.level);
-        const x =
+        let view = detail;
+        let viewScale = 1;
+        let scale = 2 ** (detail.level - renderedDetail.level);
+        let x =
             bounds.width / 2 -
             (renderedDetail.width * scale) / 2 +
             (wrap(renderedDetail.x - detail.x + 0.5) - 0.5) * size.width;
-        const y = bounds.height / 2 - (renderedDetail.height * scale) / 2 + (renderedDetail.y - detail.y) * size.height;
+        let y = bounds.height / 2 - (renderedDetail.height * scale) / 2 + (renderedDetail.y - detail.y) * size.height;
+        const { coverage } = renderedDetail;
+        if (
+            x + coverage.left * scale > 0.5 ||
+            y + coverage.top * scale > 0.5 ||
+            x + coverage.right * scale < bounds.width - 0.5 ||
+            y + coverage.bottom * scale < bounds.height - 0.5
+        ) {
+            // Keep the last complete view while the new view would expose missing tiles.
+            view = renderedDetail;
+            viewScale = Math.max(bounds.width / view.width, bounds.height / view.height);
+            scale = viewScale;
+            x = (bounds.width - view.width * scale) / 2;
+            y = (bounds.height - view.height * scale) / 2;
+        }
         tiles.style.transform = `translate(${x}px, ${y}px) scale(${scale})`;
         const target = mercator(point);
+        const width = plane(view, bounds).width * viewScale;
         const radius =
             point.accuracy &&
-            Math.min((point.accuracy * size.width) / target.metresAcross, 2 * Math.max(bounds.width, bounds.height));
-        placeMarker(target, detail, bounds, radius);
+            Math.min((point.accuracy * width) / target.metresAcross, 2 * Math.max(bounds.width, bounds.height));
+        placeMarker(target, view, bounds, radius, viewScale);
     }
 
     function draw() {
@@ -207,10 +235,15 @@ export function mountMap(figure, modeButton, landUrl, labels) {
         tiles.hidden = attribution.hidden = accuracy.hidden = true;
     }
 
+    function stopTileRequests() {
+        clearTimeout(tileTimer);
+        tileRequest?.abort();
+        tileRequest = undefined;
+    }
+
     function showWorld(message = "") {
         detail = undefined;
-        revision++;
-        clearTimeout(tileTimer);
+        stopTileRequests();
         clearTiles();
         modeButton.textContent = labels.map_detail;
         status.textContent = message;
@@ -221,29 +254,46 @@ export function mountMap(figure, modeButton, landUrl, labels) {
     async function loadDetail() {
         const { width, height } = viewport.getBoundingClientRect();
         if (!detail || !width || !height) return;
+        stopTileRequests();
+        const controller = new AbortController();
+        tileRequest = controller;
         const requested = { ...detail, width, height };
-        const currentRevision = ++revision;
         const { width: size } = plane(detail, requested);
         const count = 2 ** requested.level;
         const left = requested.x * size - width / 2;
         const top = requested.y * size - height / 2;
+        const firstRow = Math.max(0, Math.floor(top / tileSize));
+        const lastRow = Math.min(count, Math.ceil((top + height) / tileSize));
+        const firstCol = Math.floor(left / tileSize);
+        const lastCol = Math.ceil((left + width) / tileSize);
+        requested.coverage = {
+            left: firstCol * tileSize - left,
+            top: firstRow * tileSize - top,
+            right: lastCol * tileSize - left,
+            bottom: lastRow * tileSize - top
+        };
         const requests = [];
         status.textContent = labels.map_loading;
-        for (
-            let row = Math.max(0, Math.floor(top / tileSize));
-            row < Math.min(count, Math.ceil((top + height) / tileSize));
-            row++
-        ) {
-            for (let col = Math.floor(left / tileSize); col < Math.ceil((left + width) / tileSize); col++) {
+        for (let row = firstRow; row < lastRow; row++) {
+            for (let col = firstCol; col < lastCol; col++) {
                 requests.push(
-                    tileAt(requested.level, wrap(col, count), row, col * tileSize - left, row * tileSize - top)
+                    tileAt(requested.level, wrap(col, count), row, col * tileSize - left, row * tileSize - top, controller.signal)
                 );
             }
         }
         const images = await Promise.all(requests);
-        if (currentRevision !== revision) return;
+        if (controller.signal.aborted) return;
+        tileRequest = undefined;
         if (!images.length || images.some((image) => !image)) {
-            showWorld(labels.map_unavailable);
+            if (renderedDetail) {
+                const { x, y, level } = renderedDetail;
+                detail = { x, y, level };
+                status.textContent = labels.map_update_unavailable;
+                updateControls();
+                redraw();
+            } else {
+                showWorld(labels.map_unavailable);
+            }
             return;
         }
         renderedDetail = requested;
@@ -268,7 +318,7 @@ export function mountMap(figure, modeButton, landUrl, labels) {
             : 10;
         detail = { x: position.x, y: position.y, level: clamp(level, ...detailLevels) };
         confine(detail, bounds);
-        clearTimeout(tileTimer);
+        stopTileRequests();
         clearTiles();
         modeButton.textContent = labels.map_world;
         updateControls();
@@ -281,8 +331,7 @@ export function mountMap(figure, modeButton, landUrl, labels) {
         updateControls();
         redraw();
         if (view === detail) {
-            revision++;
-            clearTimeout(tileTimer);
+            stopTileRequests();
             tileTimer = setTimeout(loadDetail, 160);
         }
     }

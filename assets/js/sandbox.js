@@ -163,9 +163,6 @@ import { guardSessionExit } from "./session-exit-guard.js";
 
     async function startLinux(active) {
         setState("loading", root.dataset.loading);
-        active.timeout = window.setTimeout(() => {
-            if (session === active) void endSession(root.dataset.failed);
-        }, 120000);
         screen.hidden = false;
 
         function fitScreen() {
@@ -201,6 +198,9 @@ import { guardSessionExit } from "./session-exit-guard.js";
                 active.loaded = true;
                 try {
                     if (session === active) {
+                        active.timeout = window.setTimeout(() => {
+                            if (session === active) void endSession(root.dataset.failed);
+                        }, 120000);
                         await emulator.run();
                     } else {
                         await emulator.destroy();

@@ -18,6 +18,10 @@
         <title>{{ page.title | escape }} | {{ site.title | escape }}</title>
         <link rel="icon" href="{{ '/assets/image/terminal-icon.svg?v=' | append: site.github.build_revision | relative_url }}" type="image/svg+xml">
         <link rel="stylesheet" href="{{ '/assets/css/terminal.css?v=' | append: site.github.build_revision | relative_url }}">
+        <link rel="stylesheet" href="{{ '/assets/js/vendor/xterm/xterm.css?v=' | append: site.github.build_revision | relative_url }}">
+        <link rel="modulepreload" href="{{ '/assets/js/vendor/xterm/xterm.js' | relative_url }}">
+        <link rel="modulepreload" href="{{ '/assets/js/vendor/xterm/xterm-fit.js' | relative_url }}">
+        <link rel="modulepreload" href="{{ '/assets/js/vendor/sandbox-runtime/v86.js' | relative_url }}">
         <script type="module" src="{{ '/assets/js/terminal.js?v=' | append: site.github.build_revision | relative_url }}"></script>
     </head>
     <body class="terminal">

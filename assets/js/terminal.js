@@ -8,25 +8,7 @@ import { guardSessionExit } from "./session-exit-guard.js";
     async function fetchBinary(url, signal) {
         const response = await fetch(url, { signal });
         if (!response.ok) throw new Error("Could not load " + url);
-        return new Uint8Array(await response.arrayBuffer());
-    }
-
-    function loadTerminalStyle(url) {
-        return new Promise((resolve, reject) => {
-            const link = document.createElement("link");
-            link.rel = "stylesheet";
-            link.href = url;
-            link.addEventListener("load", resolve, { once: true });
-            link.addEventListener(
-                "error",
-                () => {
-                    link.remove();
-                    reject(new Error("Could not load xterm.css"));
-                },
-                { once: true }
-            );
-            document.head.append(link);
-        });
+        return response.arrayBuffer();
     }
 
     function loadRuntime(base) {
@@ -34,8 +16,7 @@ import { guardSessionExit } from "./session-exit-guard.js";
             runtimePromise = Promise.all([
                 import(new URL("v86.js", base)),
                 import(new URL("xterm.js", xtermBase)),
-                import(new URL("xterm-fit.js", xtermBase)),
-                loadTerminalStyle(new URL("xterm.css", xtermBase))
+                import(new URL("xterm-fit.js", xtermBase))
             ]).catch((error) => {
                 runtimePromise = undefined;
                 throw error;
@@ -97,7 +78,7 @@ import { guardSessionExit } from "./session-exit-guard.js";
                 window.clearTimeout(active.bootTimeout);
                 window.cancelAnimationFrame(active.writeFrame);
                 active.resize?.disconnect();
-                active.terminal.dispose();
+                active.terminal?.dispose();
             }
             interrupt.disabled = true;
             controls.hidden = true;
@@ -180,10 +161,31 @@ import { guardSessionExit } from "./session-exit-guard.js";
             if (session || starting) return;
             starting = true;
             start.disabled = true;
+            const active = {
+                loading: new AbortController(),
+                output: [],
+                tail: "",
+                writeFrame: 0,
+                ready: false,
+                preparing: false,
+                clearExitWarning: guardSessionExit()
+            };
+            session = active;
+            controls.hidden = false;
             setState("loading", root.dataset.loading);
-            let active;
             try {
-                const [{ V86 }, { Terminal }, { FitAddon }] = await loadRuntime(base);
+                const signal = active.loading.signal;
+                const [runtime, alpineRootfs, bootstrapScript, kernel, bios, vgaBios] = await Promise.all([
+                    loadRuntime(base),
+                    fetchBinary(new URL("alpine-minirootfs-3.25.1-x86-fish.tar.gz", base), signal),
+                    fetchBinary(new URL(root.dataset.bootstrap, document.baseURI), signal),
+                    fetchBinary(new URL("buildroot-bzimage68.bin", base), signal),
+                    fetchBinary(new URL("seabios.bin", base), signal),
+                    fetchBinary(new URL("vgabios.bin", base), signal)
+                ]);
+                if (session !== active) return;
+
+                const [{ V86 }, { Terminal }, { FitAddon }] = runtime;
                 const terminal = new Terminal({
                     fontFamily: '"Cascadia Mono", Consolas, monospace',
                     fontSize: window.innerWidth < 480 ? 12 : 14,
@@ -197,17 +199,7 @@ import { guardSessionExit } from "./session-exit-guard.js";
                         selectionBackground: "#35536e"
                     }
                 });
-                active = {
-                    terminal,
-                    loading: new AbortController(),
-                    output: [],
-                    tail: "",
-                    writeFrame: 0,
-                    ready: false,
-                    preparing: false,
-                    clearExitWarning: guardSessionExit()
-                };
-                session = active;
+                active.terminal = terminal;
                 const fit = new FitAddon();
                 terminal.loadAddon(fit);
                 screen.hidden = false;
@@ -255,20 +247,12 @@ import { guardSessionExit } from "./session-exit-guard.js";
                     fit.fit();
                 });
                 active.resize.observe(screen);
-                controls.hidden = false;
-                active.bootTimeout = window.setTimeout(() => endSession(root.dataset.failed), 150000);
-
-                const [alpineRootfs, bootstrapScript] = await Promise.all([
-                    fetchBinary(new URL("alpine-minirootfs-3.25.1-x86-fish.tar.gz", base), active.loading.signal),
-                    fetchBinary(new URL(root.dataset.bootstrap, document.baseURI), active.loading.signal)
-                ]);
-                if (session !== active) return;
 
                 const emulator = new V86({
                     wasm_path: new URL("v86.wasm", base).href,
-                    bios: { url: new URL("seabios.bin", base).href },
-                    vga_bios: { url: new URL("vgabios.bin", base).href },
-                    bzimage: { url: new URL("buildroot-bzimage68.bin", base).href },
+                    bios: { buffer: bios },
+                    vga_bios: { buffer: vgaBios },
+                    bzimage: { buffer: kernel },
                     cmdline: "console=ttyS0,115200 tsc=reliable random.trust_cpu=on",
                     filesystem: {},
                     memory_size: Number(root.dataset.memoryMb) * 1024 * 1024,
@@ -284,11 +268,16 @@ import { guardSessionExit } from "./session-exit-guard.js";
                 emulator.add_listener("emulator-loaded", async () => {
                     try {
                         if (session === active) {
-                            await emulator.create_file("/.alpine-rootfs.tar.gz", alpineRootfs);
-                            if (session === active) await emulator.create_file("/.terminal-bootstrap.sh", bootstrapScript);
+                            await emulator.create_file("/.alpine-rootfs.tar.gz", new Uint8Array(alpineRootfs));
+                            if (session === active) {
+                                await emulator.create_file("/.terminal-bootstrap.sh", new Uint8Array(bootstrapScript));
+                            }
                         }
                         active.loaded = true;
                         if (session === active) {
+                            active.bootTimeout = window.setTimeout(() => {
+                                if (session === active) void endSession(root.dataset.failed);
+                            }, 150000);
                             await emulator.run();
                         } else {
                             await emulator.destroy();
@@ -318,7 +307,7 @@ import { guardSessionExit } from "./session-exit-guard.js";
                     if (active.ready && session === active) emulator.serial_send_bytes(0, encoder.encode(data));
                 });
             } catch (error) {
-                if (active && session !== active) return;
+                if (session !== active) return;
                 console.warn("Browser Linux startup", error);
                 await endSession(root.dataset.failed);
             }
@@ -330,8 +319,8 @@ import { guardSessionExit } from "./session-exit-guard.js";
             void endSession(root.dataset.ended);
         });
         interrupt.addEventListener("click", () => {
-            session?.emulator.serial0_send("\x03");
-            session?.terminal.focus();
+            session?.emulator?.serial0_send("\x03");
+            session?.terminal?.focus();
         });
         document.addEventListener("pointerdown", (event) => {
             if (files.open && !files.contains(event.target)) files.open = false;

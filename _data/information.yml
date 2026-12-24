@@ -133,6 +133,7 @@ en:
         map_world: World map
         map_loading: Loading detailed map...
         map_unavailable: Detailed tiles could not be loaded. The world map is available.
+        map_update_unavailable: Detailed map update unavailable. The previous view is still displayed.
         online: Online
         offline: Offline
         "yes": "Yes"
@@ -301,6 +302,7 @@ zh:
         map_world: 全球地图
         map_loading: 正在加载精细地图...
         map_unavailable: 精细地图暂时无法加载，已显示全球地图
+        map_update_unavailable: 精细地图暂时无法更新，已保留上一视图
         online: 在线
         offline: 离线
         "yes": 是
