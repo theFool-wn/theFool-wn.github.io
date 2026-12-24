@@ -546,6 +546,10 @@ body.update-page--playing {
     cursor: none;
 }
 
+.update-screen:fullscreen {
+    cursor: none;
+}
+
 .update-scene {
     position: absolute;
     inset: 0;
