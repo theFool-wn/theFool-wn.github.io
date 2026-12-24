@@ -19,7 +19,8 @@
 
 <p align="center">
     <a href="https://wangnan.net">
-        <img src="https://image.thum.io/get/width/1000/crop/760/noanimate/maxAge/1/https://wangnan.net" width="760" alt="Preview of Wang Nan's Homepage">
+        <img src="https://api.microlink.io/?url=https%3A%2F%2Fwangnan.net%2F&amp;screenshot=true&amp;meta=false&amp;waitForSelector=%5Bdata-paper-list%5D+%3E+li&amp;viewport.width=1200&amp;viewport.height=760&amp;viewport.deviceScaleFactor=1&amp;embed=screenshot.url"
+             width="760" alt="Preview of Wang Nan's Homepage">
     </a>
 </p>
 
