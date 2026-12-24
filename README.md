@@ -10,11 +10,11 @@
     My bilingual personal website for academic information, study notes, projects, and other interesting tools.
 </p>
 <p align="center">
-    <a href="https://wangnan.net">English site&nbsp;<img src="assets/image/external-link.svg" width="20" height="20" alt=""></a>
+    <a href="https://wangnan.net">English site&nbsp;&#x2197;&#xFE0E;</a>
     &nbsp;·&nbsp;
-    <a href="https://wangnan.net/zh">Chinese site&nbsp;<img src="assets/image/external-link.svg" width="20" height="20" alt=""></a>
+    <a href="https://wangnan.net/zh">Chinese site&nbsp;&#x2197;&#xFE0E;</a>
     &nbsp;·&nbsp;
-    <a href="https://wangnan.net/feed.xml">Atom feed&nbsp;<img src="assets/image/external-link.svg" width="20" height="20" alt=""></a>
+    <a href="https://wangnan.net/feed.xml">Atom feed&nbsp;&#x2197;&#xFE0E;</a>
 </p>
 
 <p align="center">
