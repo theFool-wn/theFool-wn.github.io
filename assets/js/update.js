@@ -236,6 +236,7 @@
 
     function start(button) {
         if (run) return;
+        const portraitTouch = window.matchMedia('(orientation: portrait) and (hover: none) and (pointer: coarse)').matches;
         const current = (run = {
             button,
             label: button.querySelector('.update-choice__caption').textContent.trim(),
@@ -255,15 +256,23 @@
         try {
             history.pushState({ updateDemo: current.token }, '');
         } catch (_) {}
-        // Only request it from the initiating click. The viewport fallback works on iOS.
+        // Request fullscreen in the initiating click, then keep portrait where supported.
         if (display.requestFullscreen && !document.fullscreenElement) {
             try {
                 const result = display.requestFullscreen();
                 if (result)
                     result
                         .then(() => {
-                            if (!run && document.fullscreenElement === display)
-                                document.exitFullscreen().catch(() => {});
+                            if (document.fullscreenElement !== display) return;
+                            if (run !== current) {
+                                if (!run) return document.exitFullscreen();
+                                return;
+                            }
+                            const orientation = window.screen.orientation;
+                            if (portraitTouch && typeof orientation?.lock === 'function') {
+                                current.orientationLock = orientation;
+                                return orientation.lock('portrait');
+                            }
                         })
                         .catch(() => {});
             } catch (_) {}
@@ -277,6 +286,9 @@
         clearInterval(current.timer);
         clearTimeout(current.cursor);
         clearTimeout(current.hold);
+        try {
+            current.orientationLock?.unlock();
+        } catch (_) {}
         if (document.fullscreenElement === display) document.exitFullscreen().catch(() => {});
         document.body.classList.remove('update-page--playing');
         display.classList.remove('update-screen--idle');

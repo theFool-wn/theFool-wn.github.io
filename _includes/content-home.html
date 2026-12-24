@@ -47,7 +47,9 @@
                         <div class="home-citation__heading">
                             <h3 data-cite-title>{{ words.citation.title | escape }}</h3>
                             <button class="home-action home-citation__close" type="button"
-                                    aria-label="{{ words.citation.close | escape }}" data-cite-close autofocus>×</button>
+                                    aria-label="{{ words.citation.close | escape }}" data-cite-close autofocus>
+                                <i class="fa-solid fa-xmark fa-sm" aria-hidden="true"></i>
+                            </button>
                         </div>
                         <div class="home-citation__formats" role="group" aria-label="{{ words.citation.format | escape }}">
                             <button class="home-action" type="button" data-cite-format="gbt" aria-pressed="false">GB/T 7714-2025</button>

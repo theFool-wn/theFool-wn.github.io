@@ -6,14 +6,18 @@
         <time data-clock-time>—</time>
         <span class="info-clock-launch__meta"><span data-clock-date></span> <span data-clock-zone></span></span>
     </span>
-    <span class="info-clock-launch__expand" aria-hidden="true">⤢</span>
+    <span class="info-clock-launch__expand" aria-hidden="true">
+        <i class="fa-solid fa-up-right-and-down-left-from-center"></i>
+    </span>
 </button>
 
 <dialog id="info-clock-dialog" class="info-clock-dialog" data-clock-dialog aria-labelledby="info-clock-title">
     <div class="info-clock-dialog__heading">
         <h2 id="info-clock-title">{{ clock_labels.title | escape }}</h2>
         <form method="dialog">
-            <button type="submit" class="info-clock-dialog__close" aria-label="{{ clock_labels.close | escape }}" autofocus>×</button>
+            <button type="submit" class="info-clock-dialog__close" aria-label="{{ clock_labels.close | escape }}" autofocus>
+                <i class="fa-solid fa-xmark fa-sm" aria-hidden="true"></i>
+            </button>
         </form>
     </div>
     <div class="info-clock-dialog__modes" role="group" aria-label="{{ clock_labels.title | escape }}">

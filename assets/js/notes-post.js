@@ -215,6 +215,7 @@
 
         let active = null;
         const bar = document.querySelector(".site-nav__bar");
+        const supportsHover = window.matchMedia("(hover: hover)");
 
         function revealActive() {
             if (!active || !details.open) return;
@@ -245,7 +246,7 @@
                 if (node.toggle) setExpanded(node, branch.has(node) || node.manuallyOpen);
             }
 
-            if (!navigation.matches(":hover")) revealActive();
+            if (!supportsHover.matches || !navigation.matches(":hover")) revealActive();
         }
 
         let frame = 0;

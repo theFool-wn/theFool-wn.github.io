@@ -80,7 +80,7 @@ html {
     color: var(--sandbox-quiet);
 }
 
-.sandbox__back:is(:hover, :focus-visible) {
+.sandbox__back:focus-visible {
     color: var(--sandbox-ink);
 }
 
@@ -124,11 +124,6 @@ html {
         border-color 0.18s;
 }
 
-.sandbox__button:hover {
-    background: #24374e;
-    border-color: #60738b;
-}
-
 .sandbox__button--end {
     background: #171f2d;
 }
@@ -140,10 +135,6 @@ html {
     padding: 0.55rem 0.92rem;
     min-height: 43px;
     font-size: 0.86rem !important;
-}
-
-.sandbox__button--start:hover {
-    background: #ccf1e8;
 }
 
 .sandbox__button:disabled {
@@ -338,7 +329,7 @@ html {
     cursor: pointer;
 }
 
-.sandbox__footer-link:is(:hover, :focus-visible) {
+.sandbox__footer-link:focus-visible {
     color: var(--sandbox-ink);
     text-decoration: underline;
     text-underline-offset: 0.16em;
@@ -372,7 +363,7 @@ html {
     background: #24354a;
 }
 
-.sandbox__switch a:is(:hover, :focus-visible) {
+.sandbox__switch a:focus-visible {
     color: var(--sandbox-ink);
 }
 
@@ -402,8 +393,30 @@ html {
     --sandbox-accent-ink: #142844;
 }
 
-.sandbox[data-system="windows"] .sandbox__button--start:hover {
-    background: #c9e8ff;
+@media (hover: hover) {
+    .sandbox__back:hover,
+    .sandbox__switch a:hover {
+        color: var(--sandbox-ink);
+    }
+
+    .sandbox__button:hover {
+        background: #24374e;
+        border-color: #60738b;
+    }
+
+    .sandbox__button--start:hover {
+        background: #ccf1e8;
+    }
+
+    .sandbox[data-system="windows"] .sandbox__button--start:hover {
+        background: #c9e8ff;
+    }
+
+    .sandbox__footer-link:hover {
+        color: var(--sandbox-ink);
+        text-decoration: underline;
+        text-underline-offset: 0.16em;
+    }
 }
 
 .sandbox__stage {

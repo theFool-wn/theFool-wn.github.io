@@ -103,8 +103,9 @@ import { guardSessionExit } from "./session-exit-guard.js";
         const fullWindow = { width: 1104, height: 868 };
         const desktop = { width: 1024, height: 768 };
         const desktopViewport = { width: 1600, height: 1200 };
-        frame.width = fullWindow.width;
-        frame.height = fullWindow.height;
+        const pixelRatio = window.devicePixelRatio || 1;
+        // copy.sh divides the graphical canvas dimensions by fractional DPR at scale 1.
+        const guestPixelRatio = Number.isInteger(pixelRatio) ? 1 : pixelRatio;
         frame.title = name;
         frame.setAttribute("sandbox", "allow-scripts allow-same-origin allow-pointer-lock");
         frame.setAttribute("scrolling", "no");
@@ -131,20 +132,31 @@ import { guardSessionExit } from "./session-exit-guard.js";
 
         function fitFrame() {
             if (session !== active) return;
-            const { width, height } = active.desktopOnly ? desktop : fullWindow;
-            const scale = Math.min(stage.clientWidth / width, stage.clientHeight / height);
-            if (scale <= 0) return;
+            const availableWidth = stage.clientWidth;
+            const availableHeight = stage.clientHeight;
+            if (availableWidth <= 0 || availableHeight <= 0) return;
+
+            const viewport = active.desktopOnly ? desktopViewport : fullWindow;
+            let frameWidth = Math.ceil(viewport.width / guestPixelRatio);
+            let frameHeight = Math.ceil(viewport.height / guestPixelRatio);
+            if (!active.desktopOnly && guestPixelRatio !== 1) {
+                frameWidth = Math.max(frameWidth, availableWidth);
+                frameHeight = Math.max(frameHeight, availableHeight);
+            }
+            if (frame.width !== String(frameWidth)) frame.width = frameWidth;
+            if (frame.height !== String(frameHeight)) frame.height = frameHeight;
+
+            const width = active.desktopOnly ? desktop.width / guestPixelRatio : frameWidth;
+            const height = active.desktopOnly ? desktop.height / guestPixelRatio : frameHeight;
+            const scale = Math.min(availableWidth / width, availableHeight / height);
             frameHost.style.inlineSize = width * scale + "px";
             frameHost.style.blockSize = height * scale + "px";
-            frame.style.transform = "translate(-50%, -50%) scale(" + scale + ")";
+            frame.style.transform = `translate(-50%, -50%) scale(${scale})`;
         }
 
         active.toggleWindowsView = () => {
             if (session !== active || !active.documentLoaded) return;
             active.desktopOnly = !active.desktopOnly;
-            const viewport = active.desktopOnly ? desktopViewport : fullWindow;
-            frame.width = viewport.width;
-            frame.height = viewport.height;
             windowsView.textContent = active.desktopOnly ? windowsView.dataset.windowLabel : windowsView.dataset.desktopLabel;
             windowsView.setAttribute("aria-pressed", String(active.desktopOnly));
             fitFrame();

@@ -293,6 +293,8 @@
 }
 
 .info-map__zoom button.info-action {
+    display: grid;
+    place-items: center;
     width: 2.2rem;
     height: 2.2rem;
     padding: 0;

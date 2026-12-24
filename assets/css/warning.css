@@ -534,10 +534,16 @@ html:is([data-warning-state="signal-out"], [data-warning-state="signal-in"]) .wa
     height: 17px;
 }
 
-.warning-scene__return:hover span,
 .warning-scene__return:focus-visible span {
     text-decoration: underline;
     text-underline-offset: 0.18em;
+}
+
+@media (hover: hover) {
+    .warning-scene__return:hover span {
+        text-decoration: underline;
+        text-underline-offset: 0.18em;
+    }
 }
 
 .warning-scene__return:focus-visible {

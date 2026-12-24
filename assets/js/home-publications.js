@@ -254,7 +254,10 @@ function bindCitation(row, id, labels, getText) {
         try {
             await navigator.clipboard.writeText(text);
             if (copiedRevision !== copyRevision || !panel.open) return;
-            copy.textContent = `✓ ${labels.copied}`;
+            const check = document.createElement('i');
+            check.className = 'fa-solid fa-check';
+            check.setAttribute('aria-hidden', 'true');
+            copy.replaceChildren(check, ' ' + labels.copied);
             copyFeedbackTimer = setTimeout(resetCopyFeedback, 1800);
         } catch {
             if (copiedRevision !== copyRevision || !panel.open) return;

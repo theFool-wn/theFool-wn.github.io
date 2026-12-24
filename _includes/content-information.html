@@ -52,9 +52,15 @@
                 <span class="info-map__accuracy" data-info-map-accuracy aria-hidden="true" hidden></span>
                 <span class="info-map__marker" data-info-map-marker aria-hidden="true" hidden></span>
                 <div class="info-map__zoom" data-info-map-zoom hidden>
-                    <button class="info-action" type="button" data-info-map-zoom-in aria-label="{{ labels.map_zoom_in | escape }}">+</button>
-                    <button class="info-action" type="button" data-info-map-zoom-out aria-label="{{ labels.map_zoom_out | escape }}">−</button>
-                    <button class="info-action" type="button" data-info-map-reset aria-label="{{ labels.map_reset | escape }}" title="{{ labels.map_reset | escape }}">↺</button>
+                    <button class="info-action" type="button" data-info-map-zoom-in aria-label="{{ labels.map_zoom_in | escape }}">
+                        <i class="fa-solid fa-plus fa-sm" aria-hidden="true"></i>
+                    </button>
+                    <button class="info-action" type="button" data-info-map-zoom-out aria-label="{{ labels.map_zoom_out | escape }}">
+                        <i class="fa-solid fa-minus fa-sm" aria-hidden="true"></i>
+                    </button>
+                    <button class="info-action" type="button" data-info-map-reset aria-label="{{ labels.map_reset | escape }}" title="{{ labels.map_reset | escape }}">
+                        <i class="fa-solid fa-rotate-left fa-sm" aria-hidden="true"></i>
+                    </button>
                 </div>
                 <a class="info-map__attribution" data-info-map-attribution hidden
                    href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap</a>

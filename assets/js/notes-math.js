@@ -159,7 +159,10 @@
                     try {
                         await action();
                         if (activeMenu !== menu) return;
-                        button.textContent = "✓ " + labels.copied;
+                        const check = document.createElement("i");
+                        check.className = "fa-solid fa-check";
+                        check.setAttribute("aria-hidden", "true");
+                        button.replaceChildren(check, " " + labels.copied);
                         closeTimer = setTimeout(closeMenu, 900);
                     } catch (error) {
                         if (activeMenu !== menu) return;

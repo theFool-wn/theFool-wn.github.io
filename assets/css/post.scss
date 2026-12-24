@@ -117,15 +117,18 @@ html.note-document {
     text-overflow: ellipsis;
 }
 
-.site-nav__brand:hover,
 .site-nav__brand:focus-visible {
     color: var(--site-nav-hover);
     text-decoration: none;
-}
-
-.site-nav__brand:focus-visible {
     outline: 2px solid var(--site-nav-accent);
     outline-offset: 3px;
+}
+
+@media (hover: hover) {
+    .site-nav__brand:hover {
+        color: var(--site-nav-hover);
+        text-decoration: none;
+    }
 }
 
 .note-page__skip {
@@ -218,10 +221,16 @@ html.note-document {
     white-space: nowrap;
 }
 
-.note-article .note-breadcrumb__link:hover,
 .note-article .note-breadcrumb__link:focus-visible {
     color: var(--note-link);
     text-decoration-color: currentColor;
+}
+
+@media (hover: hover) {
+    .note-article .note-breadcrumb__link:hover {
+        color: var(--note-link);
+        text-decoration-color: currentColor;
+    }
 }
 
 .note-breadcrumb__current {
@@ -550,7 +559,6 @@ html.note-document {
 }
 
 .note-prose a,
-.note-prose a:hover,
 .note-prose a:focus-visible {
     color: inherit;
     font-weight: inherit;
@@ -560,8 +568,11 @@ html.note-document {
     overflow-wrap: anywhere;
 }
 
-.note-prose a:hover {
-    text-decoration-color: currentColor;
+@media (hover: hover) {
+    .note-prose a:hover {
+        text-decoration-thickness: 1px;
+        text-decoration-color: currentColor;
+    }
 }
 
 .note-prose__reference {
@@ -929,10 +940,15 @@ html.note-document {
     cursor: pointer;
 }
 
-.math-copy-menu button:hover,
 .math-copy-menu button:focus-visible {
     background: #eaf2f8;
     outline: none;
+}
+
+@media (hover: hover) {
+    .math-copy-menu button:hover {
+        background: #eaf2f8;
+    }
 }
 
 @media screen and (min-width: 861px) {

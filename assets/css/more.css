@@ -66,15 +66,29 @@
     font-size: 0.78em;
 }
 
-.more-page .more-system-card:is(:hover, :focus-visible) {
+.more-page .more-system-card:focus-visible {
     border-color: rgb(61 139 190 / 40%);
     background: rgb(255 255 255 / 72%);
     text-decoration: none;
 }
 
-.more-system-card:is(:hover, :focus-visible) .more-system-card__name {
+.more-system-card:focus-visible .more-system-card__name {
     text-decoration: underline;
     text-underline-offset: 0.16em;
+}
+
+@media (hover: hover) {
+    .more-page .more-system-card:hover {
+        border-color: rgb(61 139 190 / 40%);
+        background: rgb(255 255 255 / 72%);
+        text-decoration: none;
+    }
+
+    .more-system-card:hover .more-system-card__name,
+    .more-page a:hover {
+        text-decoration: underline;
+        text-underline-offset: 0.16em;
+    }
 }
 
 @media (max-width: 460px) {
@@ -91,12 +105,16 @@
         font-size: 1rem;
     }
 
+    .more-system-card__name {
+        font-size: 0.875rem;
+    }
+
     .more-system-card__arrow {
         display: none;
     }
 }
 
-.more-page a:is(:hover, :focus-visible) {
+.more-page a:focus-visible {
     text-decoration: underline;
     text-underline-offset: 0.16em;
 }
@@ -173,8 +191,14 @@
     padding: 0;
 }
 
-.web-editor button:is(:hover, [aria-expanded="false"], [aria-pressed="true"]) {
+.web-editor button:is([aria-expanded="false"], [aria-pressed="true"]) {
     background: #e0eef8;
+}
+
+@media (hover: hover) {
+    .web-editor button:hover {
+        background: #e0eef8;
+    }
 }
 
 .web-editor button:disabled {
@@ -348,9 +372,14 @@
     background: #a5becb;
 }
 
-.web-editor__separator:hover::before,
 .web-editor__panes.web-editor__panes--resizing .web-editor__separator::before {
     background: var(--more-accent);
+}
+
+@media (hover: hover) {
+    .web-editor__separator:hover::before {
+        background: var(--more-accent);
+    }
 }
 
 .web-editor__panes[data-stacked] .web-editor__separator {
@@ -425,10 +454,17 @@ html:has(.web-editor:modal) {
     display: none;
 }
 
-.more-qr__toggle:is(:hover, :focus-visible),
+.more-qr__toggle:focus-visible,
 .more-qr[open] .more-qr__toggle {
     background: #e6f0f9;
     color: #225074;
+}
+
+@media (hover: hover) {
+    .more-qr__toggle:hover {
+        background: #e6f0f9;
+        color: #225074;
+    }
 }
 
 .more-qr :is(summary, a):focus-visible {

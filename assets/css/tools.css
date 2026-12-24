@@ -124,12 +124,17 @@ html:lang(en) .tools-page .tools-group__title {
     line-height: 1.45;
 }
 
-.tools-card__link:is(:hover, :focus-visible) .tools-card__name {
+.tools-card__link:focus-visible .tools-card__name {
     text-decoration: underline;
     text-underline-offset: 0.14em;
 }
 
 @media (hover: hover) {
+    .tools-card__link:hover .tools-card__name {
+        text-decoration: underline;
+        text-underline-offset: 0.14em;
+    }
+
     .tools-page .tools-card:hover {
         border-color: var(--tools-border-hover);
         background-color: var(--tools-surface-hover);

@@ -2,6 +2,7 @@
 {%- assign outline_label = "On this page" -%}
 {%- assign notes_label = "Notes" -%}
 {%- assign back_label = "Back to Notes" -%}
+{%- assign footnote_back_label = "Back to footnote reference" -%}
 {%- assign directory_label = "All notes" -%}
 {%- assign print_label = "Print / Save as PDF" -%}
 {%- assign updated_label = "Updated" -%}
@@ -10,6 +11,7 @@
     {%- assign outline_label = "本文目录" -%}
     {%- assign notes_label = "笔记" -%}
     {%- assign back_label = "返回笔记目录" -%}
+    {%- assign footnote_back_label = "返回正文引用" -%}
     {%- assign directory_label = "所有笔记" -%}
     {%- assign print_label = "打印或保存为 PDF" -%}
     {%- assign updated_label = "更新于" -%}
@@ -120,7 +122,10 @@
                 </aside>
 
                 <div class="note-prose" data-note-prose>
-                    {{ content }}
+                    {%- capture footnote_backlink_start -%}
+                        class="reversefootnote" role="doc-backlink"><i class="fa-solid fa-reply" aria-hidden="true"></i><span class="fa-sr-only">{{ footnote_back_label | escape }} </span>
+                    {%- endcapture -%}
+                    {{ content | replace: 'class="reversefootnote" role="doc-backlink">&#8617;', footnote_backlink_start }}
                 </div>
 
                 <div class="note-article__end" data-note-chrome>

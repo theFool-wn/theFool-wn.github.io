@@ -98,10 +98,6 @@ svg {
     height: 16px;
 }
 
-.update-picker__back:hover {
-    color: white;
-}
-
 .language-switch {
     --language-switch-front-light: #edf5ff;
     --language-switch-front-shade: #b8cde7;
@@ -116,10 +112,6 @@ svg {
     width: 44px;
     height: 44px;
     border-radius: 10px;
-}
-
-.language-switch:hover {
-    background-color: #b3d6ff0c;
 }
 
 .language-switch__icon {
@@ -302,6 +294,14 @@ h1 {
 }
 
 @media (hover: hover) {
+    .update-picker__back:hover {
+        color: white;
+    }
+
+    .language-switch:hover {
+        background-color: #b3d6ff0c;
+    }
+
     .update-choice:hover {
         transform: translateY(-3px);
         box-shadow: 0 16px 27px -10px #0008;

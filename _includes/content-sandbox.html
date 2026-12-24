@@ -17,6 +17,7 @@
         <title>{{ page.title | escape }} | {{ site.title | escape }}</title>
         <link rel="icon" href="{{ '/assets/image/sandbox-icon.svg?v=' | append: site.github.build_revision | relative_url }}" type="image/svg+xml">
         <link rel="stylesheet" href="{{ '/assets/css/sandbox.css?v=' | append: site.github.build_revision | relative_url }}">
+        <link rel="stylesheet" href="{{ '/assets/css/vendor/fontawesome/css/all.min.css?v=' | append: site.github.build_revision | relative_url }}">
         <script type="module" src="{{ '/assets/js/sandbox.js?v=' | append: site.github.build_revision | relative_url }}"></script>
     </head>
     <body class="sandbox">
@@ -128,7 +129,7 @@
                             </button>
                             <a class="sandbox__footer-link" data-sandbox-windows-link href="https://copy.sh/v86/?profile=windows2000&amp;mute=1" target="_blank" rel="noopener noreferrer">
                                 {% if page_is_zh %}打开 v86{% else %}Open v86{% endif %}
-                                <span aria-hidden="true">↗</span>
+                                <i class="fa-solid fa-up-right-from-square fa-xs" aria-hidden="true"></i>
                             </a>
                         </div>
                     </footer>
