@@ -1,0 +1,200 @@
+-   title:
+        en: My Projects
+        zh: 我的项目
+    items:
+        -   name: ZoteroCrossRef
+            url: https://github.com/theFool-wn/ZoteroCrossRef
+            icon: zotero-crossref.png
+            description:
+                en: Add cross-references to Zotero citations in MS Word
+                zh: 为 Zotero 引文添加交叉引用
+        -   name: BUAA GPA Studio
+            url: https://gpa.wangnan.net
+            icon: buaa-gpa.svg
+            description:
+                en: A tool for BUAA GPA calculation
+                zh: 北航成绩与绩点计算工具
+        -   name: BUAA Sign In
+            url: https://sign.wangnan.net
+            icon: buaa-sign-in.svg
+            description:
+                en: A convenient check-in tool for BUAA
+                zh: 北航课堂便捷签到工具
+        -   name: jsMind
+            url: https://wangnan.net/jsMind
+            icon: jsmind.webp
+            description:
+                en: A concise online Mindmap
+                zh: 一个简单的在线思维导图
+        -   name: SalaryTax Calc
+            url: https://tax.wangnan.net
+            icon: salary-tax.svg
+            description:
+                en: Calculate the tax deductions
+                zh: 快速计算薪资劳务扣税
+        -   name: Salary Tracker
+            url: https://salary.wangnan.net
+            icon: salary-tracker.svg
+            description:
+                en: Personal salary tracking tool
+                zh: 轻量化的个人薪资记账工具
+        -   name: bloub widget
+            url: https://bloub.wangnan.net
+            icon: bloub-widget.svg
+            description:
+                en: A zero-dependency widget
+                zh: 一个可爱、零依赖的动画挂件
+        -   name: Joker's Music
+            url: https://jokermusic.wangnan.net
+            icon: joker-music.svg
+            description:
+                en: Music Player about Joker Xue
+                zh: 薛之谦私人音乐播放器
+        -   name: Shen's Music
+            url: https://929hz.wangnan.net
+            icon: shen-music.svg
+            description:
+                en: Music Player about ZhouShen
+                zh: 周深私人音乐播放器
+        -   name: Proxy For CORS
+            url: https://proxy.wangnan.net
+            icon: cors-proxy.svg
+            description:
+                en: Private proxy to bypass CORS
+                zh: 浏览器跨域请求私人代理服务
+-   title:
+        en: Bookmarks
+        zh: 工具收藏
+    items:
+        -   name: diff text
+            url: https://diff.gock.net
+            icon: diff-text.svg
+            description:
+                en: Compare two portions of text in the browser
+                zh: 比较两个文本文件之间的差异
+        -   name: Text Share
+            url: https://ts.gock.net
+            icon: text-share.svg
+            description:
+                en: Sharing texts between devices in real-time, privately
+                zh: 在设备间实时、私密共享文本
+        -   name: FileTransfer
+            url: https://webrtc.touchczy.top
+            icon: windrunnermax.webp
+            description:
+                en: Peer-to-peer file transfer based on WebRTC/WebSocket
+                zh: 点对点文件传输工具
+        -   name: LaTeX Live
+            url: https://www.latexlive.com
+            icon: latexlive.webp
+            description:
+                en: LaTeX online formula editor
+                zh: LaTeX 在线公式编辑器
+        -   name: Tables Generator
+            url: https://www.tablesgenerator.com
+            icon: tables-generator.webp
+            description:
+                en: Tables for LaTeX, HTML, etc.
+                zh: LaTeX/HTML 等表格生成器
+        -   name: draw.io
+            url: https://www.drawio.com
+            icon: drawio.svg
+            description:
+                en: Online diagramming tool
+                zh: 开源、免费图表绘制工具
+        -   name: Wikipedia
+            url: https://wikipedia.org
+            icon: wikipedia.svg
+            description:
+                en: The free online encyclopedia
+                zh: 自由的在线百科全书
+        -   name: FolderPort
+            url: https://folderport.com
+            icon: folderport.svg
+            description:
+                en: Online folder sharing tool
+                zh: 在线文件夹分享工具
+        -   name: PearOCR
+            url: https://pearocr.com
+            icon: pearocr.webp
+            description:
+                en: Free and safe OCR tool
+                zh: 安全免费的图片文字识别工具
+        -   name: CTMS
+            url: https://ctms.engin.umich.edu
+            icon: ctms.svg
+            description:
+                en: Control tutorials for MATLAB & Simulink
+                zh: Matlab & Simulink 控制教程
+        -   name: Desmos
+            url: https://www.desmos.com
+            icon: desmos.webp
+            description:
+                en: Multi-function online calculator and graphing
+                zh: 多功能在线计算器与函数绘制
+        -   name: MathDF
+            url: https://mathdf.com
+            icon: mathdf.svg
+            description:
+                en: Online solver for differential or integrals, etc.
+                zh: 微分、积分等在线求解器
+        -   name: ToolKnit
+            url: https://toolknit.com
+            icon: toolknit.svg
+            description:
+                en: Free Browser Tool Collection
+                zh: 免费浏览器工具集合
+        -   name: PDF24 Tools
+            url: https://tools.pdf24.org
+            icon: pdf24.webp
+            description:
+                en: Free online PDF tools
+                zh: 免费的在线 PDF 工具
+        -   name: File Converter
+            url: https://cdkm.com
+            icon: file-converter.webp
+            description:
+                en: Online file format converter
+                zh: 在线文件格式转换器
+        -   name: bloub
+            url: https://bloub.vercel.app
+            icon: bloub.svg
+            description:
+                en: An SVG recreation of xAI bot
+                zh: xAI 机器人头像的 SVG 复刻
+        -   name: DnD Resume
+            url: https://dnd-resume.com
+            icon: dnd-resume.svg
+            description:
+                en: Online, quick resume builder
+                zh: 在线快速简历制作器
+        -   name: ResumeBuilder
+            url: https://windrunnermax.github.io/ResumeBuilder
+            icon: resume-builder.webp
+            description:
+                en: Highly flexible resume builder
+                zh: 高自由度简历制作器
+        -   name: YOUQU Home
+            url: https://youquhome.com
+            icon: youquhome.webp
+            description:
+                en: Home of interesting websites
+                zh: 有趣网址之家
+        -   name: 100,000 Stars
+            url: https://stars.chromeexperiments.com
+            icon: 100000-stars.webp
+            description:
+                en: Visualization of the stars
+                zh: 对恒星附近的交互式可视化
+        -   name: Human Artifacts
+            url: https://solar-system-atlas.pages.dev
+            icon: human-artifacts.svg
+            description:
+                en: Solar System Atlas
+                zh: 太阳系图谱
+        -   name: Silk
+            url: http://weavesilk.com
+            icon: silk.webp
+            description:
+                en: Interactive generative art
+                zh: 互动生成艺术

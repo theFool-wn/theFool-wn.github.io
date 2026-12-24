@@ -1,0 +1,39 @@
+---
+title: Genact
+lang: en
+
+permalink: /genact
+---
+
+<!DOCTYPE html>
+<html lang="{{ page.lang | escape }}">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#000000">
+        <title>{{ page.title | escape }} | {{ site.title | escape }}</title>
+        <link rel="icon" type="image/png" href="{{ '/assets/image/genact-icon.png?v=' | append: site.github.build_revision | relative_url }}">
+        <link rel="stylesheet" href="{{ '/assets/js/vendor/xterm/xterm.css?v=' | append: site.github.build_revision | relative_url }}">
+        <style>
+            html,
+            body {
+                height: 100%;
+                margin: 0;
+                background: #000;
+            }
+
+            #terminal {
+                height: 100%;
+                overflow: hidden;
+            }
+
+            .xterm-viewport {
+                overflow: hidden !important;
+            }
+        </style>
+        <script type="module" src="{{ '/assets/js/genact.js?v=' | append: site.github.build_revision | relative_url }}"></script>
+    </head>
+    <body>
+        <div id="terminal"></div>
+    </body>
+</html>

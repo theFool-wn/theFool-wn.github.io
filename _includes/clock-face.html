@@ -1,0 +1,12 @@
+<span class="info-clock-face" aria-hidden="true">
+    {% for tick in (0..11) %}
+    <span class="info-clock-face__tick" style="--info-tick-angle: {{ tick | times: 30 }}deg"></span>
+    {% endfor %}
+    <span class="info-clock-face__number info-clock-face__number--north">12</span>
+    <span class="info-clock-face__number info-clock-face__number--east">3</span>
+    <span class="info-clock-face__number info-clock-face__number--south">6</span>
+    <span class="info-clock-face__number info-clock-face__number--west">9</span>
+    <span class="info-clock-face__hand info-clock-face__hand--hour"></span>
+    <span class="info-clock-face__hand info-clock-face__hand--minute"></span>
+    <span class="info-clock-face__hand info-clock-face__hand--second"></span>
+</span>

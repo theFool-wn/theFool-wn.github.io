@@ -1,0 +1,74 @@
+{%- assign list_lang = include.lang | default: site.lang | default: "en" -%}
+{%- assign pinned_notes = site.posts | where: "pinned", true -%}
+{%- assign other_notes = site.posts | where_exp: "note", "note.pinned != true" -%}
+{%- assign listed_notes = pinned_notes | concat: other_notes -%}
+
+<ol class="notes-list" {% if include.filterable %}id="notes-results" data-notes-list{% endif %}>
+    {% for note in listed_notes %}
+        {%- assign actual_lang = note.lang | default: site.lang -%}
+        {%- assign title_en = note.title -%}
+        {%- assign title_zh = note.title -%}
+        {%- assign title_lang_en = actual_lang -%}
+        {%- assign title_lang_zh = actual_lang -%}
+        {%- if note.title_alt and note.title_alt != empty -%}
+            {%- if actual_lang == "zh" -%}
+                {%- assign title_en = note.title_alt -%}
+                {%- assign title_lang_en = "en" -%}
+            {%- else -%}
+                {%- assign title_zh = note.title_alt -%}
+                {%- assign title_lang_zh = "zh" -%}
+            {%- endif -%}
+        {%- endif -%}
+        {%- assign display_title = title_en -%}
+        {%- assign title_lang = title_lang_en -%}
+        {%- if list_lang == "zh" -%}
+            {%- assign display_title = title_zh -%}
+            {%- assign title_lang = title_lang_zh -%}
+        {%- endif -%}
+        {%- assign note_path = note.url | relative_url -%}
+        {%- if include.filterable -%}
+            {%- assign keywords = note.keywords -%}
+            {%- if actual_lang != list_lang and note.keywords_alt and note.keywords_alt != empty -%}
+                {%- assign keywords = note.keywords_alt -%}
+            {%- endif -%}
+            {%- assign keyword_labels = "" | split: "," -%}
+            {%- for keyword in keywords -%}
+                {%- assign label = keyword | strip -%}
+                {%- unless label == empty -%}
+                    {%- assign keyword_labels = keyword_labels | push: label -%}
+                {%- endunless -%}
+            {%- endfor -%}
+            {%- assign keyword_labels = keyword_labels | uniq -%}
+        {%- endif -%}
+        <li {% if include.filterable %}data-note-keywords="{{ keyword_labels | jsonify | escape }}" data-note-search="{{ note.title | escape }} {{ note.title_alt | escape }} {{ note.keywords | join: ' ' | escape }} {{ note.keywords_alt | join: ' ' | escape }}"{% endif %}>
+            <span class="notes-list__entry">
+                <a class="notes-list__title" href="{{ note_path | escape }}?nav={{ list_lang }}"
+                   lang="{{ title_lang | escape }}" hreflang="{{ actual_lang | escape }}"
+                   {% if include.current == note.url %}aria-current="page"{% endif %}
+                   {% if include.contextual %}
+                   data-note-label-en="{{ title_en | escape }}"
+                   data-note-label-zh="{{ title_zh | escape }}"
+                   data-note-text-lang-en="{{ title_lang_en | escape }}"
+                   data-note-text-lang-zh="{{ title_lang_zh | escape }}"
+                   data-note-href-en="{{ note_path | escape }}?nav=en"
+                   data-note-href-zh="{{ note_path | escape }}?nav=zh"
+                   {% endif %}>
+                    {{- display_title | escape -}}
+                </a>
+                {% if note.pinned == true %}
+                <span class="notes-list__pin" role="img"
+                      aria-label="{% if list_lang == 'zh' %}置顶{% else %}Pinned{% endif %}"
+                      {% if include.contextual %}data-note-aria-en="Pinned" data-note-aria-zh="置顶"{% endif %}>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                         stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <g transform="rotate(42 12 12)">
+                            <path d="M8 3h8l-1 1.5v4.8l3 3v1.7H6v-1.7l3-3V4.5L8 3Z"/>
+                            <path d="M12 14v7"/>
+                        </g>
+                    </svg>
+                </span>
+                {% endif %}
+            </span>
+        </li>
+    {% endfor %}
+</ol>

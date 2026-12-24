@@ -1,0 +1,107 @@
+{%- assign labels = site.data.information[page.lang] -%}
+<link rel="stylesheet" href="{{ '/assets/css/information.css?v=' | append: site.github.build_revision | relative_url }}">
+
+<div class="info-page" data-information data-clarity-mask="True"
+     data-world-map="{{ '/assets/data/world-land.json?v=' | append: site.github.build_revision | relative_url }}">
+    <script type="application/json" data-info-strings>{{ labels.runtime | jsonify }}</script>
+    <h2>{{ labels.intro | escape }}</h2>
+    <noscript><p class="info-section__note">{{ labels.requires_js | escape }}</p></noscript>
+
+    <div class="info-page__utility">
+        {% include clock.html labels=labels.clock runtime=labels.runtime %}
+        <a class="info-fireworks" href="{{ '/fireworks' | relative_url }}" target="_blank" rel="noopener noreferrer">
+            <i class="fa-solid fa-wand-sparkles" aria-hidden="true"></i>
+            <span class="info-fireworks__label">{{ labels.fireworks | escape }}</span>
+            <img class="info-fireworks__external" src="{{ '/assets/image/external-link.svg?v=' | append: site.github.build_revision | relative_url }}"
+                 width="16" height="16" alt="">
+        </a>
+    </div>
+
+    <section class="info-section" aria-labelledby="info-network">
+        <div class="info-section__heading">
+            <h2 id="info-network">{{ labels.network | escape }}</h2>
+            <button type="button" class="info-action" data-info-refresh disabled>{{ labels.refresh_network | escape }}</button>
+        </div>
+        <dl class="info-lines">
+            {% include rows.html labels=labels.fields hints=labels.hints fields="ipv4 ipv6 ip_type risk_score isp asn online connection" %}
+        </dl>
+        <p class="info-section__note" data-info-network-status role="status"></p>
+        <details class="info-details">
+            <summary>{{ labels.network_details | escape }}</summary>
+            <dl class="info-lines">
+                {% include rows.html labels=labels.fields hints=labels.hints fields="classified_ip organization proxy vpn tor hosting effective_type downlink rtt page_response site_protocol document_size save_data" %}
+            </dl>
+        </details>
+    </section>
+
+    <section class="info-section" aria-labelledby="info-location">
+        <h2 id="info-location">{{ labels.location | escape }}</h2>
+        <div class="info-map__toolbar">
+            <div class="info-map__sources" role="group" aria-label="{{ labels.location_sources | escape }}">
+                <button type="button" data-info-map-source="ip" aria-pressed="true">{{ labels.ip_location | escape }}</button>
+                <button type="button" data-info-map-source="device" aria-pressed="false" disabled>{{ labels.device_location | escape }}</button>
+            </div>
+            <button type="button" class="info-action" data-info-map-mode aria-controls="info-map-viewport" disabled>
+                {{ labels.runtime.map_detail | escape }}
+            </button>
+        </div>
+        <figure class="info-map" data-info-map>
+            <div id="info-map-viewport" class="info-map__viewport">
+                <canvas class="info-map__plot" data-info-map-world aria-hidden="true"></canvas>
+                <div class="info-map__tiles" data-info-map-tiles aria-hidden="true" hidden></div>
+                <span class="info-map__accuracy" data-info-map-accuracy aria-hidden="true" hidden></span>
+                <span class="info-map__marker" data-info-map-marker aria-hidden="true" hidden></span>
+                <div class="info-map__zoom" data-info-map-zoom hidden>
+                    <button class="info-action" type="button" data-info-map-zoom-in aria-label="{{ labels.map_zoom_in | escape }}">+</button>
+                    <button class="info-action" type="button" data-info-map-zoom-out aria-label="{{ labels.map_zoom_out | escape }}">−</button>
+                    <button class="info-action" type="button" data-info-map-reset aria-label="{{ labels.map_reset | escape }}" title="{{ labels.map_reset | escape }}">↺</button>
+                </div>
+                <a class="info-map__attribution" data-info-map-attribution hidden
+                   href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap</a>
+            </div>
+            <figcaption class="info-map__caption">
+                <span data-info-map-caption>{{ labels.runtime.no_map_point | escape }}</span>
+                <span data-info-map-status role="status"></span>
+            </figcaption>
+        </figure>
+        <h3 class="info-section__subheading">{{ labels.ip_location_details | escape }}</h3>
+        <dl class="info-lines">
+            {% include rows.html labels=labels.fields hints=labels.hints fields="country region city postal ip_zone ip_coordinates ip_source" %}
+        </dl>
+        <div class="info-section__heading info-section__heading--location">
+            <h3 class="info-section__subheading">{{ labels.device_location | escape }}</h3>
+            <button type="button" class="info-action" data-info-locate
+                    data-allow-label="{{ labels.allow_location | escape }}" disabled>{{ labels.allow_location | escape }}</button>
+        </div>
+        <p class="info-section__note" data-info-location-status role="status">{{ labels.runtime.needs_permission | escape }}</p>
+        <dl class="info-lines">
+            {% include rows.html labels=labels.fields hints=labels.hints initial=labels.runtime.needs_permission fields="coordinates accuracy altitude speed heading fix_time" %}
+        </dl>
+    </section>
+
+    <div class="info-section__columns">
+        <section class="info-section" aria-labelledby="info-browser">
+            <h2 id="info-browser">{{ labels.browser | escape }}</h2>
+            <dl class="info-lines">
+                {% include rows.html labels=labels.fields hints=labels.hints fields="browser system platform form model architecture cpu memory touch" %}
+            </dl>
+        </section>
+        <section class="info-section" aria-labelledby="info-display">
+            <h2 id="info-display">{{ labels.display | escape }}</h2>
+            <dl class="info-lines">
+                {% include rows.html labels=labels.fields hints=labels.hints fields="screen available_screen viewport visual_zoom dpr color orientation color_scheme languages time_zone utc_offset" %}
+            </dl>
+        </section>
+    </div>
+    <details class="info-details info-details--browser">
+        <summary>{{ labels.browser_details | escape }}</summary>
+        <dl class="info-lines">
+            {% include rows.html labels=labels.fields hints=labels.hints fields="system_version pointer hovering cookies secure privacy_signal" %}
+            <div class="info-lines__user-agent">
+                <dt>{{ labels.fields.user_agent | escape }}</dt>
+                <dd><blockquote><code data-info-value="user_agent">—</code></blockquote></dd>
+            </div>
+        </dl>
+    </details>
+</div>
+<script type="module" src="{{ '/assets/js/information.js?v=' | append: site.github.build_revision | relative_url }}"></script>

@@ -1,0 +1,158 @@
+{%- assign details = site.data.details -%}
+{%- assign home_lang = page.lang | default: site.lang | default: "en" -%}
+{%- assign words = details.labels[home_lang] -%}
+<link rel="stylesheet" href="{{ '/assets/css/home.css?v=' | append: site.github.build_revision | relative_url }}">
+
+<div class="home-content">
+    {%- assign home_intro = details.intro[home_lang] -%}
+    {%- if home_intro and home_intro != empty -%}
+    <h2 class="home-content__intro">{{ home_intro | escape }}</h2>
+    <hr class="home-content__intro-rule">
+    {%- endif -%}
+
+    {%- assign topics = details.research[home_lang] -%}
+    {%- if topics.size > 0 -%}
+    <section class="home-content__section" aria-labelledby="home-research">
+        <h2 id="home-research">{{ words.research | escape }}</h2>
+        <div class="home-content__research">
+            {% for topic in topics %}
+            <span class="home-content__research-tag">{{ topic | escape }}</span>
+            {% endfor %}
+        </div>
+    </section>
+    {%- endif -%}
+
+    <section class="home-content__section" aria-labelledby="home-publications" hidden
+             data-home-publications
+             data-source="{{ '/assets/data/publications.bib?v=' | append: site.github.build_revision | relative_url }}"
+             data-site-root="{{ '/' | relative_url }}"
+             data-author-limit="{{ site.publication_author_limit | default: 0 | escape }}"
+             data-author-name="{{ details.author_name | jsonify | escape }}"
+             data-labels="{{ words.citation | jsonify | escape }}">
+        <h2 id="home-publications">{{ words.publications | escape }}</h2>
+        <ol class="home-content__publication-list" data-paper-list role="list"></ol>
+
+        <template data-paper-template>
+            <li class="home-paper">
+                <span data-paper-number aria-hidden="true"></span>
+                <div>
+                    <p class="home-paper__text">
+                        <span data-paper-text></span>
+                        <button class="home-action home-paper__cite" type="button" aria-haspopup="dialog"
+                                aria-expanded="false" data-cite-toggle>
+                            <i class="fa-solid fa-quote-left" aria-hidden="true"></i><code>cite</code>
+                        </button>
+                    </p>
+                    <dialog class="home-citation" data-cite-panel>
+                        <div class="home-citation__heading">
+                            <h3 data-cite-title>{{ words.citation.title | escape }}</h3>
+                            <button class="home-action home-citation__close" type="button"
+                                    aria-label="{{ words.citation.close | escape }}" data-cite-close autofocus>×</button>
+                        </div>
+                        <div class="home-citation__formats" role="group" aria-label="{{ words.citation.format | escape }}">
+                            <button class="home-action" type="button" data-cite-format="gbt" aria-pressed="false">GB/T 7714-2025</button>
+                            <button class="home-action" type="button" data-cite-format="apa" aria-pressed="false">APA</button>
+                            <button class="home-action" type="button" data-cite-format="mla" aria-pressed="false">MLA</button>
+                            <button class="home-action" type="button" data-cite-format="chicago" aria-pressed="false">Chicago</button>
+                            <button class="home-action" type="button" data-cite-format="ieee" aria-pressed="false">IEEE</button>
+                            <button class="home-action" type="button" data-cite-format="bibtex" aria-pressed="false">BibTeX</button>
+                        </div>
+                        <textarea class="home-citation__text" rows="4" readonly
+                                  aria-label="{{ words.citation.text | escape }}" data-cite-text></textarea>
+                        <div class="home-citation__actions">
+                            <button class="home-action" type="button" aria-live="polite" data-copy-citation disabled>{{ words.citation.copy | escape }}</button>
+                            <span role="status" data-cite-status></span>
+                        </div>
+                    </dialog>
+                </div>
+            </li>
+        </template>
+    </section>
+
+    {%- assign detail_sections = "research_projects,experience,education" | split: "," -%}
+    {% for kind in detail_sections %}
+        {%- assign detail_fields = "period,organization,department,role" | split: "," -%}
+        {%- if kind == "research_projects" -%}
+            {%- assign detail_fields = "type,title,period,role" | split: "," -%}
+        {%- endif -%}
+        {%- capture list_items -%}
+            {%- for record in details[kind] -%}
+                {%- capture line -%}
+                    {%- assign separator = "" -%}
+                    {%- for field in detail_fields -%}
+                        {%- assign value = record[field][home_lang] -%}
+                        {%- if value and value != empty -%}
+                            {{- separator -}}{{- value | escape -}}
+                            {%- assign separator = words.separator -%}
+                        {%- endif -%}
+                    {%- endfor -%}
+                {%- endcapture -%}
+                {%- if line != empty -%}
+                <li>{{ line }}
+                    {%- assign contributions = record.contributions[home_lang] -%}
+                    {%- if contributions.size > 0 -%}
+                    <ul class="home-content__list">
+                        {% for contribution in contributions %}
+                        <li>{{ contribution | escape }}</li>
+                        {% endfor %}
+                    </ul>
+                    {%- endif -%}
+                </li>
+                {%- endif -%}
+            {%- endfor -%}
+        {%- endcapture -%}
+        {% if list_items != empty %}
+        <section class="home-content__section" aria-labelledby="home-{{ kind }}">
+            <h2 id="home-{{ kind }}">{{ words[kind] | escape }}</h2>
+            <ul class="home-content__list{% if kind == 'research_projects' %} home-content__list--projects{% endif %}" role="list">{{ list_items }}</ul>
+        </section>
+        {% endif %}
+    {% endfor %}
+
+    {%- capture honor_items -%}
+        {%- for honor in details.honors -%}
+            {%- assign title = honor[home_lang] -%}
+            {%- if title and title != empty -%}
+                <li>{{ title | escape }}</li>
+            {%- elsif home_lang == "en" and honor.zh and honor.zh != empty -%}
+                <li lang="zh">{{ honor.zh | escape }}</li>
+            {%- endif -%}
+        {%- endfor -%}
+    {%- endcapture -%}
+    {%- if honor_items != empty -%}
+    <section class="home-content__section" aria-labelledby="home-honors">
+        <h2 id="home-honors">{{ words.honors | escape }}</h2>
+        <ul class="home-content__list">{{ honor_items }}</ul>
+    </section>
+    {%- endif -%}
+
+    {%- if details.skills.size > 0 -%}
+    <section class="home-content__section" aria-labelledby="home-skills">
+        <h2 id="home-skills">{{ words.skills | escape }}</h2>
+        <ul class="home-content__list">
+            {% for group in details.skills %}
+            <li><strong>{{ group.label[home_lang] | escape }}</strong>&ensp;{{ group.items | join: words.separator | escape }}</li>
+            {% endfor %}
+        </ul>
+    </section>
+    {%- endif -%}
+    
+    {%- capture interest_items -%}
+        {%- assign separator = "" -%}
+        {%- for interest in details.interests -%}
+            {%- assign title = interest[home_lang] -%}
+            {%- if title and title != empty -%}
+                {{- separator -}}
+                {{- title | escape -}}
+                {%- assign separator = " • " -%}
+            {%- endif -%}
+        {%- endfor -%}
+    {%- endcapture -%}
+    {%- if interest_items != empty -%}
+    <section class="home-content__section" aria-labelledby="home-interests">
+        <h2 id="home-interests">{{ words.interests | escape }}</h2>
+        <p>{{ interest_items }}</p>
+    </section>
+    {%- endif -%}
+</div>
+<script type="module" src="{{ '/assets/js/home-publications.js?v=' | append: site.github.build_revision | relative_url }}"></script>

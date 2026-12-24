@@ -1,0 +1,11 @@
+<div class="info-clock-dialog__timer-field">
+    <label for="info-timer-{{ include.unit }}">{{ include.label | escape }}</label>
+    <div class="info-timer-stepper">
+        <input id="info-timer-{{ include.unit }}" type="number" inputmode="numeric" min="0"
+               max="{{ include.max }}" value="{{ include.value }}" required data-timer-{{ include.unit }}>
+        <div class="info-timer-stepper__buttons">
+            <button type="button" aria-label="{{ include.up | escape }}" data-timer-step="1"></button>
+            <button type="button" aria-label="{{ include.down | escape }}" data-timer-step="-1"></button>
+        </div>
+    </div>
+</div>

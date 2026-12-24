@@ -1,0 +1,772 @@
+{%- assign alternate_lang = 'en' -%}
+{%- if page.lang == 'en' -%}
+    {%- assign alternate_lang = 'zh' -%}
+{%- endif -%}
+{%- assign alternate_page = site.pages | where: 'translation_key', page.translation_key | where: 'lang', alternate_lang | first -%}
+{%- capture more_url -%}
+    {% include localized-url.html key="more" lang=page.lang %}
+{%- endcapture -%}
+{%- assign zh = false -%}
+{%- if page.lang == 'zh' -%}
+    {%- assign zh = true -%}
+{%- endif -%}
+<!DOCTYPE html>
+<html lang="{{ page.lang | escape }}">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+        <meta name="theme-color" content="#090f19">
+        <title>{{ page.title | escape }} | {{ site.title | escape }}</title>
+        <link rel="icon" type="image/svg+xml" href="{{ '/assets/image/update-icon.svg?v=' | append: site.github.build_revision | relative_url }}">
+        <link rel="stylesheet" href="{{ '/assets/css/update.css?v=' | append: site.github.build_revision | relative_url }}">
+        <script src="{{ '/assets/js/update.js?v=' | append: site.github.build_revision | relative_url }}" defer></script>
+    </head>
+    <body class="update-page">
+        <svg xmlns="http://www.w3.org/2000/svg" class="update-page__defs" aria-hidden="true" focusable="false">
+            <defs>
+                <symbol id="win-square" viewBox="0 0 64 64">
+                    <path fill="currentColor" d="M2 2h28v28H2zM34 2h28v28H34zM2 34h28v28H2zM34 34h28v28H34z"/>
+                </symbol>
+                <symbol id="win-taper" viewBox="0 0 64 64">
+                    <path fill="currentColor" d="M1 10 26 6.5V30H1zM29 6 63 1V30H29zM1 33H26v24L1 53.5zM29 33H63v30L29 58z"/>
+                </symbol>
+                <symbol id="apple" viewBox="0 0 100 116">
+                    <path fill="currentColor" d="M51.6 26.4C50.6 19.3 54.2 12.6 58 8.5 62.2 3.9 69.5 0 75 .2c.4 6.8-2.3 13-6.7 18-4.1 4.9-10.4 8.6-16.7 8.2ZM50 33.6c-5.8 0-13.2-6.2-22-6.2C11.1 27.4.4 42.7.4 61.2c0 20.8 11.6 40 20.6 49.5 7.5 8.1 13 4.1 19 1.8 6.7-2.6 11.6-4.3 20.7-.7 6.3 2.5 12.2 6.4 19.6-.4 8.2-7.5 15.1-20.6 18-29.1-14.8-6.3-19.4-21.8-13-34.6 2.4-4.7 6.1-7.7 9.2-9.9C87 27.4 75 24.7 65.7 27.4 59.4 29.1 54.1 33.6 50 33.6Z"/>
+                </symbol>
+                <symbol id="ubuntu" viewBox="0 0 64 64">
+                    <g fill="currentColor">
+                        <circle cx="7" cy="32" r="6"/><circle cx="45" cy="10" r="6"/><circle cx="45" cy="54" r="6"/>
+
+                    </g>
+                    <g fill="none" stroke="currentColor" stroke-width="8.5">
+                        <path d="M13.7 22.8A20.5 20.5 0 0 1 20 15.4M23.6 13.3A20.5 20.5 0 0 1 35.5 11.8M47.7 18.8A20.5 20.5 0 0 1 52.4 30M52.4 34A20.5 20.5 0 0 1 47.7 45.2M35.5 52.2A20.5 20.5 0 0 1 23.6 50.7M20 48.6A20.5 20.5 0 0 1 13.7 41.2"/>
+                    </g>
+                </symbol>
+                <linearGradient id="red-flag" x2="1" y2=".24">
+                    <stop stop-color="#f46419"/><stop offset=".43" stop-color="#ffad39"/><stop offset="1" stop-color="#d42a0d"/>
+                </linearGradient>
+                <linearGradient id="green-flag" x2="1" y2=".36">
+                    <stop stop-color="#4f960e"/><stop offset=".55" stop-color="#82bb0e"/><stop offset="1" stop-color="#b9f347"/>
+                </linearGradient>
+                <linearGradient id="blue-flag" x2="1" y2=".25">
+                    <stop stop-color="#177ad5"/><stop offset=".52" stop-color="#57d2ff"/><stop offset="1" stop-color="#035cc7"/>
+                </linearGradient>
+                <linearGradient id="gold-flag" x2="1" y2=".28">
+                    <stop stop-color="#ff9d02"/><stop offset=".53" stop-color="#ffbd04"/><stop offset="1" stop-color="#ffef5c"/>
+                </linearGradient>
+                <symbol id="windows-flag" viewBox="0 0 106 94">
+                    <g transform="skewX(-14) translate(24 0)">
+                        <path fill="url(#red-flag)" d="M0 9Q18-4 38 7V45Q18 34 0 47Z"/>
+                        <path fill="url(#green-flag)" d="M42 9Q61 19 80 7V45Q61 57 42 47Z"/>
+                        <path fill="url(#blue-flag)" d="M0 51Q18 38 38 49V87Q18 76 0 89Z"/>
+                        <path fill="url(#gold-flag)" d="M42 51Q61 61 80 49V87Q61 99 42 89Z"/>
+                    </g>
+                </symbol>
+                <symbol id="android" viewBox="0 0 120 74">
+                    <path d="m23 4 14 24m60-24L83 28" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+                    <path fill-rule="evenodd" fill="currentColor" d="M1 73a59 57 0 0 1 118 0ZM32.5 54a5.2 5.2 0 1 0 0-10.4 5.2 5.2 0 1 0 0 10.4ZM87.5 54a5.2 5.2 0 1 0 0-10.4 5.2 5.2 0 1 0 0 10.4Z"/>
+                </symbol>
+                <symbol id="device" viewBox="0 0 68 68">
+                    <path fill="currentColor" d="M33 1c23 0 25 1 30 6s5 10 5 27c0 19 0 23-5 28s-12 5-30 5S10 67 5 62 0 52 0 34 0 12 5 7 11 1 33 1Z"/>
+                    <text x="34" y="44" text-anchor="middle" fill="#362554" font-family="Arial,sans-serif" font-size="29" font-weight="600" letter-spacing="-1">iOS</text>
+                </symbol>
+            </defs>
+        </svg>
+        <main class="update-picker" data-update-picker>
+            <nav class="update-picker__nav" aria-label="{{ page.title | escape }}">
+                <a class="update-picker__back" href="{{ more_url | relative_url | escape }}">
+                    <svg
+                        viewBox="0 0 20 20"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.65"
+                        stroke-linejoin="round"
+                        stroke-linecap="round"
+                        aria-hidden="true"
+                    >
+                        <path d="M17 10H3m6.5-6.5L3 10l6.5 6.5"/>
+                    </svg>
+                    {% if zh %}返回更多{% else %}Back to More{% endif %}
+                </a>
+                <span class="update-picker__label">
+                    <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.7"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                    >
+                        <path d="M20 5v5h-5M4 19v-5h5M4.6 8a8.3 8.3 0 0 1 15.2 1.5M19.4 16a8.3 8.3 0 0 1-15.2-1.5"/>
+                    </svg>
+                    {{ page.title | escape }}
+                </span>
+                {% include language-switch.html lang=page.lang alternate=alternate_page %}
+            </nav>
+
+            <h1>{% if zh %}选择系统{% else %}Choose a system{% endif %}</h1>
+            <div class="update-picker__choices" data-update-choices>
+                <button type="button" class="update-choice" data-system="windows-11">
+                    <span class="update-choice__art update-choice__art--eleven" aria-hidden="true">
+                        <svg class="update-wall" viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice">
+                            <defs>
+                                <linearGradient id="silk" x1=".1" y1="0" x2=".92" y2=".65">
+                                    <stop stop-color="#b6f0ff"/><stop offset=".18" stop-color="#64cbff"/>
+                                    <stop offset=".54" stop-color="#0872ff"/><stop offset=".78" stop-color="#093cb9"/><stop offset="1" stop-color="#001344"/>
+                                </linearGradient>
+                                <linearGradient id="drape" x2=".8" y2=".38">
+                                    <stop stop-color="#263daf"/><stop offset=".56" stop-color="#357eff"/><stop offset="1" stop-color="#0d2894"/>
+                                </linearGradient>
+                                <path id="fold" d="M-59 201C24 113 88 159 99 73S203 12 250 76 405 85 453 25V253H-59Z"/>
+                            </defs>
+                            <path d="M-18 113Q25 123 61 46T214 -35H426V230H-18Z" fill="url(#drape)"/>
+                            <g fill="url(#silk)" stroke="#80cfff" stroke-width=".8">
+                                <use href="#fold" transform="translate(-12 -40) rotate(-17 220 140)"/>
+                                <use href="#fold" transform="translate(-35 14) rotate(-17 220 140)"/>
+                                <use href="#fold" transform="translate(0 41) rotate(-12 220 140)"/>
+                                <use href="#fold" transform="translate(-15 65) rotate(-26 220 140)"/>
+                                <use href="#fold" transform="translate(130 23) rotate(33 240 160) scale(.8 1.1)"/>
+                            </g>
+                        </svg>
+                        <svg class="update-choice__mark">
+                            <use href="#win-square"/>
+                        </svg>
+                    </span>
+                    <span class="update-choice__caption">Windows 11</span>
+                </button>
+                <button type="button" class="update-choice" data-system="windows-10">
+                    <span class="update-choice__art update-choice__art--ten" aria-hidden="true">
+                        <svg class="update-wall" viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice">
+                            <defs>
+                                <linearGradient id="ray"><stop stop-color="#08a5ff" stop-opacity=".04"/><stop offset="1" stop-color="#76f4ff" stop-opacity=".8"/></linearGradient>
+                            </defs>
+                            <g fill="url(#ray)">
+                                <path d="M-10 -3 176 74V108L-10 110Z"/>
+                                <path d="M-10 238 176 145V112L-10 117Z"/>
+                                <path d="M-10 -51 218 69V108L-10 30Z" opacity=".58"/>
+                                <path d="M-10 220 218 145V112L-10 169Z" opacity=".58"/>
+                            </g>
+                            <g fill="none" stroke="#52f1ff" stroke-width="2" opacity=".39">
+                                <path d="M175 0V220M218 0V220M273 0V220M90 110H400M135 79 395 41M135 140 395 178"/>
+                            </g>
+                            <path d="M273 61 411 0V220L273 159Z" fill="#060b3d" opacity=".2"/>
+                        </svg>
+                        <svg class="update-choice__mark">
+                            <use href="#win-taper"/>
+                        </svg>
+                    </span>
+                    <span class="update-choice__caption">Windows 10</span>
+                </button>
+                <button type="button" class="update-choice" data-system="macos">
+                    <span class="update-choice__art update-choice__art--mac" aria-hidden="true">
+                        <svg class="update-wall" viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice">
+                            <defs>
+                                <linearGradient id="island" x1=".2" y1="0" x2=".58" y2="1">
+                                    <stop stop-color="#ffac84"/><stop offset=".5" stop-color="#ff6553"/><stop offset="1" stop-color="#d01445"/>
+                                </linearGradient>
+                                <linearGradient id="sea" x1="0" y1=".43" x2=".8" y2="1">
+                                    <stop stop-color="#6635a9"/><stop offset=".5" stop-color="#3d38c4"/><stop offset="1" stop-color="#008ade"/>
+                                </linearGradient>
+                            </defs>
+                            <path d="M0 0H400V218H0Z" fill="#8426a0"/>
+                            <path d="M0 -12C99 4 136 120 299 55L400 -3V220H0Z" fill="#e0215e"/>
+                            <path d="M-30 6C97 13 111 195 249 97 286 71 313 68 420 -16L438 243H-30Z" fill="url(#island)"/>
+                            <path d="M-30 35C64 26 75 188 208 160S319 44 416 38L424 230H-30Z" fill="#fcb690"/>
+                            <path d="M0 78C98 122 95 207 245 161S313 107 411 88V220H0Z" fill="#e8486e"/>
+                            <path d="M-1 67C66 73 97 172 215 174S312 132 408 131V220H0Z" fill="url(#sea)"/>
+                            <path d="M0 142Q50 112 108 177T304 220H0Z" fill="#0561d3"/>
+                        </svg>
+                        <svg class="update-choice__mark">
+                            <use href="#apple"/>
+                        </svg>
+                    </span>
+                    <span class="update-choice__caption">macOS</span>
+                </button>
+                <button type="button" class="update-choice" data-system="ubuntu">
+                    <span class="update-choice__art update-choice__art--ubuntu" aria-hidden="true">
+                        <svg class="update-wall" viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice">
+                            <path d="M0 0 145 0 227 91 0 188Z" fill="#ff8750" opacity=".28"/>
+                            <path d="M0 156 339 0H400L192 182 0 220Z" fill="#e73932" opacity=".23"/>
+                            <path d="M243 220 400 55V220Z" fill="#3b093c" fill-opacity=".29"/>
+                            <g fill="none" stroke="#ffc98e" stroke-width="1.25" opacity=".47">
+                                <path d="M-6 148 45 93 73 12 104 73 135 83 92 125 82 176 12 222ZM45 93 104 73 82 176 45 93 92 125M73 12 92 125"/>
+                                <path d="M421 124 355 98 333 35 289 128 309 182 267 234M355 98 289 128 391 159 382 229 309 182 355 98 391 159 411 129M333 35 309 182"/>
+                            </g>
+                        </svg>
+                        <svg class="update-choice__mark">
+                            <use href="#ubuntu"/>
+                        </svg>
+                    </span>
+                    <span class="update-choice__caption">Ubuntu</span>
+                </button>
+                <button type="button" class="update-choice" data-system="windows-7">
+                    <span class="update-choice__art update-choice__art--seven" aria-hidden="true">
+                        <svg class="update-wall" viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice">
+                            <defs>
+                                <radialGradient id="sky">
+                                    <stop stop-color="#d7ffff"/><stop offset=".54" stop-color="#7cdeff" stop-opacity=".92"/><stop offset="1" stop-color="#07d2eb" stop-opacity="0"/>
+                                </radialGradient>
+                                <linearGradient id="leaf" x2=".38" y2=".9"><stop stop-color="#fff"/><stop offset="1" stop-color="#87bd08"/></linearGradient>
+                            </defs>
+                            <ellipse fill="url(#sky)" cx="196" cy="111" rx="211" ry="176"/>
+                            <path d="M0 112Q153 230 407 140V222H-1Z" fill="#065ac0" opacity=".19"/>
+                            <path d="M-60 133Q32 17 232 -31M-30 196Q23 70 399 -21M-12 188Q319 329 425 7M-19 35Q83 237 426 157" stroke="#f1ffff" opacity=".65" fill="none"/>
+                            <g fill="url(#leaf)">
+                                <path d="M-30 224Q61 164 152 160 76 177 43 233Z"/>
+                                <path d="M50 199Q9 166 32 126 71 187 50 199M68 178Q69 136 119 140 110 169 68 178"/>
+                            </g>
+                            <g fill="#fff" opacity=".87">
+                                <circle cx="352" cy="137" r="3"/><circle cx="327" cy="169" r="6"/><circle cx="344" cy="184" r="2"/><circle cx="305" cy="179" r="2"/>
+                            </g>
+                        </svg>
+                        <svg class="update-choice__mark">
+                            <use href="#windows-flag"/>
+                        </svg>
+                    </span>
+                    <span class="update-choice__caption">Windows 7</span>
+                </button>
+                <button type="button" class="update-choice" data-system="windows-xp">
+                    <span class="update-choice__art update-choice__art--xp" aria-hidden="true">
+                        <svg class="update-wall" viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice">
+                            <defs>
+                                <linearGradient id="grass" x1=".26" y1=".15" x2=".5" y2=".96">
+                                    <stop stop-color="#a1dc47"/><stop offset=".57" stop-color="#77b91a"/><stop offset="1" stop-color="#4c891b"/>
+                                </linearGradient>
+                                <filter id="haze"><feGaussianBlur stdDeviation="3.1"/></filter>
+                            </defs>
+                            <g fill="#fff" opacity=".89" filter="url(#haze)">
+                                <path d="M-14 56Q2 40 14 43T43 33Q66 27 82 43 125 43 140 62 110 70 76 63L111 74Q57 81 -14 61Z"/>
+                                <path d="M268 76Q284 59 305 58 315 41 343 46 368 12 409 15V70L369 74 346 69 271 80Z"/>
+                                <path d="M183 21Q211 6 258 18L246 21 268 27 217 24Z" opacity=".66"/>
+                            </g>
+                            <path d="M0 156Q106 179 289 148 365 138 400 150V229H0Z" fill="#688f9c"/>
+                            <path d="M-1 147C119 92 232 171 401 164V227H0Z" fill="url(#grass)"/>
+                            <path d="M-6 170Q175 152 406 198V226H0Z" fill="#25570a" opacity=".17"/>
+                        </svg>
+                        <svg class="update-choice__mark">
+                            <use href="#windows-flag"/>
+                        </svg>
+                    </span>
+                    <span class="update-choice__caption">Windows XP</span>
+                </button>
+                <button type="button" class="update-choice" data-system="ios">
+                    <span class="update-choice__art update-choice__art--ios" aria-hidden="true">
+                        <svg class="update-wall" viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice">
+                            <defs>
+                                <radialGradient id="iris">
+                                    <stop stop-color="#32064f"/><stop offset=".66" stop-color="#5a207e"/><stop offset=".9" stop-color="#de67ce"/><stop offset="1" stop-color="#ffbfd8"/>
+                                </radialGradient>
+                                <radialGradient id="iris2">
+                                    <stop stop-color="#15073e"/><stop offset=".58" stop-color="#281282"/><stop offset=".9" stop-color="#5875dd"/><stop offset="1" stop-color="#a5daff"/>
+                                </radialGradient>
+                            </defs>
+                            <circle cx="295" cy="18" r="223" fill="url(#iris)"/>
+                            <circle cx="103" cy="256" r="193" fill="url(#iris2)"/>
+                            <circle cx="393" cy="240" r="129" fill="url(#iris)" opacity=".8"/>
+                            <circle cx="12" cy="-57" r="171" fill="url(#iris)" opacity=".66"/>
+                        </svg>
+                        <svg class="update-choice__mark">
+                            <use href="#device"/>
+                        </svg>
+                    </span>
+                    <span class="update-choice__caption">iOS</span>
+                </button>
+                <button type="button" class="update-choice" data-system="android">
+                    <span class="update-choice__art update-choice__art--droid" aria-hidden="true">
+                        <svg class="update-wall" viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice">
+                            <defs>
+                                <linearGradient id="jade" x2="1" y2="1">
+                                    <stop stop-color="#a8f4bc"/><stop offset="1" stop-color="#00b281"/>
+                                </linearGradient>
+                                <linearGradient id="slate">
+                                    <stop stop-color="#0c343e"/><stop offset="1" stop-color="#147a70"/>
+                                </linearGradient>
+                            </defs>
+                            <path d="M114 -48 318 -48 163 240H-2Z" fill="url(#slate)"/>
+                            <circle cx="-11" cy="37" r="111" fill="url(#jade)"/>
+                            <path d="M311 -9 386 89 295 178 228 90Z" fill="#158879" opacity=".8"/>
+                            <circle cx="399" cy="179" r="105" fill="url(#jade)"/>
+                            <circle cx="110" cy="232" r="78" fill="#00837c"/>
+                            <rect x="310" y="-26" width="124" height="80" rx="40" fill="#42998a" transform="rotate(-43 341 17)"/>
+                        </svg>
+                        <svg class="update-choice__mark">
+                            <use href="#android"/>
+                        </svg>
+                    </span>
+                    <span class="update-choice__caption">Android</span>
+                </button>
+            </div>
+            <div class="update-picker__guide" id="guide">
+                <div class="update-picker__keys">
+                    <span>
+                        <svg
+                            viewBox="0 0 18 18"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.55"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                        >
+                            <path d="M2 6V2h4M12 2h4v4M2 12v4h4m6 0h4v-4"/>
+                        </svg>
+                        {% if zh %}点击全屏{% else %}Click for full screen{% endif %}
+                    </span>
+                    <span
+                        ><kbd>Enter</kbd>
+                        {% if zh %}故障画面{% else %}Crash screen{% endif -%}
+                    </span>
+                    <span
+                        ><kbd>Esc</kbd>
+                        {% if zh %}返回{% else %}Go back{% endif -%}
+                    </span>
+                </div>
+                <div class="update-picker__touch">
+                    <span>
+                        <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M2 6V2h4M12 2h4v4M2 12v4h4m6 0h4v-4"/>
+                        </svg>
+                        {% if zh %}轻点开始{% else %}Tap to start{% endif %}
+                    </span>
+                    <span>
+                        <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="9" cy="9" r="6.75"/>
+                            <path d="M9 5.2V9l2.8 1.8"/>
+                        </svg>
+                        {% if zh %}长按显示故障{% else %}Hold for a fault{% endif %}
+                    </span>
+                    <span>
+                        <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M7 4 2.5 8.5 7 13M3 8.5h7.5a4 4 0 0 1 4 4V14"/>
+                        </svg>
+                        {% if zh %}双击返回{% else %}Double-tap to exit{% endif %}
+                    </span>
+                </div>
+            </div>
+            <noscript>
+                {%- if zh -%}
+                    请启用 JavaScript 后再选择系统。
+                {%- else -%}
+                    Please enable JavaScript to choose a system.
+                {%- endif -%}
+            </noscript>
+        </main>
+
+        <section class="update-screen" data-update-display hidden tabindex="-1">
+            <div id="frame"></div>
+        </section>
+
+        <!-- Windows 10: six accelerating dots, percentage and a separate restart line. -->
+        <template id="windows-10-update">
+            <div class="update-scene update-scene--windows update-scene--win10">
+                <div class="update-scene__message">
+                    <div class="update-scene__orbit" aria-hidden="true">
+                        {%- for dot in (0..5) -%}
+                            <i style="--i:{{ dot }}"></i>
+                        {%- endfor -%}
+                    </div>
+                    <p>
+                        {%- if zh -%}
+                            正在进行更新 <span data-number>0</span>%
+                        {%- else -%}
+                            Working on updates <span data-number>0</span>%
+                        {%- endif -%}
+                    </p>
+                    <p>
+                        {%- if zh -%}
+                            请不要关闭电脑。执行此操作需要一些时间。
+                        {%- else -%}
+                            Don't turn off your PC. This will take a while.
+                        {%- endif -%}
+                    </p>
+                </div>
+                <p class="update-scene__bottom">
+                    {%- if zh -%}你的电脑将重启数次{%- else -%}Your PC will restart several times{%- endif -%}
+                </p>
+            </div>
+        </template>
+        <template id="windows-10-fault">
+            <div class="update-scene update-scene--stop10">
+                <div class="update-scene__sad" aria-hidden="true">:(</div>
+                <p class="update-scene__notice">
+                    {%- if zh -%}
+                        你的设备遇到问题，需要重启。<br>
+                        我们只收集某些错误信息，然后为你重新启动。
+                    {%- else -%}
+                        Your device ran into a problem and needs to restart. We're just collecting some error info, and
+                        then we'll restart for you.
+                    {%- endif -%}
+                </p>
+                <p class="update-scene__dump">
+                    {%- if zh -%}
+                        已完成 <span data-number>0</span>%
+                    {%- else -%}
+                        <span data-number>0</span>% complete
+                    {%- endif -%}
+                </p>
+                <div class="update-scene__details">
+                    <canvas width="123" height="123" class="update-scene__matrix" aria-hidden="true"></canvas>
+                    <div>
+                        <p>
+                            {%- if zh -%}
+                                有关此问题的详细信息和可能的解决方法，请访问<br>
+                                https://www.windows.com/stopcode
+                            {%- else -%}
+                                For more information about this issue and possible fixes, visit<br>
+                                https://www.windows.com/stopcode
+                            {%- endif -%}
+                        </p>
+                        <p>
+                            {%- if zh -%}
+                                如果致电支持人员，请向他们提供以下信息:<br>
+                                终止代码: SYSTEM_SERVICE_EXCEPTION
+                            {%- else -%}
+                                If you call a support person, give them this info:<br>
+                                Stop code: SYSTEM_SERVICE_EXCEPTION
+                            {%- endif -%}
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </template>
+        <!-- Windows 11: the black stop screen used by newer 24H2 builds. -->
+        <template id="windows-11-update">
+            <div class="update-scene update-scene--windows update-scene--win11">
+                <div class="update-scene__message">
+                    <svg class="update-scene__ring" viewBox="0 0 48 48" aria-hidden="true">
+                        <circle cx="24" cy="24" r="22" stroke="currentColor" stroke-width="3.15" stroke-linecap="round" fill="none"/>
+                    </svg>
+                    <p>
+                        {%- if zh -%}
+                            正在进行更新。已完成 <span data-number>0</span>%。
+                        {%- else -%}
+                            Updates are underway. <span data-number>0</span>% complete.
+                        {%- endif -%}
+                    </p>
+                    <p>
+                        {%- if zh -%}请保持计算机开启。{%- else -%}Please keep your computer on.{%- endif -%}
+                    </p>
+                </div>
+            </div>
+        </template>
+        <template id="windows-11-fault">
+            <div class="update-scene update-scene--windows update-scene--win11 update-scene--stop11">
+                <div class="update-scene__message">
+                    <p>
+                        {%- if zh -%}
+                            你的设备遇到问题，需要重启。
+                        {%- else -%}
+                            Your device ran into a problem and needs to restart.
+                        {%- endif -%}
+                    </p>
+                    <p>
+                        {%- if zh -%}
+                            已完成 <span data-number>0</span>%
+                        {%- else -%}
+                            <span data-number>0</span>% complete
+                        {%- endif -%}
+                    </p>
+                </div>
+                <div class="update-scene__bottom">
+                    <p>
+                        {%- if zh -%}终止代码{%- else -%}Stop code{%- endif -%}: PAGE_FAULT_IN_NONPAGED_AREA (0x50)
+                    </p>
+                    <p>
+                        {%- if zh -%}失败的操作{%- else -%}What failed{%- endif -%}: win32kfull.sys
+                    </p>
+                </div>
+            </div>
+        </template>
+
+        <template id="macos-update">
+            <div class="update-scene update-scene--apple">
+                <svg class="update-scene__fruit" viewBox="0 0 100 116" aria-hidden="true">
+                    <use href="#apple"/>
+                </svg>
+                <div class="update-scene__meter"><b></b></div>
+                <div class="update-scene__eta" data-eta="{%- if zh -%}大约还需 %d 分钟{%- else -%}About %d min remaining{%- endif -%}"></div>
+            </div>
+        </template>
+        <template id="macos-fault">
+            <div class="update-scene update-scene--panic">
+                <svg
+                    class="update-scene__middle update-scene__power"
+                    viewBox="0 0 320 320"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="35"
+                    stroke-linecap="round"
+                    aria-hidden="true"
+                >
+                    <path d="M88 61a128 128 0 1 0 144 0M160 24v116"/>
+                </svg>
+                <div class="update-scene__languages">
+                    <p lang="en">
+                        Your computer restarted because of a problem. Press a key or wait a few seconds to continue
+                        starting up.
+                    </p>
+                    <p lang="fr">
+                        Votre ordinateur a redémarré en raison d’un problème. Pour poursuivre le démarrage, appuyez sur
+                        une touche ou attendez quelques secondes.
+                    </p>
+                    <p lang="de">
+                        Ihr Computer wurde aufgrund eines Problems neu gestartet. Drücken Sie eine Taste oder warten Sie
+                        einige Sekunden, um den Startvorgang fortzusetzen.
+                    </p>
+                    <p lang="es">
+                        El ordenador se ha reiniciado debido a un problema. Pulsa una tecla o espera unos segundos para
+                        continuar con el arranque.
+                    </p>
+                    <p lang="zh">您的电脑因为出现问题而重新启动。请按下某个键或等待几秒钟以继续启动。</p>
+                    <p lang="ja">
+                        問題が起きたためコンピュータを再起動しました。起動処理を続けるには、何かキーを押すか、数秒間そのままお待ちください。
+                    </p>
+                </div>
+            </div>
+        </template>
+
+        <template id="ubuntu-update">
+            <div class="update-scene update-scene--plymouth">
+                <div class="update-scene__middle">
+                    <div class="update-scene__spinner" aria-hidden="true"></div>
+                    <p>
+                        {%- if zh -%}
+                            正在安装更新… <span data-number>0</span>%
+                        {%- else -%}
+                            Installing updates… <span data-number>0</span>%
+                        {%- endif -%}
+                    </p>
+                </div>
+                <div class="update-scene__ubuntu-word">
+                    <svg viewBox="0 0 64 64" aria-hidden="true">
+                        <use href="#ubuntu"/>
+                    </svg>
+                    <span>Ubuntu</span>
+                </div>
+            </div>
+        </template>
+        <template id="ubuntu-fault">
+            <div class="update-scene update-scene--kernel" lang="en"><pre data-console></pre></div>
+        </template>
+
+        <template id="windows-7-update">
+            <div class="update-scene update-scene--windows update-scene--vista">
+                <svg
+                    class="update-wall"
+                    viewBox="0 0 1600 900"
+                    preserveAspectRatio="xMidYMid slice"
+                    aria-hidden="true"
+                >
+                    <defs>
+                        <radialGradient id="aqua">
+                            <stop stop-color="#bff8ff"/><stop offset="1" stop-color="#87feff" stop-opacity="0"/>
+                        </radialGradient>
+                        <radialGradient id="lime">
+                            <stop stop-color="#e0ffd1"/><stop offset=".37" stop-color="#83e9af"/>
+                            <stop offset="1" stop-color="#6ce2dc" stop-opacity="0"/>
+                        </radialGradient>
+                        <linearGradient id="blade" x2="0.5" y2="1">
+                            <stop stop-color="#f2ffff" stop-opacity="0"/><stop offset="1" stop-color="#efffff" stop-opacity=".85"/>
+                        </linearGradient>
+                    </defs>
+                    <ellipse cx="1450" cy="-60" rx="769" ry="517" fill="url(#aqua)"/>
+                    <ellipse cx="15" cy="930" rx="780" ry="470" fill="url(#lime)"/>
+                    <path d="M-1 710C366 1039 1253 987 1743 391V910H-1Z" fill="#115994" opacity=".27"/>
+                    <path d="M-24 115Q885 1320 1670 245V881H-24Z" fill="url(#blade)" opacity=".15"/>
+                    <path d="M821 -19Q991 320 1630 391V0H825Z" fill="url(#blade)" opacity=".41"/>
+                    <path d="M1168 -77Q1292 321 1660 352V-61Z" fill="#fff" opacity=".18"/>
+                    <g stroke="#d7fafd" fill="none" stroke-width="1.5" opacity=".75">
+                        <path d="M-74 563C584 1116 1146 812 1721 316M-16 707C147 341 1000 183 1650 -199"/>
+                        <path d="M-60 800Q376 1184 1118 750T1651 13M1236 -65Q1383 193 1690 223"/>
+                    </g>
+                    <g fill="#eaffef" opacity=".72">
+                        <path d="M1460 926Q1437 683 1532 584 1446 697 1478 924ZM1466 789Q1437 651 1369 652 1418 751 1466 789ZM1467 837Q1504 713 1601 726 1538 795 1467 837ZM1494 654Q1483 598 1502 570 1518 635 1494 654ZM1513 608Q1521 563 1562 559 1548 591 1513 608Z"/>
+                        <path d="M1503 531Q1444 478 1380 496 1424 490 1432 511 1394 506 1383 523 1448 504 1464 529 1419 564 1380 548 1409 575 1464 552L1491 541 1512 544 1527 536Z"/>
+                    </g>
+                </svg>
+                <div class="update-scene__message">
+                    <div class="update-scene__pearls" aria-hidden="true"></div>
+                    <div>
+                        {%- if zh -%}
+                            正在配置 Windows 更新<br>
+                            已完成 <span data-number>0</span>%<br>
+                            请勿关闭计算机。
+                        {%- else -%}
+                            Configuring Windows updates<br>
+                            <span data-number>0</span>% complete<br>
+                            Do not turn off your computer.
+                        {%- endif -%}
+                    </div>
+                </div>
+                <div class="update-scene__win-badge">
+                    <svg viewBox="0 0 106 94" aria-hidden="true">
+                        <use href="#windows-flag"/>
+                    </svg>
+                    Windows 7
+                    <small>
+                        {%- if zh -%}旗舰版{%- else -%}Ultimate{%- endif -%}
+                    </small>
+                </div>
+            </div>
+        </template>
+        <template id="windows-xp-update">
+            <div class="update-scene update-scene--windows update-scene--xp">
+                <div class="update-scene__lip"></div>
+                <div class="update-scene__message">
+                    <div class="update-scene__xp-logo">
+                        <svg viewBox="0 0 106 94" aria-hidden="true">
+                            <use href="#windows-flag"/>
+                        </svg>
+                        <span><small>Microsoft</small>Windows</span><sup>xp</sup>
+                    </div>
+                    <p>
+                        {%- if zh -%}
+                            正在安装更新 <span data-package>1</span>，共 12 个…
+                        {%- else -%}
+                            Installing update <span data-package>1</span> of 12…
+                        {%- endif -%}
+                    </p>
+                    <p class="update-scene__xp-note">
+                        {%- if zh -%}
+                            请不要关闭计算机或切断电源。<br>
+                            计算机将自动关闭。
+                        {%- else -%}
+                            Do not turn off or unplug your computer.<br>
+                            It will turn off automatically.
+                        {%- endif -%}
+                    </p>
+                </div>
+            </div>
+        </template>
+        <template id="windows-xp-fault">
+            <div class="update-scene update-scene--legacy-stop" lang="en">
+                <pre>A problem has been detected and Windows has been shut down to prevent damage
+to your computer.
+
+UNMOUNTABLE_BOOT_VOLUME
+
+If this is the first time you've seen this Stop error screen,
+restart your computer. If this screen appears again, follow
+these steps:
+
+Check to make sure any new hardware or software is properly installed.
+If this is a new installation, ask your hardware or software manufacturer
+for any Windows updates you might need.
+
+If problems continue, disable or remove any newly installed hardware
+or software. Disable BIOS memory options such as caching or shadowing.
+If you need to use Safe Mode to remove or disable components, restart
+your computer, press F8 to select Advanced Startup Options, and then
+select Safe Mode.
+
+Technical information:
+
+*** STOP: 0x000000ED (0x823DF900,0xC0000032,0x00000000,0x00000000)</pre>
+            </div>
+        </template>
+        <template id="windows-7-fault">
+            <div class="update-scene update-scene--legacy-stop" lang="en">
+                <pre>A problem has been detected and Windows has been shut down to prevent damage
+to your computer.
+
+DRIVER_IRQL_NOT_LESS_OR_EQUAL
+
+If this is the first time you've seen this Stop error screen,
+restart your computer. If this screen appears again, follow
+these steps:
+
+Check to make sure any new hardware or software is properly installed.
+If this is a new installation, ask your hardware or software manufacturer
+for any Windows updates you might need.
+
+Technical information:
+
+*** STOP: 0x000000D1 (0x0000000000000008,0x0000000000000002,
+                      0x0000000000000000,0xFFFFF880016B7398)
+
+*** tcpip.sys - Address FFFFF880016B7398 base at FFFFF8800161D000
+
+Collecting data for crash dump ...
+Initializing disk for crash dump ...
+Beginning dump of physical memory.
+Dumping physical memory to disk: <span data-number>0</span></pre>
+            </div>
+        </template>
+
+        <template id="ios-update">
+            <div class="update-scene update-scene--apple update-scene--iphone">
+                <svg class="update-scene__fruit" viewBox="0 0 100 116" aria-hidden="true">
+                    <use href="#apple"/>
+                </svg>
+                <div class="update-scene__meter"><b></b></div>
+            </div>
+        </template>
+        <template id="ios-fault">
+            <div class="update-scene update-scene--restore">
+                <p>support.apple.com/iphone/restore</p>
+                <svg class="update-scene__middle" viewBox="0 0 240 453" aria-hidden="true">
+                    <rect x="28" y="12" width="184" height="120" rx="9" stroke="#96999d" fill="#121315" stroke-width="2"/>
+                    <rect x="35" y="20" width="170" height="104" fill="#25272b"/>
+                    <path d="M4 131H236Q235 139 220 140H20Q5 139 4 131Z" fill="#e1e3e7"/>
+                    <path d="M103 131h34q0 4-5 4h-24q-5 0-5-4Z" fill="#81868b"/>
+                    <path d="M120 262v-65m-23 23 23-23 23 23" fill="none" stroke="#fff" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round"/>
+                    <rect x="106" y="319" width="28" height="26" rx="5" fill="#aaadb0"/>
+                    <rect x="100" y="339" width="40" height="53" rx="5" fill="#f3f5f8"/>
+                    <path d="M111 390h18v63h-18Z" fill="#e5e8ec"/>
+                    <rect x="108" y="390" width="24" height="19" rx="4" fill="#d2d6dc"/>
+                </svg>
+            </div>
+        </template>
+        <template id="android-update">
+            <div class="update-scene update-scene--recovery">
+                <div>
+                    <svg viewBox="0 0 160 160" aria-hidden="true">
+                        <g fill="#a4c639" stroke-linecap="round">
+                            <path d="M49 10 60 28M111 10 100 28" stroke="#a4c639" stroke-width="4"/>
+                            <path d="M39 54a41 35 0 0 1 82 0Z"/>
+                            <circle cx="61" cy="39" r="3" fill="white"/><circle cx="99" cy="39" r="3" fill="white"/>
+                            <rect x="39" y="58" width="82" height="68" rx="7"/>
+                            <path d="M26 68v37M134 68v37M61 114v28M99 114v28" stroke="#a4c639" stroke-width="19"/>
+                        </g>
+                        <g class="update-scene__gear" fill="none" stroke="#f6fff4" stroke-width="5">
+                            <circle cx="80" cy="84" r="14"/>
+                            <path d="M80 71V65M80 97v6M67 84h-6M93 84h6M70 74l-4-4M90 94l4 4M70 94l-4 4M90 74l4-4"/>
+                        </g>
+                    </svg>
+                    <p>
+                        {%- if zh -%}正在安装系统更新{%- else -%}Installing system update{%- endif -%}
+                    </p>
+                    <div class="update-scene__meter"><b></b></div>
+                </div>
+            </div>
+        </template>
+        <template id="android-fault">
+            <div class="update-scene update-scene--recovery">
+                <div>
+                    <svg viewBox="0 0 211 135" aria-hidden="true">
+                        <g transform="translate(2 5) rotate(-17 94 82)" fill="#a4c639">
+                            <path d="M60 72v60a36 30 0 0 1 0-60M25 92 8 78M30 118l-19 4" stroke="#a4c639" stroke-width="3"/>
+                            <circle cx="40" cy="89" r="3" fill="#fff"/>
+                            <rect x="65" y="68" width="83" height="62" rx="7"/>
+                            <rect x="78" y="66" width="53" height="22" rx="2" fill="#486120"/>
+                            <path d="M153 75h25M153 111h25" stroke="#a4c639" stroke-width="20" stroke-linecap="round"/>
+                            <rect x="70" y="94" width="57" height="22" rx="11" stroke="#748c25" stroke-width="2"/>
+                        </g>
+                        <path d="m101 6 39 66H62Z" fill="#e94d39" stroke="#ff7461" stroke-width="2" stroke-linejoin="round"/>
+                        <path d="M101 27v21m0 9v1" stroke="white" stroke-width="7" stroke-linecap="round"/>
+                    </svg>
+                    <p>
+                        {%- if zh -%}无命令{%- else -%}No command{%- endif -%}
+                    </p>
+                </div>
+            </div>
+        </template>
+        <!--
+            The Android robot is reproduced or modified from work created and
+            shared by Google and used according to terms described in the
+            Creative Commons 3.0 Attribution License (https://creativecommons.org/licenses/by/3.0/).
+        -->
+
+    </body>
+</html>

@@ -1,0 +1,487 @@
+:root {
+    color-scheme: dark;
+    --terminal-bg: #0b121e;
+    --terminal-panel: #111b29;
+    --terminal-line: #28374a;
+    --terminal-ink: #edf4ff;
+    --terminal-quiet: #a4b7ce;
+    --terminal-accent: #a1e6c6;
+    --terminal-accent-ink: #112d2b;
+    --terminal-control-height: 34px;
+    --terminal-footer-control-height: 1.55rem;
+    --terminal-font: "Segoe UI", "Microsoft YaHei UI", "PingFang SC", system-ui, sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+html {
+    height: 100%;
+    overflow: hidden;
+    background: var(--terminal-bg);
+}
+
+.terminal {
+    margin: 0;
+    block-size: 100vh;
+    block-size: 100dvh;
+    min-block-size: 0;
+    overflow: hidden;
+    background: radial-gradient(ellipse at 42% -20%, #172840 0%, transparent 60%), var(--terminal-bg);
+    color: var(--terminal-ink);
+    font: 400 0.9375rem/1.6 var(--terminal-font);
+}
+
+.terminal a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.terminal button {
+    font: inherit;
+    color: inherit;
+}
+
+.terminal :is(a, button, input, [tabindex]):focus-visible {
+    outline: 2px solid #a6dbff;
+    outline-offset: 3px;
+}
+
+.terminal__nav {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 2.85rem;
+    border: 0;
+    padding: 0;
+    font-size: 0.88rem;
+}
+
+.terminal__back {
+    min-height: 44px;
+    display: inline-flex;
+    gap: 0.55rem;
+    align-items: center;
+}
+
+.terminal__back svg {
+    width: 18px;
+    height: 18px;
+}
+
+.terminal .terminal__back {
+    color: var(--terminal-quiet);
+}
+
+.terminal__back:is(:hover, :focus-visible) {
+    color: var(--terminal-ink);
+}
+
+.terminal__language .language-switch {
+    width: 44px;
+    height: 44px;
+    border: 0;
+    background: none;
+    display: grid;
+    place-items: center;
+    --language-switch-front-light: #eef7ff;
+    --language-switch-front-shade: #c2dbf4;
+    --language-switch-back-light: #afcee9;
+    --language-switch-back-shade: #82a2c2;
+    --language-switch-front-ink: #183253;
+    --language-switch-back-ink: #203d59;
+    --language-switch-detail: #8eb6d9;
+}
+
+.terminal__language svg {
+    width: 41px;
+    height: 36px;
+    display: block;
+}
+
+.terminal__button {
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.65rem;
+    border: 1px solid #354760;
+    border-radius: 0.44rem;
+    min-height: 36px;
+    padding: 0.32rem 0.62rem;
+    font-size: 0.78rem !important;
+    font-weight: 600 !important;
+    background: #1b2a3c;
+    transition:
+        background-color 0.18s,
+        border-color 0.18s;
+}
+
+.terminal__button:hover {
+    background: #24374e;
+    border-color: #60738b;
+}
+
+.terminal__button--end {
+    background: #171f2d;
+}
+
+.terminal__button--start {
+    background: var(--terminal-accent);
+    color: var(--terminal-accent-ink) !important;
+    border-color: transparent;
+    padding: 0.55rem 0.92rem;
+    min-height: 43px;
+    font-size: 0.86rem !important;
+}
+
+.terminal__button--start:hover {
+    background: #ccf1e8;
+}
+
+.terminal__button:disabled {
+    opacity: 0.58;
+    cursor: wait;
+}
+
+.terminal__shell {
+    display: flex;
+    flex-direction: column;
+    gap: 0.37rem;
+    block-size: 100%;
+    min-block-size: 0;
+    max-width: 101rem;
+    margin-inline: auto;
+    padding: max(0.45rem, env(safe-area-inset-top)) max(clamp(0.55rem, 2.25vw, 1.65rem), env(safe-area-inset-right))
+        max(0.6rem, env(safe-area-inset-bottom)) max(clamp(0.55rem, 2.25vw, 1.65rem), env(safe-area-inset-left));
+}
+
+.terminal__layout {
+    display: flex;
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 0;
+}
+
+.terminal__window {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    border: 1px solid var(--terminal-line);
+    border-radius: 0.62rem;
+    overflow: hidden;
+    background: #0a111a;
+    box-shadow: 0 24px 70px -55px #000;
+}
+
+.terminal__bar,
+.terminal__device,
+.terminal__controls {
+    display: flex;
+    align-items: center;
+}
+
+.terminal__bar {
+    flex: none;
+    justify-content: space-between;
+    gap: 0.6rem;
+    min-width: 0;
+    min-height: calc(var(--terminal-control-height) + 0.6rem + 1px);
+    padding: 0.3rem 0.66rem;
+    background: var(--terminal-panel);
+    border-bottom: 1px solid var(--terminal-line);
+}
+
+.terminal__device {
+    flex: 0 1 auto;
+    gap: 0.5rem;
+    min-width: 0;
+    color: #b7c8df;
+}
+
+.terminal__device h1 {
+    margin: 0;
+    min-width: 0;
+    font: 650 0.85rem/1.35 var(--terminal-font);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.terminal__light {
+    width: 0.43rem;
+    height: 0.43rem;
+    flex: none;
+    border-radius: 50%;
+    background: #708099;
+    transform: translateY(1px);
+}
+
+.terminal__window[data-session="loading"] .terminal__light {
+    background: #e8ba74;
+}
+
+.terminal__window[data-session="running"] .terminal__light {
+    background: var(--terminal-accent);
+}
+
+.terminal__window[data-session="error"] .terminal__light {
+    background: #ff9a94;
+}
+
+.terminal__controls {
+    flex: none;
+    justify-content: end;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+}
+
+.terminal .terminal__button:not(.terminal__button--start) {
+    min-height: var(--terminal-control-height);
+}
+
+.terminal__idle {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.72rem;
+    text-align: center;
+    min-width: 0;
+    min-height: 0;
+    padding: 0.85rem;
+    background: radial-gradient(ellipse at 50% 40%, #142a3b 0%, transparent 69%);
+}
+
+.terminal__emblem {
+    width: 3.6rem;
+    height: 3.6rem;
+    flex: none;
+    display: grid;
+    place-items: center;
+    color: var(--terminal-accent);
+    border-radius: 0.8rem;
+    border: 1px solid #41667c;
+    background: #14283a;
+    box-shadow: 0 12px 40px #09111c80;
+}
+
+.terminal__emblem svg {
+    width: 75%;
+}
+
+.terminal__footer {
+    display: flex;
+    flex: none;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.16rem 0.65rem;
+    min-height: calc(var(--terminal-footer-control-height) + 0.44rem + 1px);
+    padding: 0.22rem 0.67rem;
+    background: var(--terminal-panel);
+    border-top: 1px solid var(--terminal-line);
+    color: var(--terminal-quiet);
+    font-size: 0.75rem;
+    line-height: 1.4;
+}
+
+.terminal__status {
+    flex: 1 1 7rem;
+    min-width: 0;
+    margin: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.terminal__window[data-session="error"] .terminal__status {
+    color: #ffb6ad;
+}
+
+.terminal__screen {
+    flex: 1 1 0;
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+    background: #0a111a;
+}
+
+.terminal__screen .xterm {
+    height: 100%;
+    padding: 0.75rem 0.45rem 0.45rem 0.75rem;
+}
+
+.terminal__screen .xterm-viewport {
+    scrollbar-width: thin;
+    scrollbar-color: #41576a transparent;
+}
+
+.terminal__files {
+    position: relative;
+    flex: none;
+}
+
+.terminal__file-toggle {
+    display: flex;
+    align-items: center;
+    gap: 0.28rem;
+    min-height: var(--terminal-footer-control-height);
+    color: var(--terminal-ink);
+    cursor: pointer;
+    list-style: none;
+    white-space: nowrap;
+}
+
+.terminal__file-toggle::-webkit-details-marker {
+    display: none;
+}
+
+.terminal__file-toggle svg {
+    width: 13px;
+    height: 13px;
+    color: var(--terminal-quiet);
+}
+
+.terminal__files[open] .terminal__file-toggle svg {
+    transform: rotate(180deg);
+}
+
+.terminal__file-toggle:hover {
+    color: var(--terminal-accent);
+}
+
+.terminal__file-panel {
+    position: absolute;
+    inset-inline-end: 0;
+    inset-block-end: calc(100% + 0.45rem);
+    z-index: 5;
+    inline-size: min(23rem, calc(100vw - 2.25rem));
+    max-block-size: min(20rem, calc(100dvh - 7rem));
+    overflow: auto;
+    padding: 0.72rem;
+    color: var(--terminal-quiet);
+    background: #152131;
+    border: 1px solid #354760;
+    border-radius: 0.55rem;
+    box-shadow: 0 8px 26px #05091080;
+    font-size: 0.8rem;
+}
+
+.terminal__file-hint {
+    margin: 0 0 0.6rem;
+    overflow-wrap: anywhere;
+}
+
+.terminal__file-row,
+.terminal__file-row form {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+}
+
+.terminal__file-row form {
+    flex: 1 1 13rem;
+}
+
+.terminal__file-row input:not([type="file"]) {
+    min-width: 0;
+    flex: 1 1 7rem;
+    min-height: 36px;
+    font: inherit;
+    color: var(--terminal-ink);
+    padding: 0.35rem 0.5rem;
+    background: #101a28;
+    border: 1px solid #354760;
+    border-radius: 0.4rem;
+}
+
+.terminal__file-status {
+    margin: 0.55rem 0 0;
+    overflow-wrap: anywhere;
+}
+
+.terminal__file-status:empty {
+    display: none;
+}
+
+@media (max-width: 48rem) {
+    .terminal {
+        --terminal-control-height: 38px;
+    }
+
+    .terminal__bar {
+        gap: 0.35rem;
+        padding-inline: 0.5rem;
+    }
+
+    .terminal__device h1 {
+        font-size: 0.82rem;
+    }
+
+    .terminal__controls {
+        gap: 0.28rem;
+    }
+
+    .terminal__footer {
+        padding-inline: 0.5rem;
+        gap: 0.15rem 0.5rem;
+    }
+}
+
+@media (max-height: 450px) {
+    .terminal__shell {
+        gap: 0.25rem;
+        padding-block-start: max(0.25rem, env(safe-area-inset-top));
+        padding-block-end: max(0.35rem, env(safe-area-inset-bottom));
+    }
+
+    .terminal .terminal__nav {
+        min-height: 2.4rem;
+    }
+
+    .terminal .terminal__back,
+    .terminal .language-switch {
+        min-height: 36px;
+        height: 36px;
+    }
+
+    .terminal__idle {
+        gap: 0.5rem;
+        padding: 0.5rem;
+    }
+
+    .terminal__emblem {
+        width: 2.9rem;
+        height: 2.9rem;
+    }
+}
+
+@media (max-height: 265px) {
+    .terminal__emblem {
+        display: none;
+    }
+}
+
+@media (max-width: 38rem) {
+    .terminal__screen .xterm {
+        padding-inline-start: 0.45rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .terminal * {
+        transition: none !important;
+    }
+}

@@ -1,0 +1,25 @@
+{% comment %}JavaScript included by privacy-settings.html.{% endcomment %}
+function updateClarityConsent(projectId, allowed) {
+    const consent = {
+        analytics_Storage: allowed ? "granted" : "denied",
+        ad_Storage: "denied"
+    };
+
+    if (!allowed) {
+        window.clarity?.("consentv2", consent);
+        window.clarity?.("stop");
+        expireSiteCookie("_clck");
+        expireSiteCookie("_clsk");
+        return;
+    }
+
+    window.clarity = window.clarity || function () {
+        (window.clarity.q ||= []).push(arguments);
+    };
+    window.clarity("consentv2", consent);
+
+    const script = document.createElement("script");
+    script.async = true;
+    script.src = `https://www.clarity.ms/tag/${encodeURIComponent(projectId)}`;
+    document.head.append(script);
+}

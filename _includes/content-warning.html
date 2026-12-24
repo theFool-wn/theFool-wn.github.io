@@ -1,0 +1,115 @@
+{%- capture more_url_en -%}
+    {% include localized-url.html key="more" lang="en" %}
+{%- endcapture -%}
+{%- capture more_url_zh -%}
+    {% include localized-url.html key="more" lang="zh" %}
+{%- endcapture -%}
+{%- assign warning_icon = '/assets/image/warning-icon.svg?v=' | append: site.github.build_revision | relative_url -%}
+{%- assign warning_headline = "FATAL ERROR" -%}
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+        <meta name="theme-color" content="#0b121e">
+        <meta name="robots" content="noindex">
+        <title>{{ page.title | escape }} | {{ site.title | escape }}</title>
+        <link rel="icon" href="{{ warning_icon }}" type="image/svg+xml">
+        <link rel="stylesheet" href="{{ '/assets/css/warning.css?v=' | append: site.github.build_revision | relative_url }}">
+        <script src="{{ '/assets/js/warning.js?v=' | append: site.github.build_revision | relative_url }}"></script>
+    </head>
+    <body class="warning-page">
+        <main class="warning-scene">
+            <section
+                class="warning-scene__board warning-scene__board--incident"
+                id="qr-incident"
+                aria-labelledby="incident-title"
+                data-end-en="Connection interrupted"
+                data-end-zh="连接异常中断"
+            >
+                <div class="warning-scene__graphic" aria-hidden="true">
+                    <img src="{{ warning_icon }}" width="80" height="80" alt="">
+                    <img class="warning-scene__tear warning-scene__tear--upper" src="{{ warning_icon }}" width="80" height="80" alt="">
+                    <img class="warning-scene__tear warning-scene__tear--lower" src="{{ warning_icon }}" width="80" height="80" alt="">
+                </div>
+                <h1 class="warning-scene__headline" id="incident-title" lang="en">
+                    <span>{{ warning_headline }}</span>
+                    <span class="warning-scene__tear warning-scene__tear--upper" aria-hidden="true">{{ warning_headline }}</span>
+                    <span class="warning-scene__tear warning-scene__tear--lower" aria-hidden="true">{{ warning_headline }}</span>
+                </h1>
+                <p class="warning-scene__status" data-warning-status>Unauthorized intrusion detected...</p>
+                <div class="warning-scene__logs" aria-hidden="true">
+                    <div class="warning-scene__log" data-warning-step="0"
+                        data-en="Unauthorized intrusion detected..."
+                        data-zh="检测到未经授权的访问...">
+                        <span>QR REDIRECT</span>
+                        <strong>ACCEPTED</strong>
+                    </div>
+                    <div class="warning-scene__log" data-warning-step="15"
+                        data-en="Locking device information..."
+                        data-zh="正在锁定设备信息...">
+                        <span>DEVICE SESSION</span>
+                        <strong>LINKED</strong>
+                    </div>
+                    <div class="warning-scene__log" data-warning-step="36"
+                        data-en="Requesting photo library access..."
+                        data-zh="正在尝试访问照片...">
+                        <span>PHOTO LIBRARY</span>
+                        <strong>REQUESTED</strong>
+                    </div>
+                    <div class="warning-scene__log" data-warning-step="60"
+                        data-en="Reading account and session info..."
+                        data-zh="正在读取账号及会话信息...">
+                        <span>ACCOUNT SESSION</span>
+                        <strong>REQUESTED</strong>
+                    </div>
+                    <div class="warning-scene__log" data-warning-step="82"
+                        data-en="Preparing outbound data transfer..."
+                        data-zh="正在准备传输数据...">
+                        <span>DATA TRANSFER</span>
+                        <strong>PENDING</strong>
+                    </div>
+                </div>
+                <div class="warning-scene__progress" aria-hidden="true">
+                    <div class="warning-scene__track">
+                        <span class="warning-scene__fill" data-warning-progress></span>
+                    </div>
+                    <span class="warning-scene__percent" data-warning-percent>0%</span>
+                </div>
+            </section>
+            <section class="warning-scene__board warning-scene__board--advice" id="qr-advice" aria-labelledby="advice-title">
+                <div class="warning-scene__resolved" aria-hidden="true">
+                    <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M22 10H10v12m32-12h12v12m0 20v12H42m-20 0H10V42" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/>
+                        <path d="m20 32 8 8 16-18" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <h1 id="advice-title" tabindex="-1">
+                    <span data-warning-language="en" lang="en">A Security Test</span>
+                    <span data-warning-language="zh" lang="zh">一个网络安全测试</span>
+                </h1>
+                <p class="warning-scene__lead">
+                    <span data-warning-language="en" lang="en">Don't scan unfamiliar QR codes casually</span>
+                    <span data-warning-language="zh" lang="zh">不要随便扫描陌生二维码</span>
+                </p>
+                <p class="warning-scene__advice-text">
+                    <span data-warning-language="en" lang="en">An unfamiliar QR code may hide a phishing link. Confirm the source is safe before deciding whether to sign in, pay, or download</span>
+                    <span data-warning-language="zh" lang="zh">陌生二维码可能隐藏钓鱼链接，确认安全来源后，再决定是否登录、付款或下载</span>
+                </p>
+                <a
+                    class="warning-scene__return"
+                    href="{{ more_url_en | relative_url }}"
+                    data-return-en="{{ more_url_en | relative_url }}"
+                    data-return-zh="{{ more_url_zh | relative_url }}"
+                    data-warning-return
+                >
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M19 12H5m7-7-7 7 7 7"/>
+                    </svg>
+                    <span data-warning-language="en" lang="en">Back to More</span>
+                    <span data-warning-language="zh" lang="zh">返回更多</span>
+                </a>
+            </section>
+        </main>
+    </body>
+</html>

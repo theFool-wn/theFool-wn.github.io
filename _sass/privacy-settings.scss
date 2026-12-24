@@ -1,0 +1,76 @@
+.privacy-settings {
+    box-sizing: border-box;
+    width: min(440px, calc(100% - 32px));
+    max-height: calc(100% - 32px);
+    padding: 24px;
+    overflow: auto;
+    border: 1px solid #cbd9db;
+    border-radius: 12px;
+    background: #fff;
+    color: #39474d;
+    box-shadow: 0 12px 36px rgba(23, 43, 51, 0.15);
+    text-align: start;
+}
+
+.privacy-settings::backdrop {
+    background: rgba(24, 39, 45, 0.45);
+}
+
+.privacy-settings h2 {
+    margin: 0 0 10px;
+    color: #25343b;
+    font-size: 1.3rem;
+}
+
+.privacy-settings p {
+    margin: 0 0 10px;
+    text-align: start;
+}
+
+.privacy-settings__providers {
+    margin: 0 0 18px;
+    padding-inline-start: 1.4em;
+}
+
+.privacy-settings__option {
+    display: flex;
+    gap: 1em;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 12px;
+    border: 1px solid #cddce3;
+    border-radius: 6px;
+    background: #f0f8ff;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.privacy-settings__option input {
+    width: 1.1rem;
+    height: 1.1rem;
+    margin: 0;
+    accent-color: #166481;
+}
+
+.privacy-settings form {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 16px;
+}
+
+.privacy-settings__done {
+    min-height: 38px;
+    padding: 0 30px;
+    border: 1px solid #166481;
+    border-radius: 6px;
+    background: #166481;
+    color: #fff;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.privacy-settings :focus-visible {
+    outline: 2px solid #166481;
+    outline-offset: 3px;
+}

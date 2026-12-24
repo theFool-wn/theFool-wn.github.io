@@ -1,26 +1,27 @@
-.contact-link {
-  color: #494e52; /* 设置链接颜色 */
-  text-decoration: none; /* 去除默认下划线样式 */
-  display: inline-block; /* 使得链接元素能够设置宽度和高度 */
+.author-contact {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: flex-start;
+    margin: 1.5em 0 2em;
+    padding: 0;
+    list-style: none;
+    text-align: left;
 }
 
-.contact-link:hover {
-  color: #000000; /* 设置链接悬停时的颜色 */
+.author-contact__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: #494e52;
+    font-style: italic;
 }
 
-.contact-text {
-  font-style: italic; /* 设置文字为斜体 */
-  margin-left: 4px; /* 设置文字与图标之间的间距 */
+.author-contact__link:focus-visible {
+    color: #000;
 }
 
-.fas.fa-envelope {
-  color: #494e52; /* 设置图标颜色 */
-}
-
-.fab.fa-github {
-  color: #494e52; /* 设置图标颜色 */
-}
-
-.fa.fa-user-circle {
-  color: #494e52; /* 设置图标颜色 */
+@media (hover: hover) {
+    .author-contact__link:hover {
+        color: #000;
+    }
 }

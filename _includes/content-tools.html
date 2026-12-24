@@ -1,0 +1,35 @@
+<link rel="stylesheet" href="{{ '/assets/css/tools.css?v=' | append: site.github.build_revision | relative_url }}">
+<script src="{{ '/assets/js/tools.js?v=' | append: site.github.build_revision | relative_url }}" defer></script>
+
+<div class="tools-page" data-tools-page>
+    {% for group in site.data.tools %}
+    <div class="tools-group" data-tools-group>
+        <div class="tools-group__heading">
+            <h2 class="tools-group__title">{{ group.title[page.lang] | escape }}</h2>
+            {% if forloop.first %}
+                {%- assign search_label = 'Search tools' -%}
+                {%- if page.lang == 'zh' -%}{%- assign search_label = '搜索工具' -%}{%- endif -%}
+                {% include search.html id="tools-search" lang=page.lang label=search_label %}
+            {% endif %}
+        </div>
+        <ul class="tools-group__grid" role="list">
+            {% for tool in group.items %}
+            {% assign icon_path = '/assets/image/tools/' | append: tool.icon %}
+            <li class="tools-card" data-tools-card data-tool-search="{{ tool.name | escape }} {{ tool.description.en | escape }} {{ tool.description.zh | escape }} {{ tool.url | escape }}">
+                <a class="tools-card__link" href="{{ tool.url | escape }}" target="_blank" rel="noopener noreferrer">
+                    <img class="tools-card__icon" src="{{ icon_path | append: '?v=' | append: site.github.build_revision | relative_url | escape }}"
+                         width="20" height="20" loading="lazy" decoding="async" alt="">
+                    <span class="tools-card__name">{{ tool.name | escape }}</span>
+                    <img class="tools-card__external" src="{{ '/assets/image/external-link.svg?v=' | append: site.github.build_revision | relative_url }}"
+                         width="12" height="12" alt="">
+                </a>
+                <p class="tools-card__description">{{ tool.description[page.lang] | escape }}</p>
+            </li>
+            {% endfor %}
+        </ul>
+    </div>
+    {% endfor %}
+    <p class="tools-page__empty" data-tools-empty role="status" hidden>
+        {% if page.lang == 'zh' %}没有找到匹配的工具呢 (｡•́︿•̀｡){% else %}No matching tools (｡•́︿•̀｡){% endif %}
+    </p>
+</div>

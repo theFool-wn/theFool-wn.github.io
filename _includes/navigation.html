@@ -1,22 +1,104 @@
-<div class="navigation-wrapper">
-<!-- 	<div class="site-name">
-        <a href="{{ site.url }}">{{ site.title }}</a>
-    </div>-->
-    
-    {% capture url %}{{ page.url | remove:'index.html' }}{% endcapture %}
-    
-    <div class="top-navigation">
-        <nav role="navigation" itemscope itemtype="http://schema.org/SiteNavigationElement">
-            <ul>
-                {% for item in site.data.navigation %}
-                <li>
-                    <a href="{{ site.url }}{{ item.link }}" class="top-navigation-item {% if url == item.link %} top-navigation-current{% endif %}">{{ item.name }}</a>
-                    <!--
-                    <a href="{{ site.url }}{{ item.link }}" {% if url == item.link %}class="top-navigation-current top-navigation-item"{% endif %}>{{ item.name }}</a>
-                    -->
-                </li>
-                {% endfor %}
-            </ul>
-        </nav>
-    </div><!-- /.top-navigation -->
-</div><!-- /.navigation-wrapper -->
+{%- assign navigation_language = include.lang | default: page.lang | default: site.lang | default: "en" -%}
+{%- assign navigation_label = "Main navigation" -%}
+{%- assign open_label = "Open navigation" -%}
+{%- assign close_label = "Close navigation" -%}
+{%- assign top_label = "Back to top" -%}
+{%- assign nav_unavailable_label = "Page unavailable" -%}
+{%- if navigation_language == "zh" -%}
+    {%- assign navigation_label = "主导航" -%}
+    {%- assign open_label = "打开导航" -%}
+    {%- assign close_label = "关闭导航" -%}
+    {%- assign top_label = "返回顶部" -%}
+    {%- assign nav_unavailable_label = "暂无中文版" -%}
+{%- endif -%}
+{%- assign current_url = page.url | replace: "/index.html", "/" -%}
+{%- assign current_label = nil -%}
+{%- assign current_label_en = nil -%}
+{%- assign current_label_zh = nil -%}
+{%- capture navigation_links -%}
+    {% for item in site.data.navigation %}
+        {%- capture target_url -%}
+            {%- include localized-url.html key=item.key path=item.link lang=navigation_language -%}
+        {%- endcapture -%}
+        {%- assign label = item.label[navigation_language] | default: item.label.en | default: item.name -%}
+        {% if label %}
+        <li>
+            {% if target_url != "" or include.note_context %}
+                {%- assign normalized_target = target_url | replace: "/index.html", "/" -%}
+                {%- if current_url == normalized_target or include.active_key and item.key == include.active_key -%}
+                    {%- assign current_label = label -%}
+                    {%- assign current_label_en = item.label.en | default: label -%}
+                    {%- assign current_label_zh = item.label.zh | default: label -%}
+                {%- endif -%}
+                {%- if include.note_context -%}
+                    {%- capture target_en -%}{%- include localized-url.html key=item.key path=item.link lang="en" -%}{%- endcapture -%}
+                    {%- capture target_zh -%}{%- include localized-url.html key=item.key path=item.link lang="zh" -%}{%- endcapture -%}
+                {%- endif -%}
+                <a class="site-nav__link"
+                   {% if target_url != "" %}href="{{ target_url | relative_url | escape }}"{% else %}role="link" aria-disabled="true"{% endif %}
+                   {% if include.note_context %}
+                   data-note-label-en="{{ item.label.en | default: label | escape }}"
+                   data-note-label-zh="{{ item.label.zh | default: label | escape }}"
+                   data-note-href-en="{% if target_en != '' %}{{ target_en | relative_url | escape }}{% endif %}"
+                   data-note-href-zh="{% if target_zh != '' %}{{ target_zh | relative_url | escape }}{% endif %}"
+                   {% endif %}
+                   {% if current_url == normalized_target or include.active_key and item.key == include.active_key %}aria-current="page"{% endif %}>{{ label | escape }}</a>
+            {% else %}
+                <span class="site-nav__link" role="link" aria-disabled="true"
+                      title="{{ nav_unavailable_label | escape }}">{{ label | escape }}</span>
+            {% endif %}
+        </li>
+        {% endif %}
+    {% endfor %}
+{%- endcapture -%}
+
+<div class="site-nav" data-site-nav tabindex="-1">
+    <div class="site-nav__bar">
+        <div class="site-nav__inner">
+            {%- if include.note_context -%}
+                {%- capture brand_url_en -%}{%- include localized-url.html key="homepage" lang="en" -%}{%- endcapture -%}
+                {%- capture brand_url_zh -%}{%- include localized-url.html key="homepage" lang="zh" -%}{%- endcapture -%}
+                {%- assign brand_url = brand_url_en -%}
+                {%- if navigation_language == "zh" -%}
+                    {%- assign brand_url = brand_url_zh -%}
+                {%- endif -%}
+                <a class="site-nav__brand" href="{{ brand_url | relative_url | escape }}"
+                   data-note-href-en="{{ brand_url_en | relative_url | escape }}"
+                   data-note-href-zh="{{ brand_url_zh | relative_url | escape }}"
+                   aria-label="{{ site.title | escape }}">
+                    <img class="site-nav__brand-icon" src="{{ site.icon | append: '?v=' | append: site.github.build_revision | relative_url }}"
+                         width="32" height="32" alt="">
+                    <span class="site-nav__brand-name">{{ site.title | escape }}</span>
+                </a>
+            {%- else -%}
+                {% include language-switch.html lang=navigation_language alternate=include.alternate %}
+            {%- endif -%}
+            <span class="site-nav__mobile-current"
+                  {% if include.note_context %}data-note-label-en="{{ current_label_en | default: page.title | escape }}" data-note-label-zh="{{ current_label_zh | default: page.title | escape }}"{% endif %}>{{ current_label | default: page.title | escape }}</span>
+            <button class="site-nav__toggle" type="button" data-nav-toggle disabled aria-expanded="false"
+                    {% if include.note_context %}data-note-aria-en="Open navigation" data-note-aria-zh="打开导航"{% endif %}
+                    aria-controls="primary-navigation-drawer" aria-label="{{ open_label | escape }}">
+                <span class="site-nav__hamburger" aria-hidden="true"><span></span></span>
+            </button>
+            <nav class="site-nav__panel" id="primary-navigation" aria-label="{{ navigation_label | escape }}"
+                 {% if include.note_context %}data-note-aria-en="Main navigation" data-note-aria-zh="主导航"{% endif %}>
+                <ul class="site-nav__list">{{ navigation_links }}</ul>
+            </nav>
+        </div>
+    </div>
+    <dialog class="site-nav__drawer" id="primary-navigation-drawer" aria-label="{{ navigation_label | escape }}"
+            {% if include.note_context %}data-note-aria-en="Main navigation" data-note-aria-zh="主导航"{% endif %}>
+        <div class="site-nav__drawer-header">
+            <button class="site-nav__dismiss" type="button" data-nav-close autofocus aria-label="{{ close_label | escape }}"
+                    {% if include.note_context %}data-note-aria-en="Close navigation" data-note-aria-zh="关闭导航"{% endif %}>
+                <span class="site-nav__cross" aria-hidden="true"></span>
+            </button>
+        </div>
+    </dialog>
+</div>
+
+<button class="site-back-top" type="button" data-back-to-top hidden tabindex="-1" aria-label="{{ top_label | escape }}" title="{{ top_label | escape }}"
+        {% if include.note_context %}data-note-aria-en="Back to top" data-note-aria-zh="返回顶部"{% endif %}>
+    <span class="site-back-top__arrow" aria-hidden="true"></span>
+</button>
+<script src="{{ '/assets/js/site-navigation.js?v=' | append: site.github.build_revision | relative_url }}" defer></script>

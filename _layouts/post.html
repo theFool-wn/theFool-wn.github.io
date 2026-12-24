@@ -1,14 +1,140 @@
----
-layout: default
----
+{%- assign post_language = page.lang | default: site.lang | default: "en" -%}
+{%- assign outline_label = "On this page" -%}
+{%- assign notes_label = "Notes" -%}
+{%- assign back_label = "Back to Notes" -%}
+{%- assign directory_label = "All notes" -%}
+{%- assign print_label = "Print / Save as PDF" -%}
+{%- assign updated_label = "Updated" -%}
+{%- assign skip_label = "Skip to article" -%}
+{%- if post_language == "zh" -%}
+    {%- assign outline_label = "本文目录" -%}
+    {%- assign notes_label = "笔记" -%}
+    {%- assign back_label = "返回笔记目录" -%}
+    {%- assign directory_label = "所有笔记" -%}
+    {%- assign print_label = "打印或保存为 PDF" -%}
+    {%- assign updated_label = "更新于" -%}
+    {%- assign skip_label = "跳到正文" -%}
+{%- endif -%}
+{%- capture notes_url_en -%}{%- include localized-url.html key="notes" lang="en" -%}{%- endcapture -%}
+{%- capture notes_url_zh -%}{%- include localized-url.html key="notes" lang="zh" -%}{%- endcapture -%}
+{%- assign notes_url = notes_url_en -%}
+{%- assign breadcrumb_en = page.title -%}
+{%- assign breadcrumb_zh = page.title -%}
+{%- assign breadcrumb_lang_en = post_language -%}
+{%- assign breadcrumb_lang_zh = post_language -%}
+{%- if post_language == "zh" -%}
+    {%- assign notes_url = notes_url_zh -%}
+    {%- if page.title_alt and page.title_alt != empty -%}
+        {%- assign breadcrumb_en = page.title_alt -%}
+        {%- assign breadcrumb_lang_en = "en" -%}
+    {%- endif -%}
+{%- elsif page.title_alt and page.title_alt != empty -%}
+    {%- assign breadcrumb_zh = page.title_alt -%}
+    {%- assign breadcrumb_lang_zh = "zh" -%}
+{%- endif -%}
+{%- assign has_outline = false -%}
+{%- if content contains "<h2" or content contains "<h3" or content contains "<h4" or content contains "<h5" or content contains "<h6" -%}
+    {%- assign has_outline = true -%}
+{%- endif -%}
+<!DOCTYPE html>
+<html lang="{{ post_language | escape }}" class="note-document">
+    <head>
+        {% include head.html lang=post_language %}
+        <link rel="stylesheet" href="{{ '/assets/css/notes-list.css?v=' | append: site.github.build_revision | relative_url }}">
+        <link rel="stylesheet" href="{{ '/assets/css/post.css?v=' | append: site.github.build_revision | relative_url }}">
+        <script src="{{ '/assets/js/notes-post.js?v=' | append: site.github.build_revision | relative_url }}" defer></script>
+        {% if page.math %}
+        <script>
+            window.MathJax = {
+                tex: { tags: 'all' },
+                svg: { fontCache: 'local' },
+                options: { enableMenu: false }
+            };
+        </script>
+        <script src="{{ '/assets/js/vendor/mathjax/tex-svg-full.js?v=' | append: site.github.build_revision | relative_url }}" defer></script>
+        <script src="{{ '/assets/js/notes-math.js?v=' | append: site.github.build_revision | relative_url }}" defer></script>
+        {% endif %}
+    </head>
+    <body class="note-page">
+        <a class="note-page__skip" href="#note-main">{{ skip_label }}</a>
+        {% if page.particle_background == true %}
+            {% include particles.html %}
+        {% endif %}
+        {% include navigation.html lang=post_language active_key="notes" note_context=true %}
 
-<small>{{ page.date | date: "%-d %B %Y" }}</small>
-<h1>{{ page.title }}</h1>
+        <main class="note-page__shell" id="note-main" tabindex="-1">
+            <article class="note-article{% unless has_outline %} note-article--no-outline{% endunless %}" data-note-article
+                data-note-print-site="{{ site.title | escape }}">
+                <header class="note-heading">
+                    <div class="note-heading__topline" data-note-chrome>
+                        <nav class="note-breadcrumb" aria-label="{% if post_language == 'zh' %}页面路径{% else %}Breadcrumb{% endif %}"
+                            data-note-aria-en="Breadcrumb" data-note-aria-zh="页面路径">
+                            <a class="note-breadcrumb__link" href="{{ notes_url | relative_url | escape }}"
+                                data-note-href-en="{{ notes_url_en | relative_url | escape }}"
+                                data-note-href-zh="{{ notes_url_zh | relative_url | escape }}"
+                                data-note-label-en="Notes" data-note-label-zh="笔记">{{ notes_label }}</a>
+                            <span aria-hidden="true">/</span>
+                            <span class="note-breadcrumb__current" aria-current="page"
+                                data-note-label-en="{{ breadcrumb_en | escape }}"
+                                data-note-label-zh="{{ breadcrumb_zh | escape }}"
+                                data-note-text-lang-en="{{ breadcrumb_lang_en | escape }}"
+                                data-note-text-lang-zh="{{ breadcrumb_lang_zh | escape }}">{{ page.title | escape }}</span>
+                        </nav>
+                        <div class="note-heading__actions">
+                            <button class="note-heading__print" type="button" data-note-print hidden
+                                aria-label="{{ print_label }}" title="{{ print_label }}"
+                                data-note-aria-en="Print / Save as PDF" data-note-aria-zh="打印或保存为 PDF">
+                                <i class="fa-solid fa-print" aria-hidden="true"></i>
+                            </button>
+                            <details class="note-directory" data-note-directory>
+                                <summary aria-label="{{ directory_label }}" title="{{ directory_label }}"
+                                    data-note-aria-en="All notes" data-note-aria-zh="所有笔记">
+                                    <i class="fa-solid fa-list-ul" aria-hidden="true"></i>
+                                </summary>
+                                <nav class="note-directory__panel" aria-label="{{ directory_label }}"
+                                    data-note-aria-en="All notes" data-note-aria-zh="所有笔记">
+                                    {% include notes-list.html lang=post_language contextual=true current=page.url %}
+                                </nav>
+                            </details>
+                        </div>
+                    </div>
+                    <h1>{{ page.title | escape }}</h1>
+                    <div class="note-heading__meta">
+                        <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y-%m-%d" }}</time>
+                        {% if page.last_modified_at %}
+                        <span>{{ updated_label }} <time datetime="{{ page.last_modified_at | date_to_xmlschema }}">{{ page.last_modified_at | date: "%Y-%m-%d" }}</time></span>
+                        {% endif %}
+                    </div>
+                </header>
 
-<p class="view">by {{ page.author | default: site.author }}</p>
+                <aside class="note-outline" data-note-outline hidden>
+                    <div class="note-outline__inner">
+                        <h2 class="note-outline__heading">{{ outline_label }}</h2>
+                        <details class="note-outline__details" open>
+                            <summary class="note-outline__summary">{{ outline_label }}</summary>
+                            <nav class="note-outline__nav" aria-label="{{ outline_label }}">
+                                <ul class="note-outline__list" data-note-outline-list></ul>
+                            </nav>
+                        </details>
+                    </div>
+                </aside>
 
-{{content}}
+                <div class="note-prose" data-note-prose>
+                    {{ content }}
+                </div>
 
-{% if page.tags %}
-  <small>tags: <em>{{ page.tags | join: "</em> - <em>" }}</em></small>
-{% endif %}
+                <div class="note-article__end" data-note-chrome>
+                    <a href="{{ notes_url | relative_url | escape }}"
+                        data-note-href-en="{{ notes_url_en | relative_url | escape }}"
+                        data-note-href-zh="{{ notes_url_zh | relative_url | escape }}">
+                        <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+                        <span data-note-label-en="Back to Notes" data-note-label-zh="返回笔记目录">{{ back_label }}</span>
+                    </a>
+                </div>
+            </article>
+        </main>
+
+        {% include footer.html lang=post_language %}
+        <script src="{{ '/assets/js/scale.fix.js?v=' | append: site.github.build_revision | relative_url }}"></script>
+    </body>
+</html>

@@ -1,0 +1,32 @@
+.site-header {
+    position: fixed;
+    float: left;
+    width: 240px;
+    padding-block-start: 25px;
+    text-align: center;
+    -webkit-font-smoothing: subpixel-antialiased;
+}
+
+.site-header__description {
+    margin-top: 0.5em;
+}
+
+@media print, screen and (max-width: 960px) {
+    .site-header {
+        position: static;
+        float: none;
+        width: auto;
+    }
+}
+
+@media screen and (max-width: 720px) {
+    .site-header {
+        padding-block-start: 0;
+    }
+}
+
+@media print, screen and (max-width: 480px) {
+    .site-header {
+        margin-inline: 20px;
+    }
+}

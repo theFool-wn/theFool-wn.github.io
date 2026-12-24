@@ -1,0 +1,38 @@
+{% comment %}JavaScript included by privacy-settings.html.{% endcomment %}
+function updateGa4Consent(measurementId, allowed) {
+    const disabledKey = `ga-disable-${measurementId}`;
+    const cookiePrefix = "wn_site";
+    const denied = {
+        analytics_storage: "denied",
+        ad_storage: "denied",
+        ad_user_data: "denied",
+        ad_personalization: "denied"
+    };
+
+    window[disabledKey] = !allowed;
+    if (!allowed) {
+        window.gtag?.("consent", "update", denied);
+        expireSiteCookie(`${cookiePrefix}_ga`);
+        expireSiteCookie(`${cookiePrefix}_ga_${measurementId.slice(2)}`);
+        return;
+    }
+
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = window.gtag || function () {
+        window.dataLayer.push(arguments);
+    };
+    window.gtag("consent", "default", denied);
+    window.gtag("consent", "update", { ...denied, analytics_storage: "granted" });
+    window.gtag("js", new Date());
+    window.gtag("config", measurementId, {
+        cookie_prefix: cookiePrefix,
+        cookie_domain: window.location.hostname,
+        allow_google_signals: false,
+        allow_ad_personalization_signals: false
+    });
+
+    const script = document.createElement("script");
+    script.async = true;
+    script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(measurementId)}`;
+    document.head.append(script);
+}

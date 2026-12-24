@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="a" width="158mm" height="158mm" version="1.1" viewBox="0 0 158 158" xml:space="preserve" xmlns="http://www.w3.org/2000/svg">
+    <g id="b">
+        <path id="c" d="m64.42 23.783s-19.04 5.4644-26.66 11.412c-7.0696 5.5179-12.953 13.093-16.277 21.422-3.8021 9.5273-2.6766 20.354-3.368 30.589-0.74846 11.079-2.8246 22.376-0.841 33.301 0.75716 4.1702 2.1049 8.4905 4.769 11.787 2.0604 2.5494 8.139 5.519 8.139 5.519 1.348-0.5189 1.03-4.209 1.03-4.209s9.5766 10.348 15.622 13.751c7.09 3.9908 15.25 6.0659 23.292 7.296 5.848 0.89449 11.9 0.89449 17.748 0 8.0424-1.2301 16.202-3.3052 23.292-7.296 6.0454-3.4028 15.622-13.751 15.622-13.751s-0.31797 3.6901 1.03 4.209c0 0 6.0786-2.9696 8.139-5.519 2.6641-3.2965 4.0118-7.6168 4.769-11.787 1.9836-10.925-0.0925-22.222-0.841-33.301-0.69144-10.235 0.43414-21.062-3.368-30.589-3.324-8.3293-9.2074-15.904-16.277-21.422-7.6202-5.9477-24.349-9.8673-26.66-11.412-3.6631-2.4484-11.602-10.513-9.3755-20.682 0.26392-1.2054-9.0497-1.062-8.548 18.984 0.7713 2.8052-7.9738-6.6708-7.9158-15.327-0.0223-0.18156-5.4231 2.7575-3.3207 17.025z" fill="#6687f1" fill-rule="evenodd" stroke="#26376a" stroke-width="4" style="paint-order:fill markers stroke"></path>
+        <path id="d" transform="translate(-110.51 -142.17)" d="m206.04 239.41c0 11.781-10.224 21.285-16.536 21.332-6.3128 0.047-16.536-9.5507-16.536-21.332 0-11.781 7.4036-21.332 16.536-21.332 9.1328 0 16.536 9.5507 16.536 21.332z" fill="#273369" fill-rule="evenodd" stroke="#000" stroke-width="0.132" style="paint-order:fill markers stroke"></path>
+        <path id="f" d="m67.19 103.97 11.81 5.9722v3.7711s-11.389-7.0773-11.81-9.7433zm23.62 4.7e-4-11.81 5.9721 3.2e-4 3.7711s11.389-7.0773 11.81-9.7433z" fill="#fefefe" fill-rule="evenodd" stroke-width="0.13229" style="paint-order:fill markers stroke"></path>
+        <path id="k" d="m29.375 65.94s-15.015-9.7234-17.396-4.0349c-2.3812 5.6886-1.9844 4.3656-1.9844 4.3656" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="bevel" stroke-width="4" style="paint-order:fill markers stroke"></path>
+        <path id="s" d="m68.588 70.901s4.7896-2.9763 10.412-3.1086c5.6224-0.13229 10.412 2.9763 10.412 3.1086" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="bevel" stroke-width="4" style="paint-order:fill markers stroke"></path>
+        <ellipse id="e" transform="matrix(-.86603 -.5 -.5 .86603 0 0)" cx="-115.8" cy="33.053" rx="6.2203" ry="3.6285" fill="#fefefe"></ellipse>
+        <ellipse id="h" cx="48.764" cy="71.465" rx="17.424" ry="17.424" fill="#fff" fill-rule="evenodd" style="paint-order:fill markers stroke"></ellipse>
+        <circle id="g" cx="48.73" cy="71.372" r="21.408" fill-rule="evenodd" stroke-width="3" style="paint-order:fill markers stroke"></circle>
+        <circle id="i" transform="rotate(226.05)" cx="-86.472" cy="-13.272" r="11.3" fill="#020302" fill-rule="evenodd" style="paint-order:fill markers stroke"></circle>
+        <circle id="j" cx="54.603" cy="67.874" r="3.65" fill="#fefefe" fill-rule="evenodd" style="paint-order:fill markers stroke"></circle>
+        <g id="l" transform="translate(-2 -4.2641)">
+            <g id="m" transform="matrix(-1 0 0 1 337 -175.33)">
+                <circle id="n" cx="225.73" cy="250.97" r="21.408" fill-rule="evenodd" stroke-width="3" style="paint-order:fill markers stroke"></circle>
+                <circle id="p" transform="matrix(.69405 -.71992 -.71992 -.69405 0 0)" cx="-22.872" cy="-338" r="11.3" fill="#020302" fill-rule="evenodd" style="paint-order:fill markers stroke"></circle>
+                <circle id="q" transform="scale(-1,1)" cx="-223.32" cy="247.47" r="3.65" fill="#fefefe" fill-rule="evenodd" style="paint-order:fill markers stroke"></circle>
+                <ellipse id="o" cx="225.76" cy="251.06" rx="17.424" ry="17.424" fill="#fff" fill-rule="evenodd" style="paint-order:fill markers stroke"></ellipse>
+                <path id="r" d="m206.38 245.53s-15.015-9.7234-17.396-4.0349c-2.3812 5.6886-1.9844 4.3656-1.9844 4.3656" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="bevel" stroke-width="4" style="paint-order:fill markers stroke"></path>
+            </g>
+        </g>
+    </g>
+</svg>

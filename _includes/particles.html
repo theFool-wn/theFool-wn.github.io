@@ -1,0 +1,4 @@
+{%- unless page.particle_background == false -%}
+<canvas class="particle-background" aria-hidden="true"></canvas>
+<script src="{{ '/assets/js/particles-background.js?v=' | append: site.github.build_revision | relative_url }}" defer></script>
+{%- endunless -%}

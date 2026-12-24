@@ -1,0 +1,146 @@
+{%- assign page_is_zh = false -%}
+{%- assign other_language = 'zh' -%}
+{%- if page.lang == 'zh' -%}
+    {%- assign page_is_zh = true -%}
+    {%- assign other_language = 'en' -%}
+{%- endif -%}
+{%- assign alternate_page = site.pages | where: 'translation_key', page.translation_key | where: 'lang', other_language | first -%}
+{%- capture more_url -%}
+    {% include localized-url.html key="more" lang=page.lang %}
+{%- endcapture -%}
+<!DOCTYPE html>
+<html lang="{{ page.lang | escape }}">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+        <meta name="theme-color" content="#0b121e">
+        <meta name="robots" content="noindex">
+        <title>{{ page.title | escape }} | {{ site.title | escape }}</title>
+        <link rel="icon" href="{{ '/assets/image/terminal-icon.svg?v=' | append: site.github.build_revision | relative_url }}" type="image/svg+xml">
+        <link rel="stylesheet" href="{{ '/assets/css/terminal.css?v=' | append: site.github.build_revision | relative_url }}">
+        <script type="module" src="{{ '/assets/js/terminal.js?v=' | append: site.github.build_revision | relative_url }}"></script>
+    </head>
+    <body class="terminal">
+        <main class="terminal__shell">
+            <nav class="terminal__nav" aria-label="{% if page_is_zh %}页面导航{% else %}Page navigation{% endif %}">
+                <a class="terminal__back" href="{{ more_url | relative_url }}">
+                    <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.65"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                    >
+                        <path d="M19 12H5m7-7-7 7 7 7"/>
+                    </svg>
+                    {% if page_is_zh %}返回更多{% else %}Back to More{% endif %}
+                </a>
+                <div class="terminal__language">
+                    {% include language-switch.html lang=page.lang alternate=alternate_page %}
+                </div>
+            </nav>
+            <div class="terminal__layout">
+                <section
+                    class="terminal__window"
+                    data-terminal
+                    data-runtime="{{ '/assets/js/vendor/sandbox-runtime/' | relative_url }}"
+                    data-relay-url="{{ site.v86.relay_url | escape }}"
+                    data-doh-server="{{ site.v86.doh_server | escape }}"
+                    data-cors-proxy="{{ site.v86.cors_proxy | escape }}"
+                    data-memory-mb="{{ site.v86.terminal_memory_mb }}"
+                    data-environment="{{ site.v86.terminal_environment | escape }}"
+                    data-bootstrap="{{ '/assets/js/terminal-bootstrap.sh?v=' | append: site.github.build_revision | relative_url }}"
+                    data-loading="{% if page_is_zh %}正在加载 Linux 镜像...{% else %}Loading the Linux image...{% endif %}"
+                    data-booting="{% if page_is_zh %}正在启动 Linux...{% else %}Booting Linux...{% endif %}"
+                    data-preparing="{% if page_is_zh %}正在准备 Alpine 环境...{% else %}Preparing the Alpine environment...{% endif %}"
+                    data-ready="{% if page_is_zh %}Shell 已就绪{% else %}Shell is ready{% endif %}"
+                    data-offline-ready="{% if page_is_zh %}Shell 已就绪 • 未联网{% else %}Shell is ready • Offline{% endif %}"
+                    data-fetch-ready="{% if page_is_zh %}Shell 已就绪 • HTTP 网络模式{% else %}Shell is ready • HTTP-only networking{% endif %}"
+                    data-failed="{% if page_is_zh %}Linux 启动失败，请重试{% else %}Linux could not start. Retry to start again{% endif %}"
+                    data-ended="{% if page_is_zh %}会话已结束{% else %}Session ended{% endif %}"
+                    data-confirm-end="{% if page_is_zh %}结束会话将清除当前系统中的数据，请先下载需要保留的文件。确定结束会话吗？{% else %}Ending the session will discard all session data. Download any files you wish to keep first. End the session?{% endif %}"
+                    data-clipboard-error="{% if page_is_zh %}无法访问剪贴板，请检查浏览器权限{% else %}Clipboard unavailable. Check your browser permissions.{% endif %}"
+                >
+                    <div class="terminal__bar">
+                        <div class="terminal__device">
+                            <span class="terminal__light" aria-hidden="true"></span>
+                            <h1>{{ page.title | escape }}</h1>
+                        </div>
+                        <div class="terminal__controls" data-terminal-controls hidden>
+                            <button
+                                class="terminal__button"
+                                type="button"
+                                data-terminal-interrupt
+                                disabled
+                                aria-label="{% if page_is_zh %}中断命令 Ctrl+C{% else %}Interrupt command (Ctrl+C){% endif %}"
+                            >
+                                Ctrl+C
+                            </button>
+                            <button class="terminal__button terminal__button--end" type="button" data-terminal-stop>
+                                {% if page_is_zh %}结束会话{% else %}End session{% endif %}
+                            </button>
+                        </div>
+                    </div>
+                    <div class="terminal__idle" data-terminal-welcome>
+                        <div class="terminal__emblem" aria-hidden="true">
+                            <svg viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="m22 34 15 14-15 14m28 0h24"/>
+                            </svg>
+                        </div>
+                        <button class="terminal__button terminal__button--start" type="button" data-terminal-start>
+                            {% if page_is_zh %}启动 Linux{% else %}Start Linux{% endif %}
+                        </button>
+                    </div>
+                    <div class="terminal__screen" data-terminal-screen role="region" aria-label="{% if page_is_zh %}Linux 终端输入与输出{% else %}Linux terminal output and input{% endif %}" hidden></div>
+                    <footer class="terminal__footer">
+                        <p class="terminal__status" data-terminal-status role="status">
+                            {% if page_is_zh %}临时会话 • 刷新或离开即清空{% else %}Temporary session • Cleared when you refresh or leave{% endif %}
+                        </p>
+                        <details
+                            class="terminal__files"
+                            data-terminal-files
+                            hidden
+                            data-imported="{% if page_is_zh %}已导入{% else %}Imported{% endif %}"
+                            data-downloaded="{% if page_is_zh %}已开始下载{% else %}Download started{% endif %}"
+                            data-file-error="{% if page_is_zh %}无法打开文件{% else %}The file could not be opened{% endif %}"
+                            data-file-large="{% if page_is_zh %}请选择 16 MB 以内的文件。{% else %}Choose a file up to 16 MB.{% endif %}"
+                        >
+                            <summary class="terminal__file-toggle">
+                                {% if page_is_zh %}/mnt 文件{% else %}Files · /mnt{% endif %}
+                                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="m4 10 4-4 4 4"/>
+                                </svg>
+                            </summary>
+                            <div class="terminal__file-panel">
+                                <p class="terminal__file-hint">
+                                    {% if page_is_zh %}导入到 /mnt（最大 16 MB），输入文件名下载。{% else %}Import to /mnt (up to 16 MB). Enter a filename to download.{% endif %}
+                                </p>
+                                <div class="terminal__file-row">
+                                    <button type="button" class="terminal__button" data-terminal-import>
+                                        {% if page_is_zh %}导入{% else %}Import{% endif %}
+                                    </button>
+                                    <input type="file" data-terminal-file hidden>
+                                    <form data-terminal-export>
+                                        <input
+                                            type="text"
+                                            name="filename"
+                                            required
+                                            autocomplete="off"
+                                            spellcheck="false"
+                                            aria-label="{% if page_is_zh %}/mnt 中的文件名{% else %}Filename in /mnt{% endif %}"
+                                            placeholder="{% if page_is_zh %}文件名{% else %}Filename{% endif %}"
+                                        >
+                                        <button type="submit" class="terminal__button">{% if page_is_zh %}下载{% else %}Download{% endif %}</button>
+                                    </form>
+                                </div>
+                                <p class="terminal__file-status" data-terminal-file-status role="status"></p>
+                            </div>
+                        </details>
+                    </footer>
+                </section>
+            </div>
+        </main>
+    </body>
+</html>

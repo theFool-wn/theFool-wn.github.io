@@ -1,11 +1,25 @@
-- name: Other
-  link: /other/
-- name: Message
-  # link: /_pages/message.html
-  link: /message/
-- name: Tools
-  link: /Tools/
-- name: Cardistry
-  link: /Cardistry/
-- name: Homepage
-  link: /
+-   key: homepage
+    link: /
+    label:
+        en: HOMEPAGE
+        zh: 首页
+-   key: notes
+    link: /notes
+    label:
+        en: NOTES
+        zh: 笔记
+-   key: tools
+    link: /tools
+    label:
+        en: TOOLS
+        zh: 工具
+-   key: information
+    link: /information
+    label:
+        en: INFORMATION
+        zh: 信息
+-   key: more
+    link: /more
+    label:
+        en: MORE
+        zh: 更多

@@ -1,0 +1,118 @@
+.site-footer {
+    padding: 29px 16px 26px;
+    border-top: 1px solid #bdc1c4;
+    background: #e5e2e2;
+    color: #727272;
+    -webkit-font-smoothing: subpixel-antialiased;
+}
+
+.site-footer__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) max-content;
+    column-gap: 1.5em;
+    align-items: baseline;
+    width: max-content;
+    max-width: 100%;
+    margin-inline: auto;
+    font-size: 11px;
+    line-height: 21px;
+    text-align: start;
+}
+
+.site-footer__links {
+    grid-area: 1 / 1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    font-weight: 700;
+}
+
+.site-footer__follow {
+    margin-inline-end: 1.1em;
+}
+
+.site-footer__link + .site-footer__link {
+    margin-inline-start: 1.1em;
+}
+
+.site-footer__credits {
+    grid-area: 2 / 1 / 3 / -1;
+    margin: 0;
+}
+
+.site-footer a {
+    color: inherit;
+    font-weight: inherit;
+}
+
+.site-footer__action:focus-visible .site-footer__label,
+.site-footer__credits a:not(.site-footer__terminal):focus-visible {
+    text-decoration: underline;
+}
+
+@media (hover: hover) {
+    .site-footer__action:hover .site-footer__label,
+    .site-footer__credits a:not(.site-footer__terminal):hover {
+        text-decoration: underline;
+    }
+}
+
+.site-footer__link {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.26em;
+}
+
+.site-footer__feed-icon {
+    color: #fa9b39;
+}
+
+.site-footer .site-footer__privacy {
+    grid-area: 1 / 2;
+    justify-self: end;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.site-footer__action:focus-visible,
+.site-footer__credits a:focus-visible {
+    outline: 2px solid #166481;
+    outline-offset: 3px;
+}
+
+.site-footer__terminal {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    margin-inline-start: 5px;
+    vertical-align: middle;
+}
+
+.site-footer__terminal img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    clip-path: inset(0 round 18.75%);
+}
+
+@media screen and (max-width: 480px) {
+    .site-footer {
+        padding-inline: 0;
+    }
+
+    .site-footer__inner {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .site-footer__links {
+        justify-content: center;
+    }
+}

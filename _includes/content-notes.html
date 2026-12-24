@@ -1,0 +1,51 @@
+{%- assign catalog_lang = page.lang | default: site.lang | default: "en" -%}
+{%- assign catalog_keywords = "" | split: "," -%}
+{%- for note in site.posts -%}
+    {%- assign actual_lang = note.lang | default: site.lang -%}
+    {%- assign keywords = note.keywords -%}
+    {%- if actual_lang != catalog_lang and note.keywords_alt and note.keywords_alt != empty -%}
+        {%- assign keywords = note.keywords_alt -%}
+    {%- endif -%}
+    {%- for keyword in keywords -%}
+        {%- assign label = keyword | strip -%}
+        {%- unless label == empty -%}
+            {%- assign catalog_keywords = catalog_keywords | push: label -%}
+        {%- endunless -%}
+    {%- endfor -%}
+{%- endfor -%}
+{%- assign catalog_keywords = catalog_keywords | uniq | sort_natural -%}
+
+<link rel="stylesheet" href="{{ '/assets/css/notes.css?v=' | append: site.github.build_revision | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/notes-list.css?v=' | append: site.github.build_revision | relative_url }}">
+<script src="{{ '/assets/js/notes-index.js?v=' | append: site.github.build_revision | relative_url }}" defer></script>
+
+<div class="notes-catalog" data-notes-catalog>
+    <div class="notes-catalog__heading">
+        <h2>{% if catalog_lang == "zh" %}学习笔记{% else %}Study Notes{% endif %}</h2>
+        {%- assign search_label = 'Search notes' -%}
+        {%- if catalog_lang == 'zh' -%}{%- assign search_label = '搜索笔记' -%}{%- endif -%}
+        {% include search.html id="notes-search" lang=catalog_lang label=search_label %}
+        <a class="notes-catalog__feed" href="{{ site.feed.path | default: '/feed.xml' | relative_url | escape }}"
+           type="application/atom+xml" target="_blank" rel="noopener noreferrer">
+            <i class="fa-solid fa-rss" aria-hidden="true"></i>
+            <span>{% if catalog_lang == "zh" %}订阅{% else %}Feed{% endif %}</span>
+        </a>
+    </div>
+
+    {% if catalog_keywords.size > 0 %}
+    <div class="notes-keywords" role="group"
+         aria-label="{% if catalog_lang == 'zh' %}按关键词筛选{% else %}Filter by keyword{% endif %}">
+        {% for keyword in catalog_keywords %}
+        <button class="notes-keywords__button" type="button" aria-pressed="false"
+                aria-controls="notes-results" data-note-keyword="{{ keyword | escape }}">
+            {{- keyword | escape -}}
+        </button>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    {% include notes-list.html lang=catalog_lang filterable=true %}
+    <p class="notes-catalog__empty" data-notes-empty role="status" {% if site.posts.size > 0 %}hidden{% endif %}>
+        {% if catalog_lang == "zh" %}暂时还没有内容呢 (´･ω･`){% else %}No notes yet (´･ω･`){% endif %}
+    </p>
+</div>

@@ -1,0 +1,336 @@
+en:
+    intro: Your connection, location, and browser details.
+    fireworks: Fireworks
+    network: Network
+    refresh_network: Refresh
+    network_details: Connection estimates and IP classifications
+    location: Location
+    location_sources: Map position source
+    ip_location: IP location
+    device_location: Device location
+    allow_location: Allow location
+    ip_location_details: Estimated IP location
+    map_zoom_in: Zoom in
+    map_zoom_out: Zoom out
+    map_reset: Reset map view
+    browser: Browser and device
+    display: Display and language
+    browser_details: Browser details
+    requires_js: Enable JavaScript to see the clock, your connection, and your device details.
+    fields:
+        ipv4: Public IPv4
+        ipv6: Public IPv6
+        ip_type: IP type
+        risk_score: IP risk score
+        classified_ip: Classified address
+        online: Browser network status
+        connection: Network type (browser)
+        isp: Network provider
+        asn: ASN
+        organization: Network organization
+        ip_source: IP geolocation provider
+        effective_type: Browser's connection estimate
+        downlink: Estimated downlink
+        rtt: Estimated request RTT
+        site_protocol: Document protocol
+        document_size: Document body size
+        save_data: Data Saver
+        proxy: Proxy classification
+        vpn: VPN classification
+        tor: Tor classification
+        hosting: Hosting network
+        country: Country or region (IP)
+        region: State or province (IP)
+        city: City (IP)
+        postal: Postal code (IP)
+        ip_zone: Time zone (IP)
+        ip_coordinates: Coordinates (IP estimate)
+        coordinates: Device coordinates
+        accuracy: Reported accuracy
+        altitude: Altitude
+        speed: Speed
+        heading: Heading
+        browser: Browser
+        system: Operating system
+        system_version: Raw platform version (UA-CH)
+        form: Device type
+        model: Device model
+        architecture: Architecture
+        cpu: Logical processors
+        memory: Estimated device memory
+        touch: Maximum touch points
+        screen: Screen
+        available_screen: Available screen area
+        viewport: Viewport
+        visual_zoom: Pinch zoom
+        page_response: This page's response time
+        dpr: Device pixel ratio
+        color: Color depth
+        orientation: Orientation
+        color_scheme: Color scheme preference
+        languages: Preferred languages
+        time_zone: Device time zone
+        utc_offset: UTC offset
+        pointer: Primary pointer
+        hovering: Hover available
+        cookies: Cookies enabled
+        secure: Secure context
+        privacy_signal: Global Privacy Control
+        platform: Platform identifier
+        user_agent: User-Agent
+        fix_time: Position time
+    hints:
+        connection: Browsers may withhold the physical connection type, such as Wi-Fi or Ethernet.
+        effective_type: Based on browser estimates of downlink and round-trip time. A 3G result can also occur on Wi-Fi.
+        downlink: The browser supplies a downlink estimate. This API has no uplink estimate.
+        rtt: Based on recent application requests seen by the browser. It is not a ping to this site.
+        risk_score: IPQuery's 0–100 risk score. Higher values indicate greater risk according to that provider.
+        classified_ip: IP address to which the provider's classification and geolocation apply.
+        postal: Approximate postal code from the IP provider when available.
+        accuracy: Browser-reported horizontal accuracy radius.
+        screen: Logical CSS pixels used by the browser for layout.
+        visual_zoom: Pinch zoom inside the layout viewport. Browser menu zoom changes the device pixel ratio.
+        dpr: This ratio can change with page zoom, display scaling, or moving to a different display.
+        site_protocol: Protocol reported by the browser for loading this document.
+        document_size: Encoded body size followed by decoded body size, excluding HTTP headers.
+        page_response: From requesting this document to receiving the first response byte. This includes server and network time.
+        memory: An approximate value exposed by the browser, often rounded or capped.
+    clock:
+        open: Enlarge clock
+        title: Clock
+        time: Local time
+        stopwatch: Stopwatch
+        countdown: Countdown
+        minutes: Minutes
+        seconds: Seconds
+        close: Close clock
+        reset: Reset
+        minutes_up: Increase minutes
+        minutes_down: Decrease minutes
+        seconds_up: Increase seconds
+        seconds_down: Decrease seconds
+    runtime:
+        unreported: Unreported
+        browser_unreported: Browser did not provide it
+        provider_unreported: Provider did not return it
+        not_detected: Not detected
+        checking: Checking...
+        network_checking: Checking the public connection...
+        network_no_location: The public address was detected, but its location service did not respond.
+        network_error: The public IP services could not be reached. You can try again.
+        no_map_point: No location available yet.
+        ip_point: Approximate location from your public IP
+        device_point: Location from your device
+        locating: Waiting for your device...
+        needs_permission: Permission required
+        update_location: Update device location
+        device_ready: Device location available
+        locate_denied: Location is blocked. Allow it in your browser's site settings to try again.
+        locate_unavailable: This browser could not determine your device location.
+        locate_timeout: Device location timed out. Try again when ready.
+        locate_insecure: Device location requires HTTPS or localhost.
+        map_detail: Detailed map
+        map_world: World map
+        map_loading: Loading detailed map...
+        map_unavailable: Detailed tiles could not be loaded. The world map is available.
+        online: Online
+        offline: Offline
+        "yes": "Yes"
+        "no": "No"
+        flagged: Matched in provider data
+        not_flagged: No match in provider data
+        ip_hosting: Hosting / data center
+        ip_mobile: Mobile carrier
+        ip_unclassified: Unclassified
+        windows_11: Windows 11 or later
+        windows_10: Windows 10
+        local_time: Local time
+        mobile: Mobile
+        desktop: Desktop
+        tablet: Tablet
+        dark: Dark
+        light: Light
+        landscape: Landscape
+        portrait: Portrait
+        touch: Coarse (such as touch)
+        fine: Fine (such as mouse)
+        wifi: Wi-Fi
+        cellular: Cellular
+        ethernet: Ethernet
+        bluetooth: Bluetooth
+        other: Other
+        none: None
+        unknown: Unknown
+        start: Start
+        pause: Pause
+        resume: Resume
+        finished: Time is up
+        invalid_duration: Enter a duration greater than zero
+zh:
+    intro: 查看当前网络、位置和设备信息
+    fireworks: 烟花
+    network: 网络
+    refresh_network: 重新查询
+    network_details: 网络估算与 IP 判定
+    location: 位置
+    location_sources: 地图位置来源
+    ip_location: IP 位置
+    device_location: 设备位置
+    allow_location: 允许定位
+    ip_location_details: IP 估算归属地
+    map_zoom_in: 放大地图
+    map_zoom_out: 缩小地图
+    map_reset: 还原地图视图
+    browser: 浏览器与设备
+    display: 屏幕与语言
+    browser_details: 浏览器详细信息
+    requires_js: 启用 JavaScript 后可查看时钟、网络和设备信息。
+    fields:
+        ipv4: 公网 IPv4
+        ipv6: 公网 IPv6
+        ip_type: IP 类型
+        risk_score: IP 风险分数
+        classified_ip: 本次判定地址
+        online: 浏览器联网状态
+        connection: 网络类型（浏览器）
+        isp: 网络运营商
+        asn: 自治系统编号
+        organization: 网络所属机构
+        ip_source: IP 归属地服务
+        effective_type: 浏览器估算网络等级
+        downlink: 估算下行速率
+        rtt: 估算请求往返延迟
+        site_protocol: 本页文档协议
+        document_size: 文档正文大小
+        save_data: 省流量模式
+        proxy: 代理地址判定
+        vpn: VPN 地址判定
+        tor: Tor 地址判定
+        hosting: 托管网络
+        country: 国家或地区（IP）
+        region: 省或州（IP）
+        city: 城市（IP）
+        postal: 邮政编码（IP）
+        ip_zone: 时区（IP）
+        ip_coordinates: 经纬度（IP 估算）
+        coordinates: 设备经纬度
+        accuracy: 设备报告的定位精度
+        altitude: 海拔
+        speed: 移动速度
+        heading: 移动方向
+        browser: 浏览器
+        system: 操作系统
+        system_version: 平台版本原值（UA-CH）
+        form: 设备类型
+        model: 设备型号
+        architecture: 系统架构
+        cpu: 逻辑处理器
+        memory: 估算设备内存
+        touch: 最大触控点数
+        screen: 屏幕尺寸
+        available_screen: 屏幕可用区域
+        viewport: 网页视口
+        visual_zoom: 手势缩放
+        page_response: 本页首字节响应
+        dpr: 设备像素比
+        color: 色深
+        orientation: 屏幕方向
+        color_scheme: 系统配色偏好
+        languages: 首选语言
+        time_zone: 设备时区
+        utc_offset: UTC 偏移
+        pointer: 主要指针类型
+        hovering: 支持悬停
+        cookies: 允许 Cookie
+        secure: 安全上下文
+        privacy_signal: 全局隐私控制
+        platform: 平台标识
+        user_agent: User-Agent
+        fix_time: 定位时间
+    hints:
+        connection: 浏览器可能不公开 Wi-Fi、有线或蜂窝等连接类型。
+        effective_type: 由浏览器按近期速率和延迟估算，即使连接 Wi-Fi 也可能显示 3G。
+        downlink: 浏览器报告的下行估算值。
+        rtt: 来自浏览器近期应用请求的往返估计。
+        risk_score: IPQuery 的 0–100 风险分值。越高代表其风险越大。
+        classified_ip: 数据服务用于归属地和网络类型判定的出口地址。
+        postal: IP 服务商有数据时才返回该地址的大致邮编。
+        accuracy: 浏览器报告的水平定位误差半径。
+        screen: 浏览器用于网页布局的 CSS 逻辑像素。
+        visual_zoom: 可视区域内的捏合缩放。
+        dpr: 页面缩放、系统显示缩放或切换显示器都可能改变这个比例。
+        site_protocol: 浏览器加载本页文档时报告的 HTTP 协议。
+        document_size: 依次为传输的正文和解压后的正文大小，不含 HTTP 头。
+        page_response: 本页文档发出请求至收到响应首字节的时间，包含网络和服务端处理时间。
+        memory: 浏览器报告的是经过分档的估算值，可能带有上限。
+    clock:
+        open: 放大时钟
+        title: 时钟
+        time: 本地时间
+        stopwatch: 秒表
+        countdown: 倒计时
+        minutes: 分钟
+        seconds: 秒
+        close: 关闭时钟
+        reset: 重置
+        minutes_up: 增加分钟
+        minutes_down: 减少分钟
+        seconds_up: 增加秒数
+        seconds_down: 减少秒数
+    runtime:
+        unreported: 未提供
+        browser_unreported: 浏览器未提供
+        provider_unreported: 服务商未返回
+        not_detected: 未测得
+        checking: 查询中...
+        network_checking: 正在查询公网连接...
+        network_no_location: 已测得公网地址，归属地服务暂时无法访问。
+        network_error: 公网 IP 服务暂时无法访问，可重新查询。
+        no_map_point: 暂无位置
+        ip_point: 公网 IP 估算位置
+        device_point: 设备定位
+        locating: 等待设备返回位置...
+        needs_permission: 需授权
+        update_location: 更新定位
+        device_ready: 已获取设备位置
+        locate_denied: 浏览器已阻止定位。请在地址栏的网站权限中允许后重试。
+        locate_unavailable: 当前浏览器无法获取设备位置。
+        locate_timeout: 设备定位超时，可重新尝试。
+        locate_insecure: 设备定位需要 HTTPS 或本机预览地址。
+        map_detail: 精细地图
+        map_world: 全球地图
+        map_loading: 正在加载精细地图...
+        map_unavailable: 精细地图暂时无法加载，已显示全球地图
+        online: 在线
+        offline: 离线
+        "yes": 是
+        "no": 否
+        flagged: 数据库有记录
+        not_flagged: 数据库无命中
+        ip_hosting: 托管／数据中心
+        ip_mobile: 移动运营商
+        ip_unclassified: 未分类
+        windows_11: Windows 11 或更高版本
+        windows_10: Windows 10
+        local_time: 本地时间
+        mobile: 手机
+        desktop: 桌面
+        tablet: 平板
+        dark: 深色
+        light: 浅色
+        landscape: 横向
+        portrait: 纵向
+        touch: 粗略指针（如触屏）
+        fine: 精确指针（如鼠标）
+        wifi: Wi-Fi
+        cellular: 蜂窝网络
+        ethernet: 有线网络
+        bluetooth: 蓝牙
+        other: 其他
+        none: 无
+        unknown: 未知
+        start: 开始
+        pause: 暂停
+        resume: 继续
+        finished: 时间到
+        invalid_duration: 请输入大于零的时长

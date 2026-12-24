@@ -1,0 +1,201 @@
+{%- assign more_text = site.data.more[page.lang] -%}
+{%- assign editor_text = more_text.editor -%}
+{%- capture sandbox_url -%}{% include localized-url.html key="sandbox" lang=page.lang %}{%- endcapture -%}
+{%- capture update_url -%}{% include localized-url.html key="update" lang=page.lang %}{%- endcapture -%}
+{%- capture editor_sample -%}
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Welcome to Wang Nan's Homepage</title>
+        <style>
+            body {
+                display: grid;
+                box-sizing: border-box;
+                min-height: 100vh;
+                margin: 0;
+                padding: 1.25rem;
+                place-items: center;
+                background: #f3faff;
+                color: #1f2328;
+                font-family: system-ui, sans-serif;
+            }
+
+            .logo {
+                display: block;
+                width: clamp(2.75rem, 17vw, 4.5rem);
+                aspect-ratio: 1;
+                margin: 0 auto 1.5rem;
+                border-radius: 50%;
+                object-fit: cover;
+            }
+
+            h1 {
+                margin: 0;
+                font-size: clamp(1.15rem, 7vw, 2rem);
+                line-height: 1.25;
+                text-align: center;
+            }
+
+            h1 span,
+            h1 strong {
+                display: block;
+            }
+
+            h1 span {
+                margin-bottom: 0.3em;
+                color: #526371;
+                font-size: 0.65em;
+                font-weight: 400;
+            }
+        </style>
+    </head>
+    <body>
+        <main>
+            <img class="logo" src="https://wangnan.net/assets/image/logo.jpg" alt="Wang Nan's logo">
+            <h1>
+                <span>Welcome to</span>
+                <strong>Wang Nan's Homepage</strong>
+            </h1>
+        </main>
+        <script>
+            const welcomeElements = document.querySelectorAll('.logo, h1 > *');
+
+            welcomeElements.forEach((element, index) => {
+                element.animate(
+                    [
+                        { transform: 'translateY(0)' },
+                        { transform: 'translateY(-7px)' },
+                    ],
+                    {
+                        duration: 1550,
+                        delay: index * 190,
+                        direction: 'alternate',
+                        iterations: Infinity,
+                        easing: 'ease-in-out',
+                    },
+                );
+            });
+        </script>
+    </body>
+</html>
+{%- endcapture -%}
+
+<link rel="stylesheet" href="{{ '/assets/css/more.css?v=' | append: site.github.build_revision | relative_url }}">
+<script src="{{ '/assets/js/more-editor.js?v=' | append: site.github.build_revision | relative_url }}" defer></script>
+
+<div class="more-page">
+    <section class="more-page__section" aria-labelledby="more-systems">
+        <h2 id="more-systems">{{ more_text.systems_title | escape }}</h2>
+        <div class="more-page__systems">
+            <a class="more-system-card" href="{{ sandbox_url | relative_url }}?system=linux" target="_blank" rel="noopener noreferrer">
+                <i class="fa-brands fa-linux more-system-card__icon" aria-hidden="true"></i>
+                <span class="more-system-card__name">{{ more_text.linux | escape }}</span>
+                <i class="fa-solid fa-arrow-right more-system-card__arrow" aria-hidden="true"></i>
+            </a>
+            <a class="more-system-card" href="{{ sandbox_url | relative_url }}?system=windows" target="_blank" rel="noopener noreferrer">
+                <i class="fa-brands fa-windows more-system-card__icon" aria-hidden="true"></i>
+                <span class="more-system-card__name">{{ more_text.windows | escape }}</span>
+                <i class="fa-solid fa-arrow-right more-system-card__arrow" aria-hidden="true"></i>
+            </a>
+        </div>
+    </section>
+
+    <section class="more-page__section more-page__section--editor" data-web-editor aria-labelledby="more-editor-title"
+             data-format-load-failed="{{ editor_text.format_load_failed | escape }}"
+             data-format-failed="{{ editor_text.format_failed | escape }}">
+        <h2 id="more-editor-title">{{ editor_text.title | escape }}</h2>
+        <dialog class="web-editor" data-editor-dialog open aria-labelledby="more-editor-title">
+            <div class="web-editor__toolbar">
+                <div class="web-editor__actions">
+                    <button class="web-editor__run" type="button" data-editor-run>{{ editor_text.run | escape }}</button>
+                    <button type="button" data-editor-format>{{ editor_text.format | escape }}</button>
+                    <select class="web-editor__indent" data-editor-indent aria-label="{{ editor_text.indent | escape }}">
+                        <option value="2">{{ editor_text.indent_two | escape }}</option>
+                        <option value="4" selected>{{ editor_text.indent_four | escape }}</option>
+                    </select>
+                    <button class="web-editor__icon" type="button" data-editor-reset
+                            aria-label="{{ editor_text.reset | escape }}" title="{{ editor_text.reset | escape }}">
+                        <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
+                    </button>
+                </div>
+                <div class="web-editor__view">
+                    <button class="web-editor__icon" type="button" data-editor-toggle="source"
+                            data-open-label="{{ editor_text.show_source | escape }}"
+                            data-close-label="{{ editor_text.hide_source | escape }}"
+                            aria-controls="more-editor-source" aria-expanded="true"
+                            aria-label="{{ editor_text.hide_source | escape }}" title="{{ editor_text.hide_source | escape }}">
+                        <i class="fa-solid fa-angles-left" aria-hidden="true"></i>
+                    </button>
+                    <button class="web-editor__icon" type="button" data-editor-toggle="preview"
+                            data-open-label="{{ editor_text.show_preview | escape }}"
+                            data-close-label="{{ editor_text.hide_preview | escape }}"
+                            aria-controls="more-editor-preview" aria-expanded="true"
+                            aria-label="{{ editor_text.hide_preview | escape }}" title="{{ editor_text.hide_preview | escape }}">
+                        <i class="fa-solid fa-angles-right" aria-hidden="true"></i>
+                    </button>
+                    <button class="web-editor__icon" type="button" data-editor-fullscreen
+                            data-open-label="{{ editor_text.expand | escape }}"
+                            data-close-label="{{ editor_text.shrink | escape }}"
+                            aria-pressed="false" aria-label="{{ editor_text.expand | escape }}" title="{{ editor_text.expand | escape }}">
+                        <i class="fa-solid fa-expand" aria-hidden="true"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="web-editor__panes" data-editor-panes>
+                <div class="web-editor__pane web-editor__pane--source" id="more-editor-source">
+                    <span class="web-editor__pane-label">HTML</span>
+                    <div class="web-editor__code">
+                        <div class="web-editor__code-guide" data-editor-code-guide aria-hidden="true"></div>
+                        <textarea data-editor-source aria-label="{{ editor_text.source | escape }}" wrap="soft"
+                                  aria-describedby="more-editor-keyboard"
+                                  spellcheck="false" autocapitalize="off" autocomplete="off">{{ editor_sample | escape }}</textarea>
+                        <span id="more-editor-keyboard" hidden>{{ editor_text.keyboard_help | escape }}</span>
+                    </div>
+                </div>
+                <div class="web-editor__separator" data-editor-separator role="separator" tabindex="0"
+                     aria-controls="more-editor-source"
+                     aria-orientation="vertical" aria-valuemin="20" aria-valuemax="80" aria-valuenow="50"
+                     aria-label="{{ editor_text.resize | escape }}"></div>
+                <div class="web-editor__pane web-editor__pane--preview" id="more-editor-preview">
+                    <span class="web-editor__pane-label">{{ editor_text.preview | escape }}</span>
+                    <iframe data-editor-preview title="{{ editor_text.preview | escape }}"
+                            sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe>
+                </div>
+            </div>
+            <p class="web-editor__status" data-editor-status role="status"></p>
+        </dialog>
+    </section>
+
+    <section class="more-page__section" aria-labelledby="more-slacking-off">
+        <h2 id="more-slacking-off">{{ more_text.slacking_off | escape }}</h2>
+        <div class="more-page__systems">
+            <a class="more-system-card" href="{{ '/genact' | relative_url }}" target="_blank" rel="noopener noreferrer">
+                <i class="fa-solid fa-laptop-code more-system-card__icon" aria-hidden="true"></i>
+                <span class="more-system-card__name">{{ more_text.genact | escape }}</span>
+                <i class="fa-solid fa-arrow-right more-system-card__arrow" aria-hidden="true"></i>
+            </a>
+            {%- if update_url != empty -%}
+            <a class="more-system-card" href="{{ update_url | relative_url }}" target="_blank" rel="noopener noreferrer">
+                <i class="fa-solid fa-spinner more-system-card__icon" aria-hidden="true"></i>
+                <span class="more-system-card__name">{{ more_text.update | escape }}</span>
+                <i class="fa-solid fa-arrow-right more-system-card__arrow" aria-hidden="true"></i>
+            </a>
+            {%- endif -%}
+        </div>
+    </section>
+
+    <details class="more-qr">
+        <summary class="more-qr__toggle">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor"
+                 stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M6.6 3.5H3.5v3.1m9.9-3.1h3.1v3.1m0 6.8v3.1h-3.1m-6.8 0H3.5v-3.1"/><path d="m10 7.6 2.4 2.4-2.4 2.4L7.6 10z"/>
+            </svg>
+        </summary>
+        <div class="more-qr__image">
+            <img src="{{ '/assets/image/QR code.png?v=' | append: site.github.build_revision | relative_url }}" width="164" height="164" loading="lazy" decoding="async">
+        </div>
+    </details>
+    <script src="{{ '/assets/js/more-qr.js?v=' | append: site.github.build_revision | relative_url }}" defer></script>
+</div>

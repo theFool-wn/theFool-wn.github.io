@@ -1,0 +1,139 @@
+{%- assign page_is_zh = false -%}
+{%- assign other_language = 'zh' -%}
+{%- if page.lang == 'zh' -%}
+    {%- assign page_is_zh = true -%}
+    {%- assign other_language = 'en' -%}
+{%- endif -%}
+{%- assign alternate_page = site.pages | where: 'translation_key', page.translation_key | where: 'lang', other_language | first -%}
+{%- capture more_url -%}
+    {% include localized-url.html key="more" lang=page.lang %}
+{%- endcapture -%}
+<!DOCTYPE html>
+<html lang="{{ page.lang | escape }}">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+        <meta name="theme-color" content="#0b121e">
+        <title>{{ page.title | escape }} | {{ site.title | escape }}</title>
+        <link rel="icon" href="{{ '/assets/image/sandbox-icon.svg?v=' | append: site.github.build_revision | relative_url }}" type="image/svg+xml">
+        <link rel="stylesheet" href="{{ '/assets/css/sandbox.css?v=' | append: site.github.build_revision | relative_url }}">
+        <script type="module" src="{{ '/assets/js/sandbox.js?v=' | append: site.github.build_revision | relative_url }}"></script>
+    </head>
+    <body class="sandbox">
+        <main class="sandbox__shell">
+            <nav class="sandbox__nav" aria-label="{% if page_is_zh %}页面导航{% else %}Page navigation{% endif %}">
+                <a class="sandbox__back" href="{{ more_url | relative_url }}">
+                    <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.65"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                    >
+                        <path d="M19 12H5m7-7-7 7 7 7"/>
+                    </svg>
+                    {% if page_is_zh %}返回更多{% else %}Back to More{% endif %}
+                </a>
+                <div class="sandbox__language" data-sandbox-language>
+                    {% include language-switch.html lang=page.lang alternate=alternate_page %}
+                </div>
+            </nav>
+            <div class="sandbox__layout">
+                <section
+                    class="sandbox__window"
+                    data-sandbox
+                    data-runtime="{{ '/assets/js/vendor/sandbox-runtime/' | relative_url }}"
+                    data-relay-url="{{ site.v86.relay_url | escape }}"
+                    data-doh-server="{{ site.v86.doh_server | escape }}"
+                    data-cors-proxy="{{ site.v86.cors_proxy | escape }}"
+                    data-memory-mb="{{ site.v86.sandbox_memory_mb }}"
+                    data-windows-src="https://copy.sh/v86/?profile=windows2000&amp;mute=1&amp;theatre=1"
+                    data-loading="{% if page_is_zh %}正在加载桌面镜像...{% else %}Loading the desktop image...{% endif %}"
+                    data-booting="{% if page_is_zh %}正在启动 Tiny Core Linux...{% else %}Booting Tiny Core Linux...{% endif %}"
+                    data-running="{% if page_is_zh %}点击画面操作，Esc 释放鼠标{% else %}Click to interact · Esc releases the mouse{% endif %}"
+                    data-running-touch="{% if page_is_zh %}桌面已启动{% else %}Desktop ready{% endif %}"
+                    data-offline-suffix="{% if page_is_zh %}未配置网络中继{% else %}Network relay unconfigured{% endif %}"
+                    data-fetch-suffix="{% if page_is_zh %}HTTP 网络模式{% else %}HTTP-only networking{% endif %}"
+                    data-windows-loading="{% if page_is_zh %}正在加载 Windows 2000...{% else %}Loading Windows 2000...{% endif %}"
+                    data-windows-loaded="{% if page_is_zh %}镜像加载中 • 桌面出现后可切换视图{% else %}Image loading • Switch views once the desktop appears{% endif %}"
+                    data-windows-desktop="{% if page_is_zh %}点击画面操作 • 运行 networking.bat 启用网络{% else %}Click to interact • Run networking.bat to enable networking{% endif %}"
+                    data-windows-failed="{% if page_is_zh %}加载失败，请重试或打开 v86{% else %}Loading failed. Retry or open v86{% endif %}"
+                    data-failed="{% if page_is_zh %}桌面启动失败，请重试{% else %}The desktop could not start. Retry to start again{% endif %}"
+                    data-fullscreen-failed="{% if page_is_zh %}当前浏览器无法进入全屏{% else %}Fullscreen is unavailable in this browser{% endif %}"
+                    data-ended="{% if page_is_zh %}会话已结束{% else %}Session ended{% endif %}"
+                    data-confirm-end="{% if page_is_zh %}结束会话将清除当前系统中的数据，请先下载需要保留的文件。确定结束会话吗？{% else %}Ending the session will discard all session data. Download any files you wish to keep first. End the session?{% endif %}"
+                >
+                    <div class="sandbox__bar">
+                        <div class="sandbox__bar-main">
+                            <div class="sandbox__device">
+                                <span class="sandbox__light" aria-hidden="true"></span>
+                                <h1>{{ page.title | escape }}</h1>
+                            </div>
+                            <div class="sandbox__controls" data-sandbox-controls hidden>
+                                <button type="button" class="sandbox__button" data-sandbox-fullscreen hidden>
+                                    {% if page_is_zh %}全屏{% else %}Fullscreen{% endif %}
+                                </button>
+                                <button type="button" class="sandbox__button sandbox__button--end" data-sandbox-stop>
+                                    {% if page_is_zh %}结束会话{% else %}End session{% endif %}
+                                </button>
+                            </div>
+                        </div>
+                        <nav class="sandbox__switch" aria-label="{% if page_is_zh %}切换系统{% else %}Switch operating system{% endif %}">
+                            <a href="?system=linux" data-sandbox-choice="linux">Tiny Core Linux</a>
+                            <a href="?system=windows" data-sandbox-choice="windows">Windows 2000</a>
+                        </nav>
+                    </div>
+                    <div class="sandbox__idle" data-sandbox-welcome>
+                        <div class="sandbox__emblem" aria-hidden="true">
+                            <svg class="sandbox__emblem-icon sandbox__emblem-icon--linux" viewBox="0 0 96 96" fill="none">
+                                <rect x="13" y="21" width="70" height="48" rx="7"/>
+                                <path d="m31 37 10 8-10 8m16 0h17M35 79h26M48 69v10"/>
+                            </svg>
+                            <svg class="sandbox__emblem-icon sandbox__emblem-icon--windows" viewBox="0 0 96 96" fill="currentColor">
+                                <path transform="translate(4 -2.5)" d="M18 22c11-6 21-4 30 1l-5 24c-9-5-19-7-30-1zm34 4c10 6 18 7 29 1l-5 24c-11 6-20 4-29-1zM12 50c11-6 21-4 30 1l-5 24c-9-5-19-7-30-1zm34 4c10 6 18 7 29 1l-5 24c-11 6-20 4-29-1z"/>
+                            </svg>
+                        </div>
+                        <button type="button" class="sandbox__button sandbox__button--start" data-sandbox-start>
+                            {% if page_is_zh %}启动桌面{% else %}Start desktop{% endif %}
+                        </button>
+                    </div>
+                    <div class="sandbox__stage" data-sandbox-stage hidden>
+                        <button type="button" class="sandbox__button sandbox__fullscreen-exit" data-sandbox-leave-fullscreen>
+                            {% if page_is_zh %}退出全屏{% else %}Exit fullscreen{% endif %}
+                        </button>
+                        <div class="sandbox__screen" data-sandbox-screen tabindex="0" role="region" aria-label="{% if page_is_zh %}虚拟机桌面画面{% else %}Guest desktop display{% endif %}" hidden>
+                            <div class="sandbox__boot-screen"></div>
+                            <canvas hidden></canvas>
+                        </div>
+                        <div class="sandbox__frame" data-sandbox-frame hidden></div>
+                    </div>
+                    <footer class="sandbox__footer">
+                        <p class="sandbox__status" data-sandbox-status role="status">
+                            {% if page_is_zh %}临时会话 • 刷新或离开即清空{% else %}Temporary session • Cleared when you refresh or leave{% endif %}
+                        </p>
+                        <div class="sandbox__footer-actions sandbox__windows-only">
+                            <button
+                                class="sandbox__footer-link sandbox__view-toggle"
+                                type="button"
+                                data-sandbox-windows-view
+                                data-desktop-label="{% if page_is_zh %}仅显示桌面{% else %}Desktop only{% endif %}"
+                                data-window-label="{% if page_is_zh %}完整窗口{% else %}Full window{% endif %}"
+                                title="{% if page_is_zh %}切换完整窗口与桌面视图{% else %}Switch between the full window and desktop view{% endif %}"
+                                aria-pressed="false"
+                                hidden
+                            >
+                                {% if page_is_zh %}仅显示桌面{% else %}Desktop only{% endif %}
+                            </button>
+                            <a class="sandbox__footer-link" data-sandbox-windows-link href="https://copy.sh/v86/?profile=windows2000&amp;mute=1" target="_blank" rel="noopener noreferrer">
+                                {% if page_is_zh %}打开 v86{% else %}Open v86{% endif %}
+                                <span aria-hidden="true">↗</span>
+                            </a>
+                        </div>
+                    </footer>
+                </section>
+            </div>
+        </main>
+    </body>
+</html>

@@ -1,0 +1,27 @@
+{%- assign localized_language = include.lang | default: page.lang | default: site.lang | default: "en" -%}
+{%- assign localized_key = include.key -%}
+{%- if localized_key == nil and include.path -%}
+    {%- assign localized_source = site.pages | where: "url", include.path | first -%}
+    {%- if localized_source == nil -%}
+        {%- assign localized_index = include.path | append: "index.html" -%}
+        {%- assign localized_source = site.pages | where: "url", localized_index | first -%}
+    {%- endif -%}
+    {%- assign localized_key = localized_source.translation_key -%}
+{%- endif -%}
+{%- assign localized_pages = nil -%}
+{%- if localized_key -%}
+    {%- assign localized_pages = site.pages | where: "translation_key", localized_key | where: "lang", localized_language -%}
+{%- endif -%}
+{%- if localized_pages.size == 1 -%}
+    {%- assign localized_target = localized_pages.first.url -%}
+{%- elsif localized_language == "en" and include.path -%}
+    {%- assign localized_target = include.path -%}
+{%- else -%}
+    {%- assign localized_target = '' -%}
+{%- endif -%}
+{%- assign localized_last_character = localized_target | slice: -1, 1 -%}
+{%- if localized_target != '/' and localized_last_character == '/' -%}
+    {%- assign localized_length = localized_target.size | minus: 1 -%}
+    {%- assign localized_target = localized_target | slice: 0, localized_length -%}
+{%- endif -%}
+{{- localized_target -}}

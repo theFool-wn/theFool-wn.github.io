@@ -1,0 +1,97 @@
+{%- assign switch_label = "Read this page in Chinese" -%}
+{%- assign unavailable_label = "Chinese version unavailable" -%}
+{%- assign current_glyph = "en" -%}
+{%- assign alternate_glyph = "zh" -%}
+{%- if include.lang == "zh" -%}
+    {%- assign switch_label = "切换到英文" -%}
+    {%- assign unavailable_label = "暂无英文版" -%}
+    {%- assign current_glyph = "zh" -%}
+    {%- assign alternate_glyph = "en" -%}
+{%- endif -%}
+{%- capture icon -%}
+<svg class="language-switch__icon" viewBox="5 0 96 84" xmlns="http://www.w3.org/2000/svg"
+     aria-hidden="true" focusable="false">
+    <defs>
+        <linearGradient id="language-switch-current-fill" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="var(--language-switch-front-light)"/>
+            <stop offset="100%" stop-color="var(--language-switch-front-shade)"/>
+        </linearGradient>
+        <linearGradient id="language-switch-alternate-fill" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="var(--language-switch-back-light)"/>
+            <stop offset="100%" stop-color="var(--language-switch-back-shade)"/>
+        </linearGradient>
+        <linearGradient id="language-switch-current-border" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="var(--language-switch-back-light)" stop-opacity="0.9"/>
+            <stop offset="100%" stop-color="var(--language-switch-detail)" stop-opacity="0.65"/>
+        </linearGradient>
+        <linearGradient id="language-switch-upper-arrow" gradientUnits="userSpaceOnUse"
+                        x1="65" y1="10" x2="88" y2="32">
+            <stop offset="0%" stop-color="var(--language-switch-detail)"/>
+            <stop offset="100%" stop-color="var(--language-switch-detail)" stop-opacity="0"/>
+        </linearGradient>
+        <linearGradient id="language-switch-lower-arrow" gradientUnits="userSpaceOnUse"
+                        x1="18" y1="61" x2="44" y2="75">
+            <stop offset="0%" stop-color="var(--language-switch-detail)" stop-opacity="0"/>
+            <stop offset="100%" stop-color="var(--language-switch-detail)"/>
+        </linearGradient>
+        <filter id="language-switch-current-shadow" x="-50%" y="-50%" width="200%" height="200%">
+            <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="var(--language-switch-detail)" flood-opacity="0.17"/>
+        </filter>
+        <filter id="language-switch-alternate-shadow" x="-50%" y="-50%" width="200%" height="200%">
+            <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="var(--language-switch-detail)" flood-opacity="0.12"/>
+        </filter>
+        <symbol id="language-switch-glyph-zh" viewBox="0 0 24 24">
+            <g fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="7" width="18" height="10" rx="0.8"/>
+                <path d="M12 2 V22"/>
+            </g>
+        </symbol>
+        <symbol id="language-switch-glyph-en" viewBox="0 0 24 24">
+            <g fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 21 L12 3 L20 21"/>
+                <path d="M7.2 14 H16.8"/>
+            </g>
+        </symbol>
+    </defs>
+
+    <g class="language-switch__arrow" fill="none" stroke="url(#language-switch-upper-arrow)"
+       stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M88 31 C88 18 78 10 65 10"/>
+        <path d="M70 6 L65 10 L70 14"/>
+    </g>
+    <g class="language-switch__arrow" fill="none" stroke="url(#language-switch-lower-arrow)"
+       stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M18 61 C22 73 32 77 44 75"/>
+        <path d="M39 71 L44 75 L39 79"/>
+    </g>
+
+    <g class="language-switch__card--alternate">
+        <rect x="47" y="32" width="44" height="40" rx="11"
+              fill="url(#language-switch-alternate-fill)" stroke="var(--language-switch-detail)" stroke-opacity="0.28" stroke-width="0.8"
+              filter="url(#language-switch-alternate-shadow)"/>
+        <use href="#language-switch-glyph-{{ alternate_glyph }}" x="60" y="43"
+             width="18" height="18" color="var(--language-switch-back-ink)"/>
+    </g>
+    <g class="language-switch__card--current">
+        <rect x="5" y="5" width="56" height="54" rx="14"
+              fill="url(#language-switch-current-fill)" stroke="url(#language-switch-current-border)"
+              stroke-width="0.8" filter="url(#language-switch-current-shadow)"/>
+        <use href="#language-switch-glyph-{{ current_glyph }}" x="18.5" y="17.5"
+             width="29" height="29" color="var(--language-switch-front-ink)"/>
+    </g>
+</svg>
+{%- endcapture -%}
+{% if include.alternate %}
+    {%- assign switch_url = include.alternate.url -%}
+    {%- assign switch_last_character = switch_url | slice: -1, 1 -%}
+    {%- if switch_url != '/' and switch_last_character == '/' -%}
+        {%- assign switch_length = switch_url.size | minus: 1 -%}
+        {%- assign switch_url = switch_url | slice: 0, switch_length -%}
+    {%- endif -%}
+    <a class="language-switch" data-language="{{ include.lang | escape }}"
+       href="{{ switch_url | relative_url | escape }}" hreflang="{{ include.alternate.lang | escape }}"
+       aria-label="{{ switch_label | escape }}" title="{{ switch_label | escape }}">{{ icon }}</a>
+{% else %}
+    <button class="language-switch" data-language="{{ include.lang | escape }}" type="button" disabled
+            aria-label="{{ unavailable_label | escape }}" title="{{ unavailable_label | escape }}">{{ icon }}</button>
+{% endif %}

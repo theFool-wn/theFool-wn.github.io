@@ -1,0 +1,14 @@
+@font-face {
+    font-family: "Russo One";
+    src: url("../js/vendor/fireworks/RussoOne-Regular.ttf") format("truetype");
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+}
+
+.fireworks__symbols {
+    position: absolute;
+    width: 0;
+    height: 0;
+    visibility: hidden;
+}

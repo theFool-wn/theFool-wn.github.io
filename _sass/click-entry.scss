@@ -1,0 +1,20 @@
+.click-entry-menu {
+    position: absolute;
+    left: var(--click-entry-x);
+    top: var(--click-entry-y);
+    z-index: 1000;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    background: #fff;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.25);
+    list-style: none;
+}
+
+.click-entry-menu__link,
+.click-entry-menu__link:hover,
+.click-entry-menu__link:focus-visible {
+    color: #000;
+    font-weight: normal;
+    text-decoration: none;
+}

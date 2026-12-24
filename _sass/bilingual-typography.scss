@@ -1,0 +1,18 @@
+html:lang(zh) .site-layout > .site-layout__content {
+    font-family: "Noto Sans", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+    font-size: 15px;
+    line-height: 1.75;
+
+    h1,
+    h2,
+    h3 {
+        line-height: 1.3;
+        text-wrap: balance;
+    }
+}
+
+@media screen and (max-width: 960px) {
+    .site-layout > .site-layout__content {
+        margin-inline: 16px;
+    }
+}

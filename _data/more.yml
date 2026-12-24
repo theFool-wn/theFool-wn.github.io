@@ -1,0 +1,55 @@
+en:
+    systems_title: System Sandboxes
+    editor:
+        title: HTML Editor
+        source: HTML source
+        preview: Preview
+        run: Run
+        format: Format
+        indent: Indent width
+        indent_two: 2 spaces
+        indent_four: 4 spaces
+        keyboard_help: Use Tab and Shift+Tab to indent and outdent. Press Escape, then Tab, to leave the editor.
+        reset: Restore example
+        expand: Expand editor
+        shrink: Shrink editor
+        hide_source: Hide code
+        show_source: Show code
+        hide_preview: Hide preview
+        show_preview: Show preview
+        resize: Resize code and preview
+        format_load_failed: Could not load the formatter
+        format_failed: Could not format this code. Check its syntax
+    slacking_off: Slacking Off
+    linux: Tiny Core Linux
+    windows: Windows 2000
+    genact: Pretend Busy
+    update: Fake Update
+
+zh:
+    systems_title: 系统沙盒
+    editor:
+        title: HTML 编辑器
+        source: HTML 源码
+        preview: 预览
+        run: 运行
+        format: 格式化
+        indent: 缩进宽度
+        indent_two: 2 空格
+        indent_four: 4 空格
+        keyboard_help: 按 Tab 或 Shift+Tab 调整缩进。先按 Esc 再按 Tab 可移出编辑区。
+        reset: 恢复示例
+        expand: 放大编辑器
+        shrink: 缩小编辑器
+        hide_source: 收起代码
+        show_source: 展开代码
+        hide_preview: 收起预览
+        show_preview: 展开预览
+        resize: 调整代码与预览的比例
+        format_load_failed: 格式化组件加载失败
+        format_failed: 无法格式化，请检查代码语法
+    slacking_off: 偷偷摸鱼
+    linux: Tiny Core Linux
+    windows: Windows 2000
+    genact: 假装忙碌
+    update: 假装更新

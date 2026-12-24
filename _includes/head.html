@@ -1,11 +1,20 @@
-<!-- start custom head snippets, customize with your own _includes/head-custom.html file -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f0f8ff">
 
-<!-- Setup Google Analytics -->
-{% include google-analytics.html %}
+{% seo %}
+{% feed_meta %}
 
-<!-- You can set your favicon here -->
-<!-- link rel="shortcut icon" type="image/x-icon" href="{{ '/favicon.ico' | relative_url }}" -->
+{%- if include.alternate -%}
+<link rel="alternate" hreflang="{{ include.lang | escape }}" href="{{ page.url | absolute_url | escape }}">
+<link rel="alternate" hreflang="{{ include.alternate.lang | escape }}" href="{{ include.alternate.url | absolute_url | escape }}">
+{%- endif -%}
 
-<link rel="shortcut icon" href="/assets/image/icon1.png">
+{%- if site.icon -%}
+<link rel="icon" type="image/svg+xml" href="{{ site.icon | append: '?v=' | append: site.github.build_revision | relative_url }}">
+<link rel="apple-touch-icon" href="{{ site.icon | append: '?v=' | append: site.github.build_revision | relative_url }}">
+{%- endif -%}
 
-<!-- end custom head snippets -->
+<link rel="preload" href="{{ '/assets/fonts/Noto-Sans-700/Noto-Sans-700.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin="anonymous">
+<link rel="stylesheet" href="{{ '/assets/css/style.css?v=' | append: site.github.build_revision | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/vendor/fontawesome/css/all.min.css?v=' | append: site.github.build_revision | relative_url }}">

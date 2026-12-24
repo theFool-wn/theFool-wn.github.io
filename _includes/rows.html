@@ -1,0 +1,7 @@
+{%- assign info_keys = include.fields | split: " " -%}
+{% for key in info_keys %}
+<div>
+    <dt{% if include.hints[key] %} title="{{ include.hints[key] | escape }}"{% endif %}>{{ include.labels[key] | escape }}</dt>
+    <dd data-info-value="{{ key }}">{{ include.initial | default: '—' | escape }}</dd>
+</div>
+{% endfor %}

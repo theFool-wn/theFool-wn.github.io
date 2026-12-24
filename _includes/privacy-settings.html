@@ -1,0 +1,122 @@
+{%- assign privacy_lang = include.lang | default: page.lang | default: site.lang | default: "en" -%}
+{%- if privacy_lang == "zh" -%}
+    {%- assign privacy_description = "此设置默认关闭。开启后，会收集您的匿名访问信息，并可能使用 Cookie，以帮助改进浏览体验。具体包括：" -%}
+    {%- assign privacy_activity = "访问页面、停留时间及点击和滚动操作" -%}
+    {%- assign privacy_source = "大致的访问来源（如搜索引擎、社交媒体）" -%}
+    {%- assign privacy_device = "设备类型、操作系统、浏览器及大致地理位置" -%}
+    {%- assign privacy_toggle = "允许统计" -%}
+    {%- assign privacy_done = "确定" -%}
+{%- else -%}
+    {%- assign privacy_description = "This setting is off by default. If you turn it on, we collect anonymous information about your visit and may use cookies to help improve your browsing experience. This includes:" -%}
+    {%- assign privacy_activity = "Pages visited, time spent, clicks, and scrolling" -%}
+    {%- assign privacy_source = "General traffic sources (such as search engines and social media)" -%}
+    {%- assign privacy_device = "Device type, operating system, browser, and approximate geographic location" -%}
+    {%- assign privacy_toggle = "Allow analytics" -%}
+    {%- assign privacy_done = "OK" -%}
+{%- endif -%}
+<dialog id="privacy-settings" class="privacy-settings" aria-labelledby="privacy-settings-title"
+        aria-describedby="privacy-settings-description"
+        data-environment="{{ jekyll.environment | escape }}"
+        data-ga4-id="{{ site.analytics_ga4 | default: '' | strip | escape }}"
+        data-clarity-id="{{ site.analytics_clarity | default: '' | strip | escape }}">
+    <h2 id="privacy-settings-title">{{ include.label | escape }}</h2>
+    <p id="privacy-settings-description">
+        <strong>{{ privacy_description | escape }}</strong>
+    </p>
+    <ul class="privacy-settings__providers">
+        <li>{{ privacy_activity | escape }}</li>
+        <li>{{ privacy_source | escape }}</li>
+        <li>{{ privacy_device | escape }}</li>
+    </ul>
+    <label class="privacy-settings__option">
+        <input type="checkbox" role="switch">
+        {{ privacy_toggle | escape }}
+    </label>
+    <form method="dialog">
+        <button class="privacy-settings__done" type="submit" autofocus>{{ privacy_done | escape }}</button>
+    </form>
+</dialog>
+
+<script>
+    (() => {
+        const dialog = document.getElementById("privacy-settings");
+        const trigger = document.getElementById("privacy-settings-trigger");
+        if (!trigger || typeof dialog?.showModal !== "function") return;
+
+        const ga4Id = dialog.dataset.ga4Id;
+        const clarityId = dialog.dataset.clarityId;
+        const hasGa4 = /^G-[A-Za-z0-9]+$/.test(ga4Id);
+        const hasClarity = /^[A-Za-z0-9]+$/.test(clarityId);
+        if (!hasGa4 && !hasClarity) return;
+
+        const toggle = dialog.querySelector("input[type=checkbox]");
+        const done = dialog.querySelector(".privacy-settings__done");
+        const production = dialog.dataset.environment === "production";
+        const preferenceKey = "wangnan.analytics-consent.v1";
+        const preferenceDuration = 180 * 24 * 60 * 60 * 1000;
+        let enabled = false;
+
+        function readPreference() {
+            try {
+                const expiresAt = Number(window.localStorage.getItem(preferenceKey));
+                return Number.isFinite(expiresAt) && expiresAt > Date.now();
+            } catch {
+                return false;
+            }
+        }
+
+        function storePreference(allowed) {
+            try {
+                if (allowed) {
+                    window.localStorage.setItem(preferenceKey, String(Date.now() + preferenceDuration));
+                } else {
+                    window.localStorage.removeItem(preferenceKey);
+                }
+            } catch {
+                // The visitor's choice applies to this page when storage is unavailable.
+            }
+        }
+
+        function expireSiteCookie(name) {
+            const expired = `${name}=; Max-Age=0; Path=/`;
+            document.cookie = expired;
+            document.cookie = `${expired}; Domain=${window.location.hostname}`;
+        }
+
+        {% include analytics-ga4.html %}
+        {% include analytics-clarity.html %}
+
+        function applyPreference(allowed) {
+            toggle.checked = allowed;
+            if (enabled === allowed) return;
+            enabled = allowed;
+            if (!production) return;
+
+            if (hasGa4) updateGa4Consent(ga4Id, allowed);
+            if (hasClarity) updateClarityConsent(clarityId, allowed);
+            // Reload after revocation to discard the previously loaded scripts.
+            if (!allowed && !readPreference()) window.location.reload();
+        }
+
+        trigger.addEventListener("click", () => dialog.showModal());
+        done.addEventListener("click", (event) => {
+            if (event.detail === 0) return;
+            event.preventDefault();
+            dialog.close();
+            if (document.activeElement === trigger) trigger.blur();
+        });
+        toggle.addEventListener("change", () => {
+            storePreference(toggle.checked);
+            applyPreference(toggle.checked);
+        });
+        window.addEventListener("storage", (event) => {
+            if (event.key === preferenceKey || event.key === null) applyPreference(readPreference());
+        });
+        window.addEventListener("pageshow", (event) => {
+            if (event.persisted) applyPreference(readPreference());
+        });
+
+        applyPreference(readPreference());
+        trigger.hidden = false;
+    })();
+</script>

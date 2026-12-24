@@ -1,25 +1,57 @@
-<br>
-<a href="mailto:{{ site.owner.email }}" target="_blank" class="contact-link">
-    <i class="fas fa-envelope" aria-hidden="true"></i>
-    <span class="contact-text">Email</span>
-</a>
-
-<br>
-<a href="https://github.com/theFool-wn" target="_blank" class="contact-link">
-    <i class="fab fa-github" aria-hidden="true"></i>
-    <span class="contact-text">GitHub</span>
-</a>
-
-<!--
-<br>
-<a href="..." target="_blank" class="contact-link">
-    <i class="fas fa-graduation-cap" aria-hidden="true"></i>
-    <span class="contact-text">Google Scholar</span>
-</a>
--->
-
-<br>
-<a href="/resume" target="_blank" class="contact-link">
-    <i class="fa fa-user-circle" aria-hidden="true"></i>
-    <span class="contact-text">Resume</span>
-</a>
+{%- assign public_links = site.public -%}
+<ul class="author-contact">
+    {%- if public_links.country and public_links.country != empty -%}
+    <li>
+        <span class="author-contact__link">
+            <i class="fas fa-fw fa-location-dot" aria-hidden="true"></i>
+            <span>{{ public_links.country | escape }}</span>
+        </span>
+    </li>
+    {%- endif -%}
+    {%- if public_links.email and public_links.email != empty -%}
+    <li>
+        <a class="author-contact__link" href="mailto:{{ public_links.email | escape }}" target="_blank" rel="noopener noreferrer">
+            <i class="fas fa-fw fa-envelope" aria-hidden="true"></i>
+            <span>Email</span>
+        </a>
+    </li>
+    {%- endif -%}
+    {%- if public_links.github and public_links.github != empty -%}
+    <li>
+        <a class="author-contact__link" href="https://github.com/{{ public_links.github | url_encode }}" target="_blank" rel="noopener noreferrer">
+            <i class="fab fa-fw fa-github" aria-hidden="true"></i>
+            <span>GitHub</span>
+        </a>
+    </li>
+    {%- endif -%}
+    {%- if public_links.orcid and public_links.orcid != empty -%}
+    <li>
+        <a class="author-contact__link" href="{{ public_links.orcid | escape }}" target="_blank" rel="noopener noreferrer">
+            <i class="fab fa-fw fa-orcid" aria-hidden="true"></i>
+            <span>ORCID iD</span>
+        </a>
+    </li>
+    {%- endif -%}
+    {%- if public_links.researchgate and public_links.researchgate != empty -%}
+    <li>
+        <a class="author-contact__link" href="{{ public_links.researchgate | escape }}" target="_blank" rel="noopener noreferrer">
+            <i class="fab fa-fw fa-researchgate" aria-hidden="true"></i>
+            <span>ResearchGate</span>
+        </a>
+    </li>
+    {%- endif -%}
+    {%- if public_links.scholar and public_links.scholar != empty -%}
+    <li>
+        <a class="author-contact__link" href="{{ public_links.scholar | escape }}" target="_blank" rel="noopener noreferrer">
+            <i class="fas fa-fw fa-graduation-cap" aria-hidden="true"></i>
+            <span>Google Scholar</span>
+        </a>
+    </li>
+    {%- endif -%}
+    <li>
+        <a class="author-contact__link" href="{{ public_links.resume | escape }}" target="_blank" rel="noopener noreferrer">
+            <i class="fas fa-fw fa-user-circle" aria-hidden="true"></i>
+            <span>Resume</span>
+        </a>
+    </li>
+</ul>

@@ -1,0 +1,219 @@
+intro:
+    en: Master of Science · Student at Beihang University (BUAA)
+    zh: 北京航空航天大学 · 硕士研究生
+
+author_name:
+    - Wang Nan
+
+research:
+    en:
+        - electric Vertical Takeoff and Landing (eVTOL)
+        - Flight Dynamics
+        - Control Systems Engineering
+        - Aircraft Airworthiness
+    zh:
+        - 电动垂直起降飞行器
+        - 飞行动力学
+        - 控制系统工程
+        - 航空器适航
+
+research_projects:
+    -   type: []
+        title:
+            en: A Longitudinally Statically Unstable BWB Demonstrator Using Incremental Nonlinear Dynamic Inversion Control
+            zh: 基于增量非线性动态逆控制原理的纵向静不稳定布局BWB验证机
+        period:
+            en: 2024.05-2024.11
+            zh: 2024.05-2024.11
+        role: []
+        contributions:
+            en:
+                - Designed the demonstrator's configuration and 3D modeling
+                - Assisted in calculating and verifying selected control parameters
+            zh:
+                - 设计验证机的气动外形并建立三维模型
+                - 协助计算和核验部分控制参数
+    -   type: []
+        title:
+            en: Study of the Cushioning Performance of Special Granular Packing Structures
+            zh: 特殊颗粒堆积结构缓冲性能研究
+        period:
+            en: 2023.11-2024.09
+            zh: 2023.11-2024.09
+        role: []
+        contributions:
+            en:
+                - Set up the test rig, conducted impact tests, and recorded the results
+                - Processed and analyzed the experimental data
+            zh:
+                - 搭建试验台，开展冲击试验并记录试验结果
+                - 处理并分析试验数据
+    -   type: []
+        title:
+            en: A Maple Seed-Inspired UAV Comprising Two Coupled Aircraft
+            zh: 一种仿枫树种子双机组合式无人飞行器
+        period:
+            en: 2023.09-2024.11
+            zh: 2023.09-2024.11
+        role: []
+        contributions:
+            en:
+                - Carried out the overall and aerodynamic design of the aircraft
+                - Designed the model structure and fabricated the aircraft model
+            zh:
+                - 负责飞行器总体设计与气动设计
+                - 设计模型结构并制作飞行器模型
+
+experience: []
+
+education:
+    -   period:
+            en: "2025–Present"
+            zh: "2025–至今"
+        organization:
+            en: Beihang University
+            zh: 北京航空航天大学
+        department:
+            en: School of Transportation Science and Engineering
+            zh: 交通科学与工程学院
+        role:
+            en: Master's student
+            zh: 硕士研究生
+    -   period:
+            en: "2021–2025"
+            zh: "2021–2025年"
+        organization:
+            en: Beihang University
+            zh: 北京航空航天大学
+        department:
+            en: School of Transportation Science and Engineering
+            zh: 交通科学与工程学院
+        role:
+            en: Bachelor's degree
+            zh: 学士
+
+honors:
+    -   zh: 2025-2026年度校级三好学生
+        en: University-Level Merit Student (2025–2026)
+    -   zh: 2025年研究生学业奖学金一等奖
+        en: First-Class Academic Scholarship for Graduate Students (2025)
+    -   zh: 2025年北航优秀毕业生
+        en: Outstanding Graduate of Beihang University (2025)
+    -   zh: 2024年第十九届“挑战杯”全国大学生课外学术科技作品竞赛“揭榜挂帅”专项赛特等奖
+        en: Special Prize, "Leaderboard Challenge" Special Competition, 19th "Challenge Cup" National College Student Extracurricular Academic and Technological Works Competition (2024)
+    -   zh: 2024年第三届北京大学生创新创业大赛社会服务赛道二等奖
+        en: Second Prize, Social Service Track, 3rd Beijing College Student Innovation and Entrepreneurship Competition (2024)
+    -   zh: 2023-2024学年国家励志奖学金
+        en: National Encouragement Scholarship (2023–2024)
+    -   zh: 2023-2024学年校级学习优秀奖学金特等奖
+        en: Special-Class University Scholarship for Academic Excellence (2023–2024)
+    -   zh: 2023-2024学年社会工作优秀奖学金一等奖
+        en: First-Class Scholarship for Excellence in Student Service (2023–2024)
+    -   zh: 2023-2024学年九号公司奖学金优异奖
+        en: Merit Award, Segway-Ninebot Scholarship (2023–2024)
+    -   zh: 2023-2024学年校级三好学生
+        en: University-Level Merit Student (2023–2024)
+    -   zh: 2023-2024学年校级优秀生
+        en: University-Level Outstanding Student (2023–2024)
+    -   zh: 2024年第三十四届北航“冯如杯”竞赛主赛道二等奖
+        en: Second Prize, Main Track, 34th Beihang "Feng Ru Cup" Competition (2024)
+    -   zh: 2024年第四届北航瀛之杰交通科技大赛一等奖
+        en: First Prize, 4th Beihang–Yingzhijie Transportation Science and Technology Competition (2024)
+    -   zh: 2023学年秋季学期科研课堂成绩优秀
+        en: Excellent Grade in the Undergraduate Research Classroom Program (Fall 2023)
+    -   zh: 第十六届“高教杯”全国大学生先进成图技术与产品信息建模创新大赛个人一等奖，团体二等奖，轻量化设计赛道三等奖
+        en: Individual First Prize, Team Second Prize, and Third Prize in the Lightweight Design Track, 16th "Higher Education Cup" National Undergraduate Innovation Competition in Advanced Drawing Technology and Product Information Modeling
+    -   zh: 2022-2023学年国家励志奖学金
+        en: National Encouragement Scholarship (2022–2023)
+    -   zh: 2022-2023学年校级学习优秀奖学金特等奖
+        en: Special-Class University Scholarship for Academic Excellence (2022–2023)
+    -   zh: 2022-2023学年学科竞赛奖学金特等奖
+        en: Special-Class Scholarship for Academic Competitions (2022–2023)
+    -   zh: 2022-2023学年社会工作优秀奖学金二等奖
+        en: Second-Class Scholarship for Excellence in Student Service (2022–2023)
+    -   zh: 2022-2023学年校级三好学生
+        en: University-Level Merit Student (2022–2023)
+    -   zh: 2022-2023学年校级优秀生
+        en: University-Level Outstanding Student (2022–2023)
+    -   zh: 第十四届全国大学生数学竞赛（非数学类）一等奖
+        en: First Prize, 14th Chinese Mathematics Competition for College Students (Non-Mathematics Majors)
+    -   zh: 北京市第三十三届大学生数学竞赛（非数学甲组）一等奖
+        en: First Prize, 33rd Beijing College Student Mathematics Competition (Non-Mathematics Majors, Group A)
+    -   zh: 2022年（第八届）北京市大学生工程设计表达竞赛暨第十六届“高教杯”全国大学生先进成图技术与产品信息建模创新大赛团体一等奖、个人一等奖
+        en: First Prize in Both the Team and Individual Categories, 8th Beijing Undergraduate Engineering Design and Graphical Representation Competition and Beijing Qualifier for the 16th "Higher Education Cup" National Undergraduate Innovation Competition in Advanced Drawing Technology and Product Information Modeling (2022)
+    -   zh: 第八届（2022年）北京航空航天大学大学生工程设计表达竞赛一等奖
+        en: First Prize, 8th Beihang Undergraduate Engineering Design and Graphical Representation Competition (2022)
+    -   zh: 2022 年“交通之星”奖学金特等奖
+        en: Special-Class "Transportation Star" Scholarship (2022)
+    -   zh: 2021-2022学年国家励志奖学金
+        en: National Encouragement Scholarship (2021–2022)
+    -   zh: 2021-2022学年校级学习优秀奖学金二等奖
+        en: Second-Class University Scholarship for Academic Excellence (2021–2022)
+
+skills:
+    -   label:
+            en: Writing & Editing
+            zh: 写作 & 编辑
+        items: [Word, Excel, PowerPoint, LaTeX]
+    -   label:
+            en: Programming & Markup
+            zh: 编程 & 标记
+        items: [C, C++, MATLAB, Python, HTML/CSS, JavaScript, Markdown]
+    -   label:
+            en: Modeling & Simulation
+            zh: 建模 & 仿真
+        items: [MATLAB, Simulink, SOLIDWORKS, AutoCAD, Ansys Fluent]
+
+interests:
+    -   en: Cardistry
+        zh: 花切
+    -   en: Close-up Magic
+        zh: 近景魔术
+    -   en: Singing
+        zh: 唱歌
+    -   en: Software and Tools Development
+        zh: 软件与工具开发
+
+labels:
+    en:
+        research: Research Interests
+        publications: Publications
+        research_projects: Research Projects
+        experience: Work Experience
+        education: Education
+        honors: Honors
+        skills: Skills
+        interests: Interests
+        separator: ", "
+        citation:
+            title: Citation
+            close: Close citation dialog
+            corresponding: Corresponding author
+            format: Citation format
+            text: Formatted reference
+            copy: Copy
+            copied: Copied
+            copy_error: The text is selected. You can copy it manually.
+            loading: Formatting...
+            error: Could not format this reference.
+    zh:
+        research: 研究方向
+        publications: 发表成果
+        research_projects: 科研项目
+        experience: 工作经历
+        education: 教育经历
+        honors: 所获荣誉
+        skills: 个人技能
+        interests: 兴趣爱好
+        separator: "，"
+        citation:
+            title: 引用
+            close: 关闭引用弹窗
+            corresponding: 通讯作者
+            format: 引用格式
+            text: 参考文献
+            copy: 复制
+            copied: 已复制
+            copy_error: 已选中文本，可以手动复制
+            loading: 正在生成引用...
+            error: 生成引用失败

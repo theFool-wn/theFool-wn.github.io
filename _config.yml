@@ -1,21 +1,67 @@
 include:
-  - _pages
+    - _pages
+exclude:
+    - SOURCES.md
+    - "**/SOURCES.md"
+    - Gemfile
+    - Gemfile.lock
+    - node_modules
+    - vendor/bundle/
+    - vendor/cache/
+    - vendor/gems/
+    - vendor/ruby/
+    - CNAME
 title: Wang Nan 's Homepage
 description: Have a nice day!
 url: https://wangnan.net
 lang: en
+author: Wang Nan
+icon: /assets/image/icon.svg
 logo: /assets/image/logo.jpg
-show_downloads: false
+avatar: /assets/image/avatar.png
+
 plugins:
-  - jekyll-sitemap
-  - jekyll-seo-tag
+    - jekyll-sitemap
+    - jekyll-seo-tag
+    - jekyll-feed
 theme: jekyll-theme-minimal
 
-owner:
-  name: Wang Nan
-  # avatar: /assets/image/wangnan.png
-  email: me@wangnan.net
-  github: theFool-wn
-  # cv: ...
-  # scholar: ...
-  
+analytics_clarity: zloeyztshn
+analytics_ga4: G-H02DWW9RK7
+
+public:
+    country: China
+    email: me@wangnan.net
+    github: theFool-wn
+    orcid: https://orcid.org/0009-0006-1872-5503
+    scholar: https://scholar.google.com/citations?user=yHji2tYAAAAJ
+    researchgate: https://www.researchgate.net/profile/Nan-Wang-292
+    resume: https://resume.wangnan.net
+
+publication_author_limit: 0
+
+kramdown:
+    smart_quotes: [apos, apos, ldquo, rdquo]
+
+defaults:
+    -   scope:
+            path: ""
+            type: posts
+        values:
+            layout: post
+            permalink: /notes/:year/:month/:day/:title
+    -   scope:
+            path: "assets/notes"
+        values:
+            sitemap: false
+
+feed:
+    posts_limit: 30
+
+v86:
+    relay_url: "wisps://wisp.mercurywork.shop"
+    doh_server: ""
+    cors_proxy: ""
+    terminal_memory_mb: 512
+    sandbox_memory_mb: 512
+    terminal_environment: alpine

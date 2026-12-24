@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-108 -108 216 216">
+    <style>
+        .corps {
+            fill: #0a0a0c;
+        }
+        @media (prefers-color-scheme: dark) {
+            .corps {
+                fill: #f9f9f9;
+            }
+        }
+    </style>
+    <mask id="yeux">
+        <circle r="100" fill="#fff"></circle>
+        <path d="M-9.3 -11.3A9.3 9.3 0 0 1 0 -20.6L0 -20.6A9.3 9.3 0 0 1 9.3 -11.3L9.3 11.3A9.3 9.3 0 0 1 0 20.6L0 20.6A9.3 9.3 0 0 1 -9.3 11.3Z" transform="matrix(0.87,-0.33,0.45,0.84,21.42,-43.32)"></path>
+        <path d="M-9.3 -11.3A9.3 9.3 0 0 1 0 -20.6L0 -20.6A9.3 9.3 0 0 1 9.3 -11.3L9.3 11.3A9.3 9.3 0 0 1 0 20.6L0 20.6A9.3 9.3 0 0 1 -9.3 11.3Z" transform="matrix(0.64,-0.06,0.45,0.84,62.98,-53.9)"></path>
+    </mask>
+    <circle r="100" class="corps" mask="url(#yeux)"></circle>
+</svg>

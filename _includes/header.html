@@ -1,0 +1,41 @@
+{%- assign header_title = site.title | default: site.github.repository_name -%}
+{%- assign author_avatar = site.avatar | default: "" -%}
+{%- capture homepage_url -%}
+    {%- include localized-url.html path="/" lang=include.lang -%}
+{%- endcapture -%}
+<header class="site-header">
+    <h1>
+        {% if homepage_url != "" %}
+            <a href="{{ homepage_url | relative_url | escape }}">{{ header_title | escape }}</a>
+        {% else %}
+            {{ header_title | escape }}
+        {% endif %}
+    </h1>
+
+    {% if site.logo %}
+    <div class="author-logo">
+        <div class="author-logo__stage" id="click-entry">
+            <div class="author-logo__flip" id="author-logo-flip">
+                <img src="{{ site.logo | append: '?v=' | append: site.github.build_revision | relative_url | escape }}"
+                     class="author-logo__image author-logo__image--front" alt="Logo">
+                {% if author_avatar != "" %}
+                <img src="{{ author_avatar | append: '?v=' | append: site.github.build_revision | relative_url | escape }}"
+                     class="author-logo__image author-logo__image--avatar" alt="Avatar" aria-hidden="true">
+                {% endif %}
+            </div>
+        </div>
+        <script src="{{ '/assets/js/click-entry.js?v=' | append: site.github.build_revision | relative_url }}" defer></script>
+        {% include bloub-badge.html %}
+    </div>
+    {% if author_avatar != "" %}
+    <button class="author-logo-toggle" type="button" data-avatar-toggle hidden
+            aria-controls="author-logo-flip" aria-pressed="false" aria-label="Show avatar">
+        <img class="author-logo-toggle__icon" src="{{ '/assets/image/avatar-switch.svg?v=' | append: site.github.build_revision | relative_url }}" width="18" height="18" alt="">
+    </button>
+    <script src="{{ '/assets/js/author-logo.js?v=' | append: site.github.build_revision | relative_url }}" defer></script>
+    {% endif %}
+    {% endif %}
+
+    <p class="site-header__description">{{ page.description | default: site.description }}</p>
+    {% include author-contact.html %}
+</header>

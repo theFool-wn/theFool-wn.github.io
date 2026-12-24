@@ -1,0 +1,14 @@
+<link rel="stylesheet" href="{{ '/assets/css/search.css?v=' | append: site.github.build_revision | relative_url }}">
+<label class="content-search" for="{{ include.id | escape }}">
+    <i class="fa-solid fa-magnifying-glass content-search__icon" aria-hidden="true"></i>
+    <input
+        class="content-search__input"
+        id="{{ include.id | escape }}"
+        type="search"
+        data-content-search
+        autocomplete="off"
+        spellcheck="false"
+        placeholder="{% if include.lang == 'zh' %}搜索{% else %}Search{% endif %}"
+        aria-label="{{ include.label | escape }}"
+    >
+</label>

@@ -1,0 +1,27 @@
+{%- assign kind = include.kind | default: "image" -%}
+<figure class="note-figure"{% if include.id %} id="{{ include.id | escape }}"{% endif %}>
+    {% case kind %}
+    {% when "embed" %}
+    <iframe class="note-figure__embed" src="{{ include.src | relative_url | escape }}"
+            title="{{ include.title | escape }}" loading="lazy" sandbox="allow-scripts"
+            {% if include.height %}style="--note-embed-height: {{ include.height | plus: 0 }}px"{% endif %}></iframe>
+    {% when "video" %}
+    <video controls playsinline preload="metadata"
+           {% if include.title %}aria-label="{{ include.title | escape }}"{% endif %}
+           {% if include.poster %}poster="{{ include.poster | relative_url | escape }}"{% endif %}>
+        <source src="{{ include.src | relative_url | escape }}">
+        {% if include.captions %}
+        <track kind="captions" src="{{ include.captions | relative_url | escape }}"
+               srclang="{{ page.lang | default: site.lang | escape }}">
+        {% endif %}
+    </video>
+    {% else %}
+    <img src="{{ include.src | relative_url | escape }}" alt="{{ include.alt | default: include.title | escape }}"
+         loading="lazy" decoding="async"
+         {% if include.width %}width="{{ include.width | escape }}"{% endif %}
+         {% if include.height %}height="{{ include.height | escape }}"{% endif %}>
+    {% endcase %}
+    {% if include.caption %}
+    <figcaption>{{ include.caption | escape }}</figcaption>
+    {% endif %}
+</figure>
